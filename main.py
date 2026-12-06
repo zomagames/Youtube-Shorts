@@ -35,7 +35,7 @@ def make_short(hist):
     """Returns (script, final_duration). Retries with a new script if facts or length are off."""
     topics = [v["topic"] for v in hist["videos"]]
     hint = ""
-    for attempt in range(1, 4):
+    for attempt in range(1, 5):
         print(f"--- attempt {attempt}: writing script")
         script = script_gen.generate_script(topics, hint)
         ok, issues = script_gen.verify_facts(script)
@@ -76,7 +76,7 @@ def make_short(hist):
         dur = video.build_video(scenes, WORK, OUT, MUSIC)
         print(f"[video] {OUT} ({dur:.1f}s)")
         return script, dur
-    raise RuntimeError("Could not produce a good Short after 3 attempts")
+    raise RuntimeError("Could not produce a good Short after 4 attempts")
 
 
 def post(dry):

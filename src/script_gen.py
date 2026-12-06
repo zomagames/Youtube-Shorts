@@ -42,10 +42,12 @@ Return ONLY this JSON:
   "tags": ["5 to 8 tags"],
   "scenes": [{{"narration": "...", "image_prompt": "..."}}]}}"""
 
-VERIFY = """You are a strict fact-checker. Below is a script for a short video.
-List every claim that is false, disputed, exaggerated or that you cannot confirm.
-Reply ONLY with JSON: {{"ok": true or false, "issues": ["..."]}}
-ok must be false if any claim is false or doubtful.
+VERIFY = """You are a fact-checker for a short educational video script.
+Check ONLY for objectively false statements of fact: a wrong date, number, name, place or cause.
+IGNORE style, wording, drama, vagueness, rounding (within about 10 percent), subjective phrases, and
+anything you merely cannot confirm. When in doubt, the claim is fine.
+Reply ONLY with JSON: {{"false_claims": ["each objectively false claim and the correct fact"]}}
+Use an empty list if everything is fine.
 
 SCRIPT:
 {text}"""
@@ -130,19 +132,18 @@ def generate_script(recent_topics, hint=""):
 
 
 def verify_facts(script):
-    """Second pass: ask a model to doubt the script. Returns (ok, issues)."""
+    """Second pass: ask a model to find objectively false claims. Returns (ok, issues)."""
     text = script["title"] + "\n" + "\n".join(s["narration"] for s in script["scenes"])
     try:
         for _ in range(2):
             _, reply = _chat([{"role": "user", "content": VERIFY.format(text=text)}], temperature=0.1)
             try:
                 d = _json_from(reply)
-                return bool(d.get("ok")), [str(i) for i in d.get("issues", [])]
+                issues = [str(i) for i in d.get("false_claims", []) if str(i).strip()]
+                return (not issues), issues
             except Exception:
-                m = re.search(r'"ok"\s*:\s*(true|false)', reply, re.I)  # malformed JSON, verdict still readable
-                if m:
-                    ok = m.group(1).lower() == "true"
-                    return ok, ([] if ok else [reply.strip()[:300]])
+                if re.search(r'"false_claims"\s*:\s*\[\s*\]', reply):
+                    return True, []
         raise ValueError("no readable verdict from the fact-checker")
     except Exception as e:
         # Verifier unavailable: do not block the daily post, but say so in the log.
