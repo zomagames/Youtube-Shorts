@@ -12,6 +12,11 @@ on:
         type: choice
         default: dry-run
         options: [post, dry-run, repost, delete-last]
+      privacy:
+        description: "Video visibility for this run"
+        type: choice
+        default: unlisted
+        options: [unlisted, private, public]
 
 permissions:
   contents: write
@@ -48,7 +53,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          YT_PRIVACY: ${{ vars.YT_PRIVACY }}
+          YT_PRIVACY: ${{ inputs.privacy || vars.YT_PRIVACY }}
         run: python main.py ${{ inputs.action || 'post' }}
 
       - name: Keep the video file for 3 days
