@@ -133,9 +133,17 @@ def verify_facts(script):
     """Second pass: ask a model to doubt the script. Returns (ok, issues)."""
     text = script["title"] + "\n" + "\n".join(s["narration"] for s in script["scenes"])
     try:
-        _, reply = _chat([{"role": "user", "content": VERIFY.format(text=text)}], temperature=0.1)
-        d = _json_from(reply)
-        return bool(d.get("ok")), [str(i) for i in d.get("issues", [])]
+        for _ in range(2):
+            _, reply = _chat([{"role": "user", "content": VERIFY.format(text=text)}], temperature=0.1)
+            try:
+                d = _json_from(reply)
+                return bool(d.get("ok")), [str(i) for i in d.get("issues", [])]
+            except Exception:
+                m = re.search(r'"ok"\s*:\s*(true|false)', reply, re.I)  # malformed JSON, verdict still readable
+                if m:
+                    ok = m.group(1).lower() == "true"
+                    return ok, ([] if ok else [reply.strip()[:300]])
+        raise ValueError("no readable verdict from the fact-checker")
     except Exception as e:
         # Verifier unavailable: do not block the daily post, but say so in the log.
         print(f"[script] fact check unavailable ({e}); continuing without it")

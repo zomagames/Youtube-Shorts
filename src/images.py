@@ -1,6 +1,7 @@
 """Free 3D-style image generation. Tries Cloudflare Workers AI first, then Pollinations."""
 import base64
 import os
+import re
 import time
 from urllib.parse import quote
 
@@ -15,22 +16,28 @@ def _cloudflare(prompt, path, seed):
     acct, token = os.environ.get("CF_ACCOUNT_ID"), os.environ.get("CF_API_TOKEN")
     if not (acct and token):
         raise RuntimeError("CF_ACCOUNT_ID / CF_API_TOKEN not set")
-    r = requests.post(
-        f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/{CF_MODEL}",
-        headers={"Authorization": f"Bearer {token}"},
-        json={"prompt": prompt[:2000], "steps": 6, "seed": seed},
-        timeout=120,
-    )
-    r.raise_for_status()
-    data = r.json()
-    b64 = (data.get("result") or {}).get("image") or data.get("image")
-    if not b64:
-        raise RuntimeError(f"no image in Cloudflare reply: {str(data)[:200]}")
-    with open(path, "wb") as f:
-        f.write(base64.b64decode(b64))
+    url = f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/{CF_MODEL}"
+    prompt = re.sub(r"\.{2,}", ".", prompt)[:2000]
+    last = None
+    # Try the documented parameters first, then the bare minimum.
+    for body in ({"prompt": prompt, "steps": 4}, {"prompt": prompt}):
+        r = requests.post(url, headers={"Authorization": f"Bearer {token}"}, json=body, timeout=120)
+        if r.status_code == 200:
+            data = r.json()
+            b64 = (data.get("result") or {}).get("image") or data.get("image")
+            if not b64:
+                raise RuntimeError(f"no image in Cloudflare reply: {str(data)[:200]}")
+            with open(path, "wb") as f:
+                f.write(base64.b64decode(b64))
+            return
+        last = f"HTTP {r.status_code}: {r.text[:300]}"  # show Cloudflare's own explanation
+        if r.status_code not in (400, 422):
+            break
+    raise RuntimeError(last)
 
 
 def _pollinations(prompt, path, seed):
+    time.sleep(15)  # the anonymous tier rate-limits quickly (HTTP 402/429)
     url = f"https://image.pollinations.ai/prompt/{quote(prompt[:1500])}"
     r = requests.get(
         url,
