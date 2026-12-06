@@ -1,0 +1,132 @@
+"""Daily Shorts bot.
+
+  python main.py              write, render and upload one Short
+  python main.py dry-run      same, but do not upload (video is saved in out/)
+  python main.py delete-last  delete the most recent Short from YouTube
+  python main.py repost       delete the most recent Short, then post a new one
+"""
+import argparse
+import datetime
+import json
+import shutil
+import sys
+from pathlib import Path
+
+from src import images, script_gen, video, voice
+from src.config import MAX_SECONDS, MIN_SECONDS
+
+ROOT = Path(__file__).parent
+HISTORY = ROOT / "data" / "history.json"
+WORK = ROOT / "work"
+OUT = ROOT / "out" / "short.mp4"
+MUSIC = next(iter(sorted((ROOT / "assets" / "music").glob("*.mp3"))), None) if (ROOT / "assets" / "music").exists() else None
+
+
+def load_history():
+    return json.loads(HISTORY.read_text()) if HISTORY.exists() else {"videos": []}
+
+
+def save_history(h):
+    HISTORY.parent.mkdir(parents=True, exist_ok=True)
+    HISTORY.write_text(json.dumps(h, indent=2, ensure_ascii=False) + "\n")
+
+
+def make_short(hist):
+    """Returns (script, final_duration). Retries with a new script if facts or length are off."""
+    topics = [v["topic"] for v in hist["videos"]]
+    hint = ""
+    for attempt in range(1, 4):
+        print(f"--- attempt {attempt}: writing script")
+        script = script_gen.generate_script(topics, hint)
+        ok, issues = script_gen.verify_facts(script)
+        if not ok:
+            print("[fact-check] rejected:", issues)
+            topics.append(script["topic"])  # do not pick it again this run
+            hint = "Previous attempt was rejected by a fact-checker. Choose a different, extremely well-known fact."
+            continue
+
+        if WORK.exists():
+            shutil.rmtree(WORK)
+        WORK.mkdir(parents=True)
+
+        print("--- voice")
+        scenes = []
+        total = 0.0
+        for i, s in enumerate(script["scenes"]):
+            mp3 = WORK / f"voice{i}.mp3"
+            words, dur = voice.synth_scene(s["narration"], mp3)
+            scenes.append({"audio": mp3, "words": words})
+            total += dur + 0.3
+        print(f"[voice] {total:.1f}s of narration")
+        if total > MAX_SECONDS or total < MIN_SECONDS:
+            print("[length] outside the allowed range, rewriting")
+            hint = "The last script was too long." if total > MAX_SECONDS else "The last script was too short."
+            hint += " Aim for 90-105 words in total."
+            topics.append(script["topic"])
+            continue
+
+        print("--- images")
+        for i, s in enumerate(script["scenes"]):
+            img = WORK / f"scene{i}.jpg"
+            provider = images.make_image(s["image_prompt"], img, seed=1000 * attempt + i)
+            scenes[i]["image"] = img
+            print(f"[image {i + 1}/{len(scenes)}] via {provider}")
+
+        print("--- video")
+        dur = video.build_video(scenes, WORK, OUT, MUSIC)
+        print(f"[video] {OUT} ({dur:.1f}s)")
+        return script, dur
+    raise RuntimeError("Could not produce a good Short after 3 attempts")
+
+
+def post(dry):
+    hist = load_history()
+    script, dur = make_short(hist)
+    if dry:
+        print("Dry run: not uploading. Title:", script["title"])
+        return
+    from src import upload
+
+    vid = upload.upload(OUT, script["title"], script["description"], script["tags"])
+    print(f"Uploaded: https://youtube.com/shorts/{vid}")
+    hist["videos"].append({
+        "id": vid,
+        "topic": script["topic"],
+        "title": script["title"],
+        "date": datetime.datetime.utcnow().strftime("%Y-%m-%d"),
+        "seconds": round(dur, 1),
+        "status": "live",
+    })
+    save_history(hist)
+
+
+def delete_last():
+    from src import upload
+
+    hist = load_history()
+    live = [v for v in hist["videos"] if v.get("status") == "live"]
+    if not live:
+        print("Nothing to delete.")
+        return
+    v = live[-1]
+    upload.delete(v["id"])
+    v["status"] = "deleted"
+    save_history(hist)
+    print(f"Deleted {v['id']} ({v['title']})")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("action", nargs="?", default="post",
+                    choices=["post", "dry-run", "delete-last", "repost"])
+    a = ap.parse_args()
+    if a.action == "post":
+        post(dry=False)
+    elif a.action == "dry-run":
+        post(dry=True)
+    elif a.action == "delete-last":
+        delete_last()
+    elif a.action == "repost":
+        delete_last()
+        post(dry=False)
+    sys.exit(0)

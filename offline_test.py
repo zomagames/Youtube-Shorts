@@ -1,0 +1,92 @@
+"""Turns scene images + voice + word timings into one 1080x1920 Short with ffmpeg."""
+import math
+import subprocess
+from pathlib import Path
+
+from .captions import build_ass
+from .config import FPS, H, W
+
+
+def run(cmd, cwd=None):
+    p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    if p.returncode != 0:
+        raise RuntimeError(f"ffmpeg/ffprobe failed ({cmd[0]}):\n{p.stderr[-1800:]}")
+    return p
+
+
+def duration(path):
+    out = run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(path)])
+    return float(out.stdout.strip())
+
+
+def _zoompan(kind, n):
+    cx, cy = "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
+    if kind == 0:    # slow zoom in
+        z, x, y = f"1+0.25*on/{n}", cx, cy
+    elif kind == 1:  # slow zoom out
+        z, x, y = f"1.25-0.25*on/{n}", cx, cy
+    elif kind == 2:  # pan left -> right
+        z, x, y = "1.2", f"(iw-iw/zoom)*on/{n}", cy
+    elif kind == 3:  # pan right -> left
+        z, x, y = "1.2", f"(iw-iw/zoom)*(1-on/{n})", cy
+    else:            # tilt up
+        z, x, y = "1.2", cx, f"(ih-ih/zoom)*(1-on/{n})"
+    return f"zoompan=z='{z}':x='{x}':y='{y}':d={n}:s={W}x{H}:fps={FPS}"
+
+
+def _clip(image, dur, kind, out):
+    n = max(int(math.ceil(dur * FPS)), 2)
+    vf = (
+        "scale=1620:2880:force_original_aspect_ratio=increase,crop=1620:2880,"
+        f"{_zoompan(kind, n)},format=yuv420p"
+    )
+    run(["ffmpeg", "-y", "-i", str(image), "-vf", vf, "-frames:v", str(n), "-r", str(FPS),
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", str(out)])
+
+
+def build_video(scenes, work, out, music=None):
+    """
+    scenes: [{'image': path, 'audio': path, 'words': [{'text','start','end'}]}]
+            word times are relative to that scene's audio file.
+    Returns the final duration in seconds.
+    """
+    work, out = Path(work), Path(out)
+    work.mkdir(parents=True, exist_ok=True)
+    out.parent.mkdir(parents=True, exist_ok=True)
+
+    motions = [0, 2, 1, 3, 4]
+    wavs, clips, all_words, offset = [], [], [], 0.0
+    for i, s in enumerate(scenes):
+        wav = work / f"scene{i}.wav"
+        # small breath of silence after each scene, normalised format for clean concat
+        run(["ffmpeg", "-y", "-i", str(s["audio"]), "-af", "apad=pad_dur=0.3",
+             "-ar", "44100", "-ac", "2", str(wav)])
+        d = duration(wav)
+        clip = work / f"clip{i}.mp4"
+        _clip(s["image"], d, motions[i % len(motions)], clip)
+        for w in s["words"]:
+            all_words.append({"text": w["text"], "start": offset + w["start"], "end": offset + w["end"]})
+        wavs.append(wav)
+        clips.append(clip)
+        offset += d
+
+    (work / "audio_list.txt").write_text("".join(f"file '{p}'\n" for p in wavs))
+    (work / "video_list.txt").write_text("".join(f"file '{p}'\n" for p in clips))
+    voice = work / "voice.wav"
+    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(work / "audio_list.txt"), "-c", "copy", str(voice)])
+
+    build_ass(all_words, work / "captions.ass")
+
+    cmd = ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(work / "video_list.txt"), "-i", str(voice)]
+    if music and Path(music).exists():
+        cmd += ["-stream_loop", "-1", "-i", str(music),
+                "-filter_complex",
+                "[1:a]volume=1.0[v];[2:a]volume=0.10[m];[v][m]amix=inputs=2:duration=first,volume=2[a]",
+                "-map", "0:v", "-map", "[a]"]
+    else:
+        cmd += ["-map", "0:v", "-map", "1:a"]
+    cmd += ["-vf", "ass=captions.ass", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+            "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "160k",
+            "-movflags", "+faststart", "-shortest", str(out.resolve())]
+    run(cmd, cwd=str(work))  # cwd = work dir so the ass path stays simple
+    return duration(out)
