@@ -2,7 +2,8 @@ name: Daily Short
 
 on:
   schedule:
-    - cron: "0 15 * * *"   # every day 15:00 UTC (16:00 in Albania in winter, 17:00 in summer)
+    - cron: "0 8 * * *"    # 08:00 UTC (09:00 Albania winter / 10:00 summer)
+    - cron: "0 17 * * *"   # 17:00 UTC (18:00 Albania winter / 19:00 summer)
   workflow_dispatch:
     inputs:
       action:
