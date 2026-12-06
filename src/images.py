@@ -21,7 +21,7 @@ def _cloudflare(prompt, path, seed):
     last = None
     # Try the documented parameters first, then the bare minimum.
     for body in ({"prompt": prompt, "steps": 4}, {"prompt": prompt}):
-        r = requests.post(url, headers={"Authorization": f"Bearer {token}"}, json=body, timeout=120)
+        r = requests.post(url, headers={"Authorization": f"Bearer {token}"}, json=body, timeout=45)
         if r.status_code == 200:
             data = r.json()
             b64 = (data.get("result") or {}).get("image") or data.get("image")
@@ -37,12 +37,12 @@ def _cloudflare(prompt, path, seed):
 
 
 def _pollinations(prompt, path, seed):
-    time.sleep(15)  # the anonymous tier rate-limits quickly (HTTP 402/429)
+    time.sleep(8)  # the anonymous tier rate-limits quickly (HTTP 402/429)
     url = f"https://image.pollinations.ai/prompt/{quote(prompt[:1500])}"
     r = requests.get(
         url,
         params={"width": 768, "height": 1344, "seed": seed, "nologo": "true", "model": "flux"},
-        timeout=180,
+        timeout=60,
     )
     r.raise_for_status()
     if not r.headers.get("content-type", "").startswith("image"):
@@ -62,6 +62,7 @@ def make_image(scene_prompt, path, seed):
                     return name
                 errors.append(f"{name}: file too small")
             except Exception as e:
-                errors.append(f"{name}: {e}")
+                errors.append(f"{name}: {str(e)[:300]}")
+                print(f"[image] {name} attempt {attempt + 1} failed: {str(e)[:300]}", flush=True)
                 time.sleep(3)
     raise RuntimeError("Image generation failed -> " + " | ".join(errors))

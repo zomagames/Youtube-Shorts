@@ -38,6 +38,7 @@ jobs:
 
       - name: Run
         env:
+          PYTHONUNBUFFERED: "1"
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENROUTER_MODELS: ${{ vars.OPENROUTER_MODELS }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
