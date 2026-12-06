@@ -53,7 +53,8 @@ SCRIPT:
 
 def _chat(messages, temperature=0.9, timeout=90):
     key = os.environ["OPENROUTER_API_KEY"]
-    models = [m.strip() for m in os.environ.get("OPENROUTER_MODELS", DEFAULT_MODELS).split(",") if m.strip()]
+    # `or`, not a default argument: GitHub passes an unset variable as an empty string.
+    models = [m.strip() for m in (os.environ.get("OPENROUTER_MODELS") or DEFAULT_MODELS).split(",") if m.strip()]
     last = None
     for model in models:
         for attempt in range(2):
