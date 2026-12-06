@@ -20,17 +20,29 @@ def duration(path):
 
 
 def _zoompan(kind, n):
-    cx, cy = "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
-    if kind == 0:    # slow zoom in
-        z, x, y = f"1+0.25*on/{n}", cx, cy
-    elif kind == 1:  # slow zoom out
-        z, x, y = f"1.25-0.25*on/{n}", cx, cy
-    elif kind == 2:  # pan left -> right
-        z, x, y = "1.2", f"(iw-iw/zoom)*on/{n}", cy
-    elif kind == 3:  # pan right -> left
-        z, x, y = "1.2", f"(iw-iw/zoom)*(1-on/{n})", cy
-    else:            # tilt up
-        z, x, y = "1.2", cx, f"(ih-ih/zoom)*(1-on/{n})"
+    """Stronger Ken Burns movements."""
+    cx = "iw/2-(iw/zoom/2)"
+    cy = "ih/2-(ih/zoom/2)"
+
+    if kind == 0:  # strong zoom in
+        z = f"1+0.45*on/{n}"
+        x, y = cx, cy
+    elif kind == 1:  # strong zoom out
+        z = f"1.45-0.45*on/{n}"
+        x, y = cx, cy
+    elif kind == 2:  # pan left → right
+        z = "1.35"
+        x = f"(iw-iw/zoom)*on/{n}"
+        y = cy
+    elif kind == 3:  # pan right → left
+        z = "1.35"
+        x = f"(iw-iw/zoom)*(1-on/{n})"
+        y = cy
+    else:  # tilt up + slight zoom
+        z = f"1.25+0.15*on/{n}"
+        x = cx
+        y = f"(ih-ih/zoom)*(1-on/{n})"
+
     return f"zoompan=z='{z}':x='{x}':y='{y}':d={n}:s={W}x{H}:fps={FPS}"
 
 

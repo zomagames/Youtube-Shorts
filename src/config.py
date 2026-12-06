@@ -10,8 +10,11 @@ VOICE_RATE = os.environ.get("EDGE_RATE", "+8%")
 
 # Added to every image prompt so all scenes share the same 3D look.
 IMAGE_STYLE = (
-    "stylized 3D animated render, Pixar-like, soft cinematic lighting, rich colors, "
-    "vertical composition, main subject centered, no text, no letters, no watermark"
+    "high quality stylized 3D render, Pixar / DreamWorks style, "
+    "soft volumetric lighting, rich saturated colors, "
+    "clean composition, main subject perfectly centered, "
+    "vertical 9:16 framing, no text, no letters, no watermark, "
+    "cinematic depth of field"
 )
 
 
