@@ -5,7 +5,7 @@ HEADER = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
 PlayResY: {H}
-WrapStyle: 2
+WrapStyle: 0
 ScaledBorderAndShadow: yes
 
 [V4+ Styles]
@@ -29,36 +29,53 @@ def _clean(w):
     return w.replace("{", "(").replace("}", ")").replace("\n", " ").upper()
 
 
-def _chunks(words, size=3):
-    cur = []
+MAX_CHARS = 16   # one caption line must fit the screen width at this font size
+MAX_WORDS = 3
+
+
+def _chunks(words):
+    cur, n = [], 0
     for w in words:
-        cur.append(w)
-        if len(cur) == size or w["text"].rstrip().endswith((".", "?", "!")):
+        t = _clean(w["text"])
+        if cur and (len(cur) >= MAX_WORDS or n + 1 + len(t) > MAX_CHARS):
             yield cur
-            cur = []
+            cur, n = [], 0
+        cur.append(w)
+        n += len(t) + (1 if n else 0)
+        if w["text"].rstrip().endswith((".", "?", "!", ",", ";", ":")):
+            yield cur
+            cur, n = [], 0
     if cur:
         yield cur
+
+
+def build_events(words):
+    """Returns [(start, end, chunk_index, word_index, chunk)] that NEVER overlap in time."""
+    ev = []
+    for chunk in _chunks(words):
+        for i, w in enumerate(chunk):
+            start = w["start"]
+            end = chunk[i + 1]["start"] if i + 1 < len(chunk) else w["end"] + 0.12
+            ev.append([start, end, chunk, i])
+    ev.sort(key=lambda e: e[0])
+    for k, e in enumerate(ev):
+        if k + 1 < len(ev):
+            e[1] = min(e[1], ev[k + 1][0])      # never run into the next caption
+        if k and e[0] < ev[k - 1][1]:
+            e[0] = ev[k - 1][1]
+        e[1] = max(e[1], e[0] + 0.04)           # keep a minimum visible time
+    # the max() above can push an end past the next start on very fast speech: fix once more
+    for k in range(len(ev) - 1):
+        if ev[k][1] > ev[k + 1][0]:
+            ev[k + 1][0] = ev[k][1]
+    return ev
 
 
 def build_ass(words, path):
     """words: [{'text','start','end'}] in absolute video time."""
     lines = [HEADER]
-    for chunk in _chunks(words):
-        for i, w in enumerate(chunk):
-            start = w["start"]
-            # End just before the next word starts (or a tiny bit after last word)
-            end = chunk[i + 1]["start"] if i + 1 < len(chunk) else w["end"] + 0.12
-
-            parts = []
-            for j, x in enumerate(chunk):
-                color = YELLOW if j == i else WHITE
-                parts.append(f"{color}{_clean(x['text'])}")
-
-            # Single clean line – no overlapping dialogues
-            text = " ".join(parts)
-            lines.append(
-                f"Dialogue: 0,{_ts(start)},{_ts(end)},Cap,,0,0,0,,{text}\n"
-            )
-
+    for start, end, chunk, i in build_events(words):
+        text = " ".join((YELLOW if j == i else WHITE) + _clean(x["text"]) for j, x in enumerate(chunk))
+        lines.append(f"Dialogue: 0,{_ts(start)},{_ts(end)},Cap,,0,0,0,,{text}\n")
     with open(path, "w", encoding="utf-8") as f:
         f.write("".join(lines))
