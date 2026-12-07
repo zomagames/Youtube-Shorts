@@ -1,41 +1,41 @@
 {
-  "topic": "Cleopatra vs iPhone timeline",
-  "title": "Cleopatra Was Closer to the iPhone Than the Pyramids",
-  "description": "Cleopatra lived closer in time to the first iPhone than to the construction of the Great Pyramid. The numbers prove history's timeline is wildly counterintuitive.",
+  "topic": "Cleopatra time gap",
+  "title": "Cleopatra Was Closer to the Moon Landing Than the Pyramids",
+  "description": "A surprising timeline fact that changes how you see ancient history. The numbers don't lie.",
   "tags": [
     "history",
+    "ancient egypt",
+    "space",
     "cleopatra",
     "pyramids",
-    "iphone",
+    "moon landing",
     "timeline",
-    "funfacts",
-    "shorts",
-    "education"
+    "facts"
   ],
   "scenes": [
     {
-      "narration": "Cleopatra lived much closer to the first iPhone than to the Great Pyramid.",
-      "image_prompt": "A golden smartphone floating above desert sand, with a massive pyramid in the background, dramatic lighting, 3D render."
+      "narration": "Cleopatra actually lived closer to the Moon landing than the pyramids.",
+      "image_prompt": "Split screen composition: left side Egyptian pyramids at sunset, right side Apollo 11 lunar module on Moon surface with Earth rising, wide cinematic angle, 3D animation"
     },
     {
-      "narration": "The Great Pyramid was completed around 2560 BC, over four thousand five hundred years ago.",
-      "image_prompt": "The Great Pyramid of Giza gleaming with white limestone casing stones, completed, under a clear blue sky, aerial view, 3D animation."
+      "narration": "The Great Pyramid was truly completed around 2560 BC, many thousands of years ago.",
+      "image_prompt": "Great Pyramid of Giza under construction, massive limestone blocks being positioned by ramps, aerial perspective, golden hour lighting, detailed 3D render"
     },
     {
-      "narration": "Cleopatra died in 30 BC, more than two thousand years after the pyramid.",
-      "image_prompt": "A carved stone relief showing a queen with a snake, ancient Egyptian style, 3D render."
+      "narration": "Cleopatra was born in 69 BC, over two thousand years after that.",
+      "image_prompt": "Ornate Egyptian royal barge floating on Nile River, gold decorations and canopy, low angle view, reflections in water, no people visible, 3D animation"
     },
     {
-      "narration": "The first iPhone was released in 2007, only two thousand thirty-seven years later.",
-      "image_prompt": "A sleek first-generation iPhone sitting on a minimalist white podium, soft studio lighting, 3D product render."
+      "narration": "The first Moon landing happened in 1969, nearly two thousand years after her.",
+      "image_prompt": "Apollo 11 lunar module Eagle on Moon surface, Earth visible as blue marble in black sky, crisp shadows, close up camera angle, photorealistic 3D"
     },
     {
-      "narration": "So she was actually nearer to modern smartphones than to the ancient pyramid builders.",
-      "image_prompt": "A 3D timeline with a pyramid model at start, a smartphone model at end, a glowing dot positioned near the smartphone, clean minimalist style."
+      "narration": "That means she is much closer in time to the Moon landing.",
+      "image_prompt": "Vertical glowing timeline in dark space: pyramid silhouette at bottom, papyrus scroll in middle, rocket silhouette at top, connected by pulsing light lines, 3D motion graphics"
     },
     {
-      "narration": "The timeline of history is truly far stranger than most people ever realize.",
-      "image_prompt": "An hourglass where sand forms tiny pyramids and smartphones, blending together, surreal 3D animation."
+      "narration": "History stretches much farther and gets stranger than we usually ever realize.",
+      "image_prompt": "Macro shot of hourglass sand flowing, grains forming tiny pyramid shapes then crown shapes then rocket shapes in sequence, dramatic lighting, 3D animation"
     }
   ]
 }
