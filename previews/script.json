@@ -1,0 +1,40 @@
+{
+  "topic": "Cleopatra iPhone Timeline",
+  "title": "Cleopatra Was Closer to the iPhone Than the Pyramids",
+  "description": "The last pharaoh lived nearer in time to smartphones than to the pyramids' construction.",
+  "tags": [
+    "history",
+    "ancient egypt",
+    "cleopatra",
+    "pyramids",
+    "technology",
+    "time",
+    "facts"
+  ],
+  "scenes": [
+    {
+      "narration": "Cleopatra lived much closer to the first iPhone than the pyramids' construction.",
+      "image_prompt": "Golden Egyptian pyramid on left, sleek smartphone on right, separated by flowing sand"
+    },
+    {
+      "narration": "The Great Pyramid stood ancient for thousands of years before her royal birth.",
+      "image_prompt": "Massive Great Pyramid at sunrise, tiny camel caravan at base showing enormous scale"
+    },
+    {
+      "narration": "More than twenty-five centuries separated her from the pharaohs who built it.",
+      "image_prompt": "Hourglass with sand flowing from pyramid-building era into Cleopatra era artifacts"
+    },
+    {
+      "narration": "Yet barely twenty centuries lie between her reign and modern smartphone technology.",
+      "image_prompt": "Weathered Cleopatra stone bust beside glowing modern smartphone on stone pedestal"
+    },
+    {
+      "narration": "She never witnessed a pyramid rising, but could have held an iPhone.",
+      "image_prompt": "Ancient stone blocks being hauled up pyramid ramp, morphing into handheld phone"
+    },
+    {
+      "narration": "Time folds backward, making ancient history feel surprisingly near to us right now.",
+      "image_prompt": "Sand timer running backward, mixing hieroglyphs and digital icons in golden grains"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,DejaVu Sans,72,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,6,3,2,80,80,430,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:00.79,Cap,,0,0,0,,{\fs69}{\c&H00FFFF&}CLEOPATRA {\c&HFFFFFF&}LIVED
+Dialogue: 0,0:00:00.79,0:00:01.04,Cap,,0,0,0,,{\fs69}{\c&HFFFFFF&}CLEOPATRA {\c&H00FFFF&}LIVED
+Dialogue: 0,0:00:01.04,0:00:01.26,Cap,,0,0,0,,{\fs72}{\c&H00FFFF&}MUCH {\c&HFFFFFF&}CLOSER {\c&HFFFFFF&}TO
+Dialogue: 0,0:00:01.26,0:00:01.69,Cap,,0,0,0,,{\fs72}{\c&HFFFFFF&}MUCH {\c&H00FFFF&}CLOSER {\c&HFFFFFF&}TO
+Dialogue: 0,0:00:01.69,0:00:01.77,Cap,,0,0,0,,{\fs72}{\c&HFFFFFF&}MUCH {\c&HFFFFFF&}CLOSER {\c&H00FFFF&}TO
+Dialogue: 0,0:00:01.77,0:00:01.87,Cap,,0,0,0,,{\fs64}{\c&H00FFFF&}THE {\c&HFFFFFF&}FIRST {\c&HFFFFFF&}IPHONE
+Dialogue: 0,0:00:01.87,0:00:02.28,Cap,,0,0,0,,{\fs64}{\c&HFFFFFF&}THE {\c&H00FFFF&}FIRST {\c&HFFFFFF&}IPHONE
+Dialogue: 0,0:00:02.28,0:00:02.73,Cap,,0,0,0,,{\fs64}{\c&HFFFFFF&}THE {\c&HFFFFFF&}FIRST {\c&H00FFFF&}IPHONE
+Dialogue: 0,0:00:02.73,0:00:02.83,Cap,,0,0,0,,{\fs72}{\c&H00FFFF&}THAN {\c&HFFFFFF&}THE
+Dialogue: 0,0:00:02.83,0:00:02.91,Cap,,0,0,0,,{\fs72}{\c&HFFFFFF&}THAN {\c&H00FFFF&}THE
+Dialogue: 0,0:00:02.91,0:00:03.38,Cap,,0,0,0,,{\fs72}{\c&H00FFFF&}PYRAMIDS'
+Dialogue: 0,0:00:03.38,0:00:04.67,Cap,,0,0,0,,{\fs64}{\c&H00FFFF&}CONSTRUCTION {\c&HFFFFFF&}THE
+Dialogue: 0,0:00:04.67,0:00:04.85,Cap,,0,0,0,,{\fs64}{\c&HFFFFFF&}CONSTRUCTION {\c&H00FFFF&}THE
+Dialogue: 0,0:00:04.85,0:00:05.12,Cap,,0,0,0,,{\fs72}{\c&H00FFFF&}GREAT {\c&HFFFFFF&}PYRAMID
+Dialogue: 0,0:00:05.12,0:00:05.54,Cap,,0,0,0,,{\fs72}{\c&HFFFFFF&}GREAT {\c&H00FFFF&}PYRAMID
+Dialogue: 0,0:00:05.54,0:00:05.82,Cap,,0,0,0,,{\fs72}{\c&H00FFFF&}STOOD {\c&HFFFFFF&}ANCIENT
+Dialogue: 0,0:00:05.82,0:00:06.14,Cap,,0,0,0,,{\fs72}{\c&HFFFFFF&}STOOD {\c&H00FFFF&}ANCIENT
+Dialogue: 0,0:00:06.14,0:00:06.28,Cap,,0,0,0,,{\fs64}{\c&H00FFFF&}FOR {\c&HFFFFFF&}THOUSANDS {\c&HFFFFFF&}OF
+Dialogue: 0,0:00:06.28,0:00:06.78,Cap,,0,0,0,,{\fs64}{\c&HFFFFFF&}FOR {\c&H00FFFF&}THOUSANDS {\c&HFFFFFF&}OF
+Dialogue: 0,0:00:06.78,0:00:06.87,Cap,,0,0,0,,{\fs64}{\c&HFFFFFF&}FOR {\c&HFFFFFF&}THOUSANDS {\c&H00FFFF&}OF
+Dialogue: 0,0:00:06.87,0:00:07.18,Cap,,0,0,0,,{\fs64}{\c&H00FFFF&}YEARS {\c&HFFFFFF&}BEFORE {\c&HFFFFFF&}HER
+Dialogue: 0,0:00:07.18,0:00:07.54,Cap,,0,0,0,,{\fs64}{\c&HFFFFFF&}YEARS {\c&H00FFFF&}BEFORE {\c&HFFFFFF&}HER
+Dialogue: 0,0:00:07.54,0:00:07.69,Cap,,0,0,0,,{\fs64}{\c&HFFFFFF&}YEARS {\c&HFFFFFF&}BEFORE {\c&H00FFFF&}HER
+Dialogue: 0,0:00:07.69,0:00:08.01,Cap,,0,0,0,,{\fs64}{\c&H00FFFF&}ROYAL {\c&HFFFFFF&}BIRTH {\c&HFFFFFF&}MORE
+Dialogue: 0,0:00:08.01,0:00:09.12,Cap,,0,0,0,,{\fs64}{\c&HFFFFFF&}ROYAL {\c&H00FFFF&}BIRTH {\c&HFFFFFF&}MORE
+Dialogue: 0,0:00:09.12,0:00:09.36,Cap,,0,0,0,,{\fs64}{\c&HFFFFFF&}ROYAL {\c&HFFFFFF&}BIRTH {\c&H00FFFF&}MORE
+Dialogue: 0,0:00:09.36,0:00:09.47,Cap,,0,0,0,,{\fs64}{\c&H00FFFF&}THAN {\c&HFFFFFF&}TWENTY-FIVE
+Dialogue: 0,0:00:09.47,0:00:10.00,Cap,,0,0,0,,{\fs64}{\c&HFFFFFF&}THAN {\c&H00FFFF&}TWENTY-FIVE
+Dialogue: 0,0:00:10.00,0:00:10.48,Cap,,0,0,0,,{\fs72}{\c&H00FFFF&}CENTURIES
+Dialogue: 0,0:00:10.48,0:00:10.95,Cap,,0,0,0,,{\fs72}{\c&H00FFFF&}SEPARATED {\c&HFFFFFF&}HER
+Dialogue: 0,0:00:10.95,0:00:11.11,Cap,,0,0,0,,{\fs72}{\c&HFFFFFF&}SEPARATED {\c&H00FFFF&}HER
+Dialogue: 0,0:00:11.11,0:00:11.25,Cap,,0,0,0,,{\fs72}{\c&H00FFFF&}FROM {\c&HFFFFFF&}THE
+Dialogue: 0,0:00:11.25,0:00:11.32,Cap,,0,0,0,,{\fs72}{\c&HFFFFFF&}FROM {\c&H00FFFF&}THE
+Dialogue: 0,0:00:11.32,0:00:11.76,Cap,,0,0,0,,{\fs72}{\c&H00FFFF&}PHARAOHS {\c&HFFFFFF&}WHO
+Dialogue: 0,0:00:11.76,0:00:11.87,Cap,,0,0,0,,{\fs72}{\c&HFFFFFF&}PHARAOHS {\c&H00FFFF&}WHO
+Dialogue: 0,0:00:11.87,0:00:12.14,Cap,,0,0,0,,{\fs72}{\c&H00FFFF&}BUILT {\c&HFFFFFF&}IT {\c&HFFFFFF&}YET
+Dialogue: 0,0:00:12.14,0:00:13.00,Cap,,0,0,0,,{\fs72}{\c&HFFFFFF&}BUILT {\c&H00FFFF&}IT {\c&HFFFFFF&}YET
+Dialogue: 0,0:00:13.00,0:00:13.24,Cap,,0,0,0,,{\fs72}{\c&HFFFFFF&}BUILT {\c&HFFFFFF&}IT {\c&H00FFFF&}YET
+Dialogue: 0,0:00:13.24,0:00:13.52,Cap,,0,0,0,,{\fs72}{\c&H00FFFF&}BARELY {\c&HFFFFFF&}TWENTY
+Dialogue: 0,0:00:13.52,0:00:13.79,Cap,,0,0,0,,{\fs72}{\c&HFFFFFF&}BARELY {\c&H00FFFF&}TWENTY
+Dialogue: 0,0:00:13.79,0:00:14.30,Cap,,0,0,0,,{\fs72}{\c&H00FFFF&}CENTURIES {\c&HFFFFFF&}LIE
+Dialogue: 0,0:00:14.30,0:00:14.45,Cap,,0,0,0,,{\fs72}{\c&HFFFFFF&}CENTURIES {\c&H00FFFF&}LIE
+Dialogue: 0,0:00:14.45,0:00:14.79,Cap,,0,0,0,,{\fs72}{\c&H00FFFF&}BETWEEN {\c&HFFFFFF&}HER
+Dialogue: 0,0:00:14.79,0:00:14.97,Cap,,0,0,0,,{\fs72}{\c&HFFFFFF&}BETWEEN {\c&H00FFFF&}HER
+Dialogue: 0,0:00:14.97,0:00:15.35,Cap,,0,0,0,,{\fs64}{\c&H00FFFF&}REIGN {\c&HFFFFFF&}AND {\c&HFFFFFF&}MODERN
+Dialogue: 0,0:00:15.35,0:00:15.45,Cap,,0,0,0,,{\fs64}{\c&HFFFFFF&}REIGN {\c&H00FFFF&}AND {\c&HFFFFFF&}MODERN
+Dialogue: 0,0:00:15.45,0:00:15.84,Cap,,0,0,0,,{\fs64}{\c&HFFFFFF&}REIGN {\c&HFFFFFF&}AND {\c&H00FFFF&}MODERN
+Dialogue: 0,0:00:15.84,0:00:16.34,Cap,,0,0,0,,{\fs72}{\c&H00FFFF&}SMARTPHONE
+Dialogue: 0,0:00:16.34,0:00:17.74,Cap,,0,0,0,,{\fs72}{\c&H00FFFF&}TECHNOLOGY {\c&HFFFFFF&}SHE
+Dialogue: 0,0:00:17.74,0:00:17.94,Cap,,0,0,0,,{\fs72}{\c&HFFFFFF&}TECHNOLOGY {\c&H00FFFF&}SHE
+Dialogue: 0,0:00:17.94,0:00:18.18,Cap,,0,0,0,,{\fs69}{\c&H00FFFF&}NEVER {\c&HFFFFFF&}WITNESSED
+Dialogue: 0,0:00:18.18,0:00:18.53,Cap,,0,0,0,,{\fs69}{\c&HFFFFFF&}NEVER {\c&H00FFFF&}WITNESSED
+Dialogue: 0,0:00:18.53,0:00:18.57,Cap,,0,0,0,,{\fs64}{\c&H00FFFF&}A {\c&HFFFFFF&}PYRAMID {\c&HFFFFFF&}RISING
+Dialogue: 0,0:00:18.57,0:00:18.99,Cap,,0,0,0,,{\fs64}{\c&HFFFFFF&}A {\c&H00FFFF&}PYRAMID {\c&HFFFFFF&}RISING
+Dialogue: 0,0:00:18.99,0:00:19.56,Cap,,0,0,0,,{\fs64}{\c&HFFFFFF&}A {\c&HFFFFFF&}PYRAMID {\c&H00FFFF&}RISING
+Dialogue: 0,0:00:19.68,0:00:19.83,Cap,,0,0,0,,{\fs72}{\c&H00FFFF&}BUT {\c&HFFFFFF&}COULD {\c&HFFFFFF&}HAVE
+Dialogue: 0,0:00:19.83,0:00:20.01,Cap,,0,0,0,,{\fs72}{\c&HFFFFFF&}BUT {\c&H00FFFF&}COULD {\c&HFFFFFF&}HAVE
+Dialogue: 0,0:00:20.01,0:00:20.11,Cap,,0,0,0,,{\fs72}{\c&HFFFFFF&}BUT {\c&HFFFFFF&}COULD {\c&H00FFFF&}HAVE
+Dialogue: 0,0:00:20.11,0:00:20.30,Cap,,0,0,0,,{\fs72}{\c&H00FFFF&}HELD {\c&HFFFFFF&}AN {\c&HFFFFFF&}IPHONE
+Dialogue: 0,0:00:20.30,0:00:20.38,Cap,,0,0,0,,{\fs72}{\c&HFFFFFF&}HELD {\c&H00FFFF&}AN {\c&HFFFFFF&}IPHONE
+Dialogue: 0,0:00:20.38,0:00:20.95,Cap,,0,0,0,,{\fs72}{\c&HFFFFFF&}HELD {\c&HFFFFFF&}AN {\c&H00FFFF&}IPHONE
+Dialogue: 0,0:00:21.57,0:00:21.85,Cap,,0,0,0,,{\fs72}{\c&H00FFFF&}TIME {\c&HFFFFFF&}FOLDS
+Dialogue: 0,0:00:21.85,0:00:22.11,Cap,,0,0,0,,{\fs72}{\c&HFFFFFF&}TIME {\c&H00FFFF&}FOLDS
+Dialogue: 0,0:00:22.11,0:00:22.76,Cap,,0,0,0,,{\fs69}{\c&H00FFFF&}BACKWARD {\c&HFFFFFF&}MAKING
+Dialogue: 0,0:00:22.76,0:00:23.07,Cap,,0,0,0,,{\fs69}{\c&HFFFFFF&}BACKWARD {\c&H00FFFF&}MAKING
+Dialogue: 0,0:00:23.07,0:00:23.39,Cap,,0,0,0,,{\fs69}{\c&H00FFFF&}ANCIENT {\c&HFFFFFF&}HISTORY
+Dialogue: 0,0:00:23.39,0:00:23.79,Cap,,0,0,0,,{\fs69}{\c&HFFFFFF&}ANCIENT {\c&H00FFFF&}HISTORY
+Dialogue: 0,0:00:23.79,0:00:24.03,Cap,,0,0,0,,{\fs72}{\c&H00FFFF&}FEEL
+Dialogue: 0,0:00:24.03,0:00:24.69,Cap,,0,0,0,,{\fs72}{\c&H00FFFF&}SURPRISINGLY
+Dialogue: 0,0:00:24.69,0:00:24.90,Cap,,0,0,0,,{\fs72}{\c&H00FFFF&}NEAR {\c&HFFFFFF&}TO {\c&HFFFFFF&}US
+Dialogue: 0,0:00:24.90,0:00:24.99,Cap,,0,0,0,,{\fs72}{\c&HFFFFFF&}NEAR {\c&H00FFFF&}TO {\c&HFFFFFF&}US
+Dialogue: 0,0:00:24.99,0:00:25.18,Cap,,0,0,0,,{\fs72}{\c&HFFFFFF&}NEAR {\c&HFFFFFF&}TO {\c&H00FFFF&}US
+Dialogue: 0,0:00:25.18,0:00:25.42,Cap,,0,0,0,,{\fs72}{\c&H00FFFF&}RIGHT {\c&HFFFFFF&}NOW
+Dialogue: 0,0:00:25.42,0:00:25.81,Cap,,0,0,0,,{\fs72}{\c&HFFFFFF&}RIGHT {\c&H00FFFF&}NOW
