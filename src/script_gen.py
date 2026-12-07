@@ -58,12 +58,43 @@ SCRIPT:
 {text}"""
 
 
+def _free_models():
+    """Ask OpenRouter which models are free RIGHT NOW (names go stale quickly). Biggest first."""
+    override = (os.environ.get("OPENROUTER_MODELS") or "").strip()
+    if override:
+        return [m.strip() for m in override.split(",") if m.strip()]
+    found = []
+    try:
+        r = requests.get("https://openrouter.ai/api/v1/models", timeout=30)
+        r.raise_for_status()
+        for m in r.json().get("data", []):
+            mid = m.get("id", "")
+            pr = m.get("pricing") or {}
+            try:
+                free = float(pr.get("prompt", 1)) == 0 and float(pr.get("completion", 1)) == 0
+            except (TypeError, ValueError):
+                free = False
+            outs = (m.get("architecture") or {}).get("output_modalities") or ["text"]
+            bad = any(x in mid.lower() for x in ("embed", "guard", "vision", "image", "audio", "-vl", "coder", "moderation"))
+            if mid and free and outs == ["text"] and not bad and (m.get("context_length") or 0) >= 16000:
+                nums = re.findall(r"(\d+(?:\.\d+)?)b", mid.lower())
+                size = max((float(n) for n in nums), default=0.0)
+                found.append((size, mid))
+        found.sort(reverse=True)
+        print(f"[script] {len(found)} free models available right now")
+    except Exception as e:
+        print(f"[script] could not list free models ({e}); using built-in list")
+    ids = [mid for _, mid in found[:8]]
+    for m in DEFAULT_MODELS.split(","):
+        if m not in ids:
+            ids.append(m)
+    return ids
+
+
 def _chat(messages, temperature=0.9, timeout=90):
     key = os.environ["OPENROUTER_API_KEY"]
-    # `or`, not a default argument: GitHub passes an unset variable as an empty string.
-    models = [m.strip() for m in (os.environ.get("OPENROUTER_MODELS") or DEFAULT_MODELS).split(",") if m.strip()]
     last = None
-    for model in models:
+    for model in _free_models():
         for attempt in range(2):
             try:
                 r = requests.post(
@@ -77,6 +108,9 @@ def _chat(messages, temperature=0.9, timeout=90):
                     json={"model": model, "messages": messages, "temperature": temperature},
                     timeout=timeout,
                 )
+                if r.status_code in (404, 400, 401, 403):
+                    last = f"{model}: HTTP {r.status_code} {r.text[:150]}"
+                    break  # model gone or request refused: do not retry this one
                 if r.status_code == 429 or r.status_code >= 500:
                     last = f"{model}: HTTP {r.status_code}"
                     time.sleep(5 * (attempt + 1))
@@ -86,10 +120,10 @@ def _chat(messages, temperature=0.9, timeout=90):
                 if content and content.strip():
                     return model, content
                 last = f"{model}: empty reply"
-            except Exception as e:  # network, auth, bad payload...
-                last = f"{model}: {e}"
+            except Exception as e:  # network, bad payload...
+                last = f"{model}: {str(e)[:200]}"
                 time.sleep(2)
-        print(f"[script] model failed, trying next: {last}")
+        print(f"[script] model failed, trying next: {last}", flush=True)
     raise RuntimeError(f"All OpenRouter models failed. Last error: {last}")
 
 
