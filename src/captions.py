@@ -10,7 +10,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,DejaVu Sans,68,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,6,3,2,80,80,280,1
+Style: Cap,DejaVu Sans,72,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,6,3,2,80,80,430,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -76,6 +76,8 @@ def build_ass(words, path):
     lines = [HEADER]
     for start, end, chunk, i in build_events(words):
         text = " ".join((YELLOW if j == i else WHITE) + _clean(x["text"]) for j, x in enumerate(chunk))
-        lines.append(f"Dialogue: 0,{_ts(start)},{_ts(end)},Cap,,0,0,0,,{text}\n")
+        n = sum(len(_clean(x["text"])) for x in chunk) + len(chunk) - 1
+        fs = max(44, min(72, int(880 / (0.85 * n))))   # long lines shrink instead of leaving the screen
+        lines.append(f"Dialogue: 0,{_ts(start)},{_ts(end)},Cap,,0,0,0,,{{\\fs{fs}}}{text}\n")
     with open(path, "w", encoding="utf-8") as f:
         f.write("".join(lines))

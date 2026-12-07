@@ -31,7 +31,12 @@ Rules:
   dates, numbers, names or quotes. If unsure about a detail, leave it out or pick another fact.
 - Scene 1 is a hook: a curious question or a shocking true statement. No greetings, no "did you know".
 - Last scene ends with a short punchy line that makes the fact land. No "subscribe", no "like".
-- Exactly 6 scenes. Each narration is 14-20 words. Total 90-115 words.
+- Exactly 6 scenes. Each narration is 10-16 words. Total 80-100 words.
+- Use simple everyday words a 12-year-old understands. No technical jargon (never words like
+  'epithelium', 'amygdala', 'neurons'); explain with comparisons instead.
+- Prefer facts with firm numbers or dates. Avoid statistics that scientists dispute or that are only
+  rough estimates (for example 'a trillion scents', 'we use 10% of our brain', 'goldfish memory').
+- Every scene adds something NEW. Never repeat the same idea. Build curiosity toward the last scene.
 - Each scene has an image_prompt: ONE concrete visual (subject, setting, camera angle) for a
   3D animated image. English. No text in the image. No real living people.
 {hint}
