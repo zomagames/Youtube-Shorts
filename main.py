@@ -65,6 +65,8 @@ def make_short(hist):
             topics.append(script["topic"])
             continue
 
+        (WORK / "script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False))
+
         print("--- images")
         for i, s in enumerate(script["scenes"]):
             img = WORK / f"scene{i}.jpg"
