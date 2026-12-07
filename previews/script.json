@@ -1,40 +1,41 @@
 {
-  "topic": "Cleopatra iPhone Timeline",
+  "topic": "Cleopatra vs iPhone timeline",
   "title": "Cleopatra Was Closer to the iPhone Than the Pyramids",
-  "description": "The last pharaoh lived nearer in time to smartphones than to the pyramids' construction.",
+  "description": "Cleopatra lived closer in time to the first iPhone than to the construction of the Great Pyramid. The numbers prove history's timeline is wildly counterintuitive.",
   "tags": [
     "history",
-    "ancient egypt",
     "cleopatra",
     "pyramids",
-    "technology",
-    "time",
-    "facts"
+    "iphone",
+    "timeline",
+    "funfacts",
+    "shorts",
+    "education"
   ],
   "scenes": [
     {
-      "narration": "Cleopatra lived much closer to the first iPhone than the pyramids' construction.",
-      "image_prompt": "Golden Egyptian pyramid on left, sleek smartphone on right, separated by flowing sand"
+      "narration": "Cleopatra lived much closer to the first iPhone than to the Great Pyramid.",
+      "image_prompt": "A golden smartphone floating above desert sand, with a massive pyramid in the background, dramatic lighting, 3D render."
     },
     {
-      "narration": "The Great Pyramid stood ancient for thousands of years before her royal birth.",
-      "image_prompt": "Massive Great Pyramid at sunrise, tiny camel caravan at base showing enormous scale"
+      "narration": "The Great Pyramid was completed around 2560 BC, over four thousand five hundred years ago.",
+      "image_prompt": "The Great Pyramid of Giza gleaming with white limestone casing stones, completed, under a clear blue sky, aerial view, 3D animation."
     },
     {
-      "narration": "More than twenty-five centuries separated her from the pharaohs who built it.",
-      "image_prompt": "Hourglass with sand flowing from pyramid-building era into Cleopatra era artifacts"
+      "narration": "Cleopatra died in 30 BC, more than two thousand years after the pyramid.",
+      "image_prompt": "A carved stone relief showing a queen with a snake, ancient Egyptian style, 3D render."
     },
     {
-      "narration": "Yet barely twenty centuries lie between her reign and modern smartphone technology.",
-      "image_prompt": "Weathered Cleopatra stone bust beside glowing modern smartphone on stone pedestal"
+      "narration": "The first iPhone was released in 2007, only two thousand thirty-seven years later.",
+      "image_prompt": "A sleek first-generation iPhone sitting on a minimalist white podium, soft studio lighting, 3D product render."
     },
     {
-      "narration": "She never witnessed a pyramid rising, but could have held an iPhone.",
-      "image_prompt": "Ancient stone blocks being hauled up pyramid ramp, morphing into handheld phone"
+      "narration": "So she was actually nearer to modern smartphones than to the ancient pyramid builders.",
+      "image_prompt": "A 3D timeline with a pyramid model at start, a smartphone model at end, a glowing dot positioned near the smartphone, clean minimalist style."
     },
     {
-      "narration": "Time folds backward, making ancient history feel surprisingly near to us right now.",
-      "image_prompt": "Sand timer running backward, mixing hieroglyphs and digital icons in golden grains"
+      "narration": "The timeline of history is truly far stranger than most people ever realize.",
+      "image_prompt": "An hourglass where sand forms tiny pyramids and smartphones, blending together, surreal 3D animation."
     }
   ]
 }
