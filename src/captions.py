@@ -1,23 +1,38 @@
-"""Word-by-word highlighted captions as an ASS subtitle file."""
-from .config import W, H
+"""Word-by-word highlighted captions as an ASS subtitle file.
+
+Design rules (so the text never jumps around):
+  * ONE fixed anchor point for every caption (\\an5\\pos): text is always centred on the same spot.
+  * ONE fixed font size. Only a very long single word is shrunk to stay on screen.
+  * Max 2 words per group, groups never overlap in time.
+  * The word being spoken is highlighted; a short pop-in plays when a new group appears.
+"""
+from .config import H, W
+
+FONT = "Anton"          # the file lives in fonts/ and is loaded through ffmpeg's fontsdir option
+FONT_SIZE = 170
+POS_X, POS_Y = W // 2, int(H * 0.64)   # above the area YouTube covers with its own buttons and title
+MAX_CHARS = 14
+MAX_WORDS = 2
+AVG_CHAR_W = 0.30       # measured: an uppercase Anton letter is about 0.26 x font size wide (generous)
+MAX_WIDTH = 900         # px; keeps a 90 px margin on each side
 
 HEADER = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
 PlayResY: {H}
-WrapStyle: 0
+WrapStyle: 2
 ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,DejaVu Sans,72,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,6,3,2,80,80,430,1
+Style: Cap,{FONT},{FONT_SIZE},&H00FFFFFF,&H00FFFFFF,&H00101010,&H90000000,0,0,0,0,100,100,2,0,1,11,5,5,60,60,60,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 
 WHITE = r"{\c&HFFFFFF&}"
-YELLOW = r"{\c&H00FFFF&}"  # ASS is BGR → this is yellow
+YELLOW = r"{\c&H00E5FF&}"   # ASS colours are BGR, so this is a warm yellow (#FFE500)
 
 
 def _ts(t):
@@ -27,10 +42,6 @@ def _ts(t):
 
 def _clean(w):
     return w.replace("{", "(").replace("}", ")").replace("\n", " ").upper()
-
-
-MAX_CHARS = 16   # one caption line must fit the screen width at this font size
-MAX_WORDS = 3
 
 
 def _chunks(words):
@@ -50,7 +61,7 @@ def _chunks(words):
 
 
 def build_events(words):
-    """Returns [(start, end, chunk_index, word_index, chunk)] that NEVER overlap in time."""
+    """Returns [[start, end, chunk, word_index]] that NEVER overlap in time."""
     ev = []
     for chunk in _chunks(words):
         for i, w in enumerate(chunk):
@@ -64,20 +75,29 @@ def build_events(words):
         if k and e[0] < ev[k - 1][1]:
             e[0] = ev[k - 1][1]
         e[1] = max(e[1], e[0] + 0.04)           # keep a minimum visible time
-    # the max() above can push an end past the next start on very fast speech: fix once more
-    for k in range(len(ev) - 1):
+    for k in range(len(ev) - 1):                # the max() above can push an end past the next start
         if ev[k][1] > ev[k + 1][0]:
             ev[k + 1][0] = ev[k][1]
     return ev
 
 
+def _size_for(n_chars):
+    """Fixed size, unless the line would not fit the screen (only very long words)."""
+    fit = int(MAX_WIDTH / (AVG_CHAR_W * max(n_chars, 1)))
+    return min(FONT_SIZE, max(60, fit))
+
+
 def build_ass(words, path):
     """words: [{'text','start','end'}] in absolute video time."""
     lines = [HEADER]
+    last_chunk = None
     for start, end, chunk, i in build_events(words):
         text = " ".join((YELLOW if j == i else WHITE) + _clean(x["text"]) for j, x in enumerate(chunk))
         n = sum(len(_clean(x["text"])) for x in chunk) + len(chunk) - 1
-        fs = max(44, min(72, int(880 / (0.85 * n))))   # long lines shrink instead of leaving the screen
-        lines.append(f"Dialogue: 0,{_ts(start)},{_ts(end)},Cap,,0,0,0,,{{\\fs{fs}}}{text}\n")
+        tags = rf"{{\an5\pos({POS_X},{POS_Y})\fs{_size_for(n)}}}"
+        if chunk is not last_chunk:   # pop-in only when a NEW group appears, not on each highlight change
+            tags += r"{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}"
+            last_chunk = chunk
+        lines.append(f"Dialogue: 0,{_ts(start)},{_ts(end)},Cap,,0,0,0,,{tags}{text}\n")
     with open(path, "w", encoding="utf-8") as f:
         f.write("".join(lines))

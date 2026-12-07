@@ -6,6 +6,9 @@ from pathlib import Path
 from .captions import build_ass
 from .config import FPS, H, W
 
+SS = 2  # supersampling factor for smooth motion
+FONTS_DIR = Path(__file__).resolve().parent.parent / "fonts"
+
 
 def run(cmd, cwd=None):
     p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
@@ -43,14 +46,17 @@ def _zoompan(kind, n):
         x = cx
         y = f"(ih-ih/zoom)*(1-on/{n})"
 
-    return f"zoompan=z='{z}':x='{x}':y='{y}':d={n}:s={W}x{H}:fps={FPS}"
+    return f"zoompan=z='{z}':x='{x}':y='{y}':d={n}:s={W * SS}x{H * SS}:fps={FPS}"
 
 
 def _clip(image, dur, kind, out):
     n = max(int(math.ceil(dur * FPS)), 2)
+    # zoompan rounds to whole pixels, which makes the picture wobble. Drawing it at 2x size and then
+    # scaling down hides the rounding, so the motion is smooth.
+    iw, ih = int(W * SS * 1.5), int(H * SS * 1.5)
     vf = (
-        "scale=1620:2880:force_original_aspect_ratio=increase,crop=1620:2880,"
-        f"{_zoompan(kind, n)},format=yuv420p"
+        f"scale={iw}:{ih}:force_original_aspect_ratio=increase,crop={iw}:{ih},"
+        f"{_zoompan(kind, n)},scale={W}:{H}:flags=lanczos,format=yuv420p"
     )
     run(["ffmpeg", "-y", "-i", str(image), "-vf", vf, "-frames:v", str(n), "-r", str(FPS),
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", str(out)])
@@ -97,7 +103,7 @@ def build_video(scenes, work, out, music=None):
                 "-map", "0:v", "-map", "[a]"]
     else:
         cmd += ["-map", "0:v", "-map", "1:a"]
-    cmd += ["-vf", "ass=captions.ass", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+    cmd += ["-vf", f"ass=captions.ass:fontsdir={FONTS_DIR}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
             "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "160k",
             "-movflags", "+faststart", "-shortest", str(out.resolve())]
     run(cmd, cwd=str(work))  # cwd = work dir so the ass path stays simple
