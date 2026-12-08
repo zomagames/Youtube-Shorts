@@ -1,41 +1,48 @@
 {
-  "topic": "Cleopatra time gap",
-  "title": "Cleopatra Was Closer to the Moon Landing Than the Pyramids",
-  "description": "A surprising timeline fact that changes how you see ancient history. The numbers don't lie.",
+  "topic": "Venus day longer than year",
+  "title": "Venus: Where a Day Outlasts a Year",
+  "description": "Venus rotates so slowly that one day lasts longer than its entire orbit around the Sun.",
   "tags": [
-    "history",
-    "ancient egypt",
     "space",
-    "cleopatra",
-    "pyramids",
-    "moon landing",
-    "timeline",
-    "facts"
+    "venus",
+    "planets",
+    "astronomy",
+    "science facts",
+    "shorts",
+    "education"
   ],
   "scenes": [
     {
-      "narration": "Cleopatra actually lived closer to the Moon landing than the pyramids.",
-      "image_prompt": "Split screen composition: left side Egyptian pyramids at sunset, right side Apollo 11 lunar module on Moon surface with Earth rising, wide cinematic angle, 3D animation"
+      "narration": "A single day on Venus lasts longer than its entire year.",
+      "image_prompt": "3D animation of Venus rotating slowly in space, visible day-night terminator line, cinematic lighting, starry background"
     },
     {
-      "narration": "The Great Pyramid was truly completed around 2560 BC, many thousands of years ago.",
-      "image_prompt": "Great Pyramid of Giza under construction, massive limestone blocks being positioned by ramps, aerial perspective, golden hour lighting, detailed 3D render"
+      "narration": "The planet spins backward, much slower than its trip around the Sun.",
+      "image_prompt": "Top-down view of solar system: Venus rotating clockwise while orbiting counter-clockwise, other planets faintly visible"
     },
     {
-      "narration": "Cleopatra was born in 69 BC, over two thousand years after that.",
-      "image_prompt": "Ornate Egyptian royal barge floating on Nile River, gold decorations and canopy, low angle view, reflections in water, no people visible, 3D animation"
+      "narration": "One full rotation takes a staggering 243 Earth days to complete.",
+      "image_prompt": "Close-up of Venus surface terrain, harsh rocky landscape, slow-moving sun creeping across orange sky"
     },
     {
-      "narration": "The first Moon landing happened in 1969, nearly two thousand years after her.",
-      "image_prompt": "Apollo 11 lunar module Eagle on Moon surface, Earth visible as blue marble in black sky, crisp shadows, close up camera angle, photorealistic 3D"
+      "narration": "Yet a full orbit around the Sun needs only 225 days.",
+      "image_prompt": "Venus moving along elliptical orbital path around glowing Sun, completing loop quickly, space background"
     },
     {
-      "narration": "That means she is much closer in time to the Moon landing.",
-      "image_prompt": "Vertical glowing timeline in dark space: pyramid silhouette at bottom, papyrus scroll in middle, rocket silhouette at top, connected by pulsing light lines, 3D motion graphics"
+      "narration": "There the Sun rises in the west and sets in the east.",
+      "image_prompt": "View from Venus surface: Sun rising on western horizon over jagged rocks, later setting on eastern horizon"
     },
     {
-      "narration": "History stretches much farther and gets stranger than we usually ever realize.",
-      "image_prompt": "Macro shot of hourglass sand flowing, grains forming tiny pyramid shapes then crown shapes then rocket shapes in sequence, dramatic lighting, 3D animation"
+      "narration": "Surface heat and pressure would instantly crush any human visitor flat.",
+      "image_prompt": "Extreme Venus surface: dense yellowish clouds pressing down, glowing hot rocks, oppressive atmosphere visualization"
+    },
+    {
+      "narration": "Despite this, Venus appears as the brightest star in our night sky.",
+      "image_prompt": "Earth night scene: Venus shining brilliantly as evening star above dark silhouette of trees and hills"
+    },
+    {
+      "narration": "A world where time itself seems to move in complete reverse.",
+      "image_prompt": "Abstract Venus globe with clock hands moving backward superimposed, surreal time-reversal concept, 3D animated style"
     }
   ]
 }
