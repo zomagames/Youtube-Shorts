@@ -31,7 +31,7 @@ Rules:
   dates, numbers, names or quotes. If unsure about a detail, leave it out or pick another fact.
 - Scene 1 is a hook: a curious question or a shocking true statement. No greetings, no "did you know".
 - Last scene ends with a short punchy line that makes the fact land. No "subscribe", no "like".
-- Exactly 6 scenes. Each narration is 10-16 words. Total 80-100 words.
+- Exactly 8 scenes. Each narration is 8-14 words (one short punchy sentence). Total 85-105 words.
 - Use simple everyday words a 12-year-old understands. No technical jargon (never words like
   'epithelium', 'amygdala', 'neurons'); explain with comparisons instead.
 - Prefer facts with firm numbers or dates. Avoid statistics that scientists dispute or that are only
@@ -137,8 +137,8 @@ def _json_from(text):
 
 def _validate(d):
     scenes = d.get("scenes")
-    if not isinstance(scenes, list) or not 5 <= len(scenes) <= 8:
-        raise ValueError("need 5-8 scenes")
+    if not isinstance(scenes, list) or not 6 <= len(scenes) <= 10:
+        raise ValueError("need 6-10 scenes")
     for s in scenes:
         if not str(s.get("narration", "")).strip() or not str(s.get("image_prompt", "")).strip():
             raise ValueError("scene missing narration or image_prompt")
