@@ -1,48 +1,49 @@
 {
-  "topic": "Wow Signal Mystery",
-  "title": "The 72-Second Space Signal That Vanished Forever",
-  "description": "In 1977 a telescope caught a 72-second signal from Sagittarius that matched hydrogen's frequency. It never repeated, and its source remains unknown.",
+  "topic": "Venus day longer than year",
+  "title": "What If a Day Lasted Longer Than a Year?",
+  "description": "On Venus, the planet spins so slowly that one day stretches past 243 Earth days, while its year ends at 225 days. The Sun rises in the west.",
   "tags": [
-    "space mystery",
-    "Wow Signal",
-    "radio astronomy",
-    "unsolved",
-    "1977",
-    "SETI",
-    "cosmic signal"
+    "space",
+    "venus",
+    "planets",
+    "astronomy",
+    "sciencefacts",
+    "whatif",
+    "solarsystem",
+    "shorts"
   ],
   "scenes": [
     {
-      "narration": "A mysterious 72-second space signal that never repeated again ever",
-      "image_prompt": "A large white radio telescope dish under a starry night sky, a thin bright blue pulse moving across the sky above it, low angle view"
+      "narration": "What if a single day lasted longer than a year?",
+      "image_prompt": "A cosmic hourglass floating in deep space, golden sand flowing upward against gravity, dramatic rim lighting, low camera angle looking up"
     },
     {
-      "narration": "It arrived from the constellation Sagittarius in August 1977 night sky",
-      "image_prompt": "The constellation Sagittarius as a pattern of bright stars against a dark sky, with a small red dot highlighting a specific region, wide angle view"
+      "narration": "On Venus this impossible situation actually happens every day.",
+      "image_prompt": "The planet Venus, a smooth pale-yellow cloud-covered globe with no rings and no moons, viewed from space at a slight three-quarter angle"
     },
     {
-      "narration": "The telescope printed a strange long code: six letters and numbers only",
-      "image_prompt": "A vintage dot matrix printer printing a long paper strip covered in small dot patterns, close-up side view"
+      "narration": "The planet rotates slower than it circles the Sun.",
+      "image_prompt": "Venus rotating slowly on its axis with a faint arrow indicating sluggish spin, its orbital path around the Sun visible as a thin ellipse, wide space view"
     },
     {
-      "narration": "Astronomer Jerry Ehman circled the code with red pen and wrote Wow excitedly",
-      "image_prompt": "A green CRT monitor showing a single highlighted line among static noise, close-up front view"
+      "narration": "One full Venus day stretches across 243 Earth days.",
+      "image_prompt": "Calendar pages flipping rapidly in zero gravity, each page marked Day 1 through Day 243, numbers bold and clear, extreme close-up macro shot"
     },
     {
-      "narration": "The signal matched the exact hydrogen frequency, nature's universal broadcast channel",
-      "image_prompt": "A glowing hydrogen atom with one proton and one electron, emitting a spherical wave in dark space, macro view"
+      "narration": "Yet the planet completes its orbit in 225 days.",
+      "image_prompt": "Venus completing a full orbit around the Sun, a counter displaying 225 days ticking down, top-down view of the inner solar system"
     },
     {
-      "narration": "No known natural object creates such a perfectly sharp, narrow beam shape",
-      "image_prompt": "A narrow intense blue laser-like beam cutting through a star-filled cosmos, side view"
+      "narration": "The Sun rises in the west and sets east.",
+      "image_prompt": "Rocky Venusian surface under thick yellow clouds, a dim yellow Sun rising on the western horizon, ground-level camera looking upward"
     },
     {
-      "narration": "Decades of long listening found no repeat, no second whisper ever again",
-      "image_prompt": "An array of radio telescope dishes in a desert plain under a starry sky, aerial view"
+      "narration": "You could have a birthday before tomorrow even arrives.",
+      "image_prompt": "A birthday cake with lit candles floating weightlessly beside a Venus calendar showing a birthday date appearing before the next day marker, surreal 3D composition"
     },
     {
-      "narration": "The universe whispered once, then fell silent forever after complete darkness",
-      "image_prompt": "A vast dark space with a single faint ripple fading into nothingness, deep space perspective"
+      "narration": "One long day outlasts the entire planetary year.",
+      "image_prompt": "Split screen comparison: left side a clock face stuck at 243 days for one day, right side a clock face at 225 days for one year, clean 3D render, isometric view"
     }
   ]
 }
