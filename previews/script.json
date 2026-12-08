@@ -1,48 +1,49 @@
 {
-  "topic": "Venus day longer than year",
-  "title": "Venus: Where a Day Outlasts a Year",
-  "description": "Venus rotates so slowly that one day lasts longer than its entire orbit around the Sun.",
+  "topic": "Microwave Oven Origin",
+  "title": "Why Your Microwave Exists: A Melted Chocolate Bar",
+  "description": "A radar engineer's melted snack led to the kitchen appliance that reheats your leftovers in seconds.",
   "tags": [
-    "space",
-    "venus",
-    "planets",
-    "astronomy",
-    "science facts",
-    "shorts",
-    "education"
+    "microwave",
+    "invention",
+    "history",
+    "science",
+    "food",
+    "technology",
+    "radar",
+    "accidental discovery"
   ],
   "scenes": [
     {
-      "narration": "A single day on Venus lasts longer than its entire year.",
-      "image_prompt": "3D animation of Venus rotating slowly in space, visible day-night terminator line, cinematic lighting, starry background"
+      "narration": "A chocolate bar melted in his pocket.",
+      "image_prompt": "Close-up of a wool pants pocket with a partially melted chocolate bar oozing through fabric, low angle, 3D animation"
     },
     {
-      "narration": "The planet spins backward, much slower than its trip around the Sun.",
-      "image_prompt": "Top-down view of solar system: Venus rotating clockwise while orbiting counter-clockwise, other planets faintly visible"
+      "narration": "Percy Spencer stood beside a massive experimental radar magnetron device.",
+      "image_prompt": "A 1940s radar magnetron tube with copper cooling fins and glass envelope on a metal workbench, side view, 3D animation"
     },
     {
-      "narration": "One full rotation takes a staggering 243 Earth days to complete.",
-      "image_prompt": "Close-up of Venus surface terrain, harsh rocky landscape, slow-moving sun creeping across orange sky"
+      "narration": "The powerful magnetron fired invisible waves that heated his chocolate.",
+      "image_prompt": "Blue wave particles radiating from a magnetron tube striking a chocolate bar, visualizing microwave energy, macro 3D animation"
     },
     {
-      "narration": "Yet a full orbit around the Sun needs only 225 days.",
-      "image_prompt": "Venus moving along elliptical orbital path around glowing Sun, completing loop quickly, space background"
+      "narration": "He correctly hypothesized the waves could cook other foods too.",
+      "image_prompt": "Hand holding raw popcorn kernels near a glowing magnetron tube, dramatic lighting, 3D animation"
     },
     {
-      "narration": "There the Sun rises in the west and sets in the east.",
-      "image_prompt": "View from Venus surface: Sun rising on western horizon over jagged rocks, later setting on eastern horizon"
+      "narration": "Popcorn kernels burst violently into white clouds across the laboratory.",
+      "image_prompt": "White popcorn exploding in slow motion inside a vintage laboratory, wide angle, 3D animation"
     },
     {
-      "narration": "Surface heat and pressure would instantly crush any human visitor flat.",
-      "image_prompt": "Extreme Venus surface: dense yellowish clouds pressing down, glowing hot rocks, oppressive atmosphere visualization"
+      "narration": "The first commercial model towered six feet tall weighing seven hundred fifty pounds.",
+      "image_prompt": "Huge 1947 Radarange microwave oven, brushed stainless steel, six feet tall, next to a generic human silhouette for scale, front view, 3D animation"
     },
     {
-      "narration": "Despite this, Venus appears as the brightest star in our night sky.",
-      "image_prompt": "Earth night scene: Venus shining brilliantly as evening star above dark silhouette of trees and hills"
+      "narration": "Today a compact metal box sits on almost every countertop.",
+      "image_prompt": "Sleek black countertop microwave on a modern kitchen counter, top-down angle, 3D animation"
     },
     {
-      "narration": "A world where time itself seems to move in complete reverse.",
-      "image_prompt": "Abstract Venus globe with clock hands moving backward superimposed, surreal time-reversal concept, 3D animated style"
+      "narration": "Your hot leftovers exist because of that melted chocolate snack.",
+      "image_prompt": "Steaming plate of pasta rotating inside a microwave interior, interior camera view, 3D animation"
     }
   ]
 }
