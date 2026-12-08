@@ -1,49 +1,48 @@
 {
-  "topic": "Microwave Oven Origin",
-  "title": "Why Your Microwave Exists: A Melted Chocolate Bar",
-  "description": "A radar engineer's melted snack led to the kitchen appliance that reheats your leftovers in seconds.",
+  "topic": "1961 Goldsboro nuclear incident",
+  "title": "The 1961 Nuclear Accident That Nearly Destroyed North Carolina",
+  "description": "A B-52 crash dropped two live hydrogen bombs on North Carolina. One bomb armed itself completely—only a single faulty switch prevented a 4-megaton detonation.",
   "tags": [
-    "microwave",
-    "invention",
-    "history",
-    "science",
-    "food",
-    "technology",
-    "radar",
-    "accidental discovery"
+    "nuclear history",
+    "cold war",
+    "broken arrow",
+    "1961 goldsboro",
+    "nuclear near miss",
+    "declassified",
+    "history facts"
   ],
   "scenes": [
     {
-      "narration": "A chocolate bar melted in his pocket.",
-      "image_prompt": "Close-up of a wool pants pocket with a partially melted chocolate bar oozing through fabric, low angle, 3D animation"
+      "narration": "A nuclear bomb nearly vaporized North Carolina in 1961.",
+      "image_prompt": "North Carolina tobacco farm fields under dramatic storm clouds, wide aerial view, early morning light"
     },
     {
-      "narration": "Percy Spencer stood beside a massive experimental radar magnetron device.",
-      "image_prompt": "A 1940s radar magnetron tube with copper cooling fins and glass envelope on a metal workbench, side view, 3D animation"
+      "narration": "A B-52 bomber shattered midair, dropping two live hydrogen bombs.",
+      "image_prompt": "Silver B-52 Stratofortress bomber breaking apart in midair, debris scattering, side view against blue sky"
     },
     {
-      "narration": "The powerful magnetron fired invisible waves that heated his chocolate.",
-      "image_prompt": "Blue wave particles radiating from a magnetron tube striking a chocolate bar, visualizing microwave energy, macro 3D animation"
+      "narration": "Each weapon carried 250 times the destructive power of Hiroshima.",
+      "image_prompt": "Two silver Mark 39 hydrogen bombs falling through clouds toward green farmland, high angle view"
     },
     {
-      "narration": "He correctly hypothesized the waves could cook other foods too.",
-      "image_prompt": "Hand holding raw popcorn kernels near a glowing magnetron tube, dramatic lighting, 3D animation"
+      "narration": "One bomb's parachute opened, activating three of four arming mechanisms.",
+      "image_prompt": "Single hydrogen bomb with white parachute deployed descending toward earth, close side view, parachute lines taut"
     },
     {
-      "narration": "Popcorn kernels burst violently into white clouds across the laboratory.",
-      "image_prompt": "White popcorn exploding in slow motion inside a vintage laboratory, wide angle, 3D animation"
+      "narration": "The last barrier was a single low-voltage safety switch.",
+      "image_prompt": "Close-up of a vintage 1960s low-voltage toggle switch on bomb casing, metal finger flip, macro detail"
     },
     {
-      "narration": "The first commercial model towered six feet tall weighing seven hundred fifty pounds.",
-      "image_prompt": "Huge 1947 Radarange microwave oven, brushed stainless steel, six feet tall, next to a generic human silhouette for scale, front view, 3D animation"
+      "narration": "Government experts later admitted one fragile switch prevented catastrophe.",
+      "image_prompt": "Declassified government document page with red 'TOP SECRET' stamp and handwritten notes, angled top-down view"
     },
     {
-      "narration": "Today a compact metal box sits on almost every countertop.",
-      "image_prompt": "Sleek black countertop microwave on a modern kitchen counter, top-down angle, 3D animation"
+      "narration": "A full detonation would have erased everything within eight miles.",
+      "image_prompt": "Circular blast radius map overlaid on North Carolina landscape, eight-mile ring marked, aerial map view"
     },
     {
-      "narration": "Your hot leftovers exist because of that melted chocolate snack.",
-      "image_prompt": "Steaming plate of pasta rotating inside a microwave interior, interior camera view, 3D animation"
+      "narration": "We survived because a thin wire held its position.",
+      "image_prompt": "Single thin copper wire strand stretched taut against black background, extreme macro, dramatic side lighting"
     }
   ]
 }
