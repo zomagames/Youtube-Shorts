@@ -62,6 +62,37 @@ def _clip(image, dur, kind, out):
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", str(out)])
 
 
+def _mix_sfx(work, voice, starts, total):
+    """Voice + very quiet ambient bed + a soft whoosh at every scene cut. All generated here (no copyright)."""
+    whoosh = work / "whoosh.wav"
+    run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anoisesrc=d=0.6:c=pink:a=0.6", "-af",
+         "highpass=f=300,lowpass=f=5000,afade=t=in:st=0:d=0.3,afade=t=out:st=0.3:d=0.3",
+         "-ar", "44100", "-ac", "2", str(whoosh)])
+    cuts = [max(t - 0.25, 0.0) for t in starts[1:]]            # starts just before each cut
+    cmd = ["ffmpeg", "-y", "-i", str(voice)]
+    for f in (110.0, 164.81, 220.0):
+        cmd += ["-f", "lavfi", "-t", f"{total:.2f}", "-i", f"sine=f={f}:r=44100"]
+    for _ in cuts:
+        cmd += ["-i", str(whoosh)]
+    parts = ["[1][2][3]amix=inputs=3:normalize=0,tremolo=f=0.2:d=0.5,lowpass=f=500,"
+             "aformat=channel_layouts=stereo,volume=0.08[bed]"]
+    labels = ["[0:a]", "[bed]"]
+    for k, t in enumerate(cuts):
+        ms = int(t * 1000)
+        parts.append(f"[{4 + k}]adelay={ms}|{ms},volume=0.25[w{k}]")
+        labels.append(f"[w{k}]")
+    parts.append("".join(labels) + f"amix=inputs={len(labels)}:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[a]")
+    out = work / "mixed.wav"
+    cmd += ["-filter_complex", ";".join(parts), "-map", "[a]", "-ar", "44100", "-ac", "2", str(out)]
+    run(cmd)
+    for name, f in (("voice", voice), ("mix", out)):          # levels go to the log so they can be checked
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(f), "-af", "volumedetect", "-f", "null", "-"],
+                           capture_output=True, text=True)
+        lv = [ln.split("]")[-1].strip() for ln in r.stderr.splitlines() if "mean_volume" in ln or "max_volume" in ln]
+        print(f"[audio] {name}: {', '.join(lv)}", flush=True)
+    return out
+
+
 def build_video(scenes, work, out, music=None):
     """
     scenes: [{'image': path, 'audio': path, 'words': [{'text','start','end'}]}]
@@ -73,7 +104,7 @@ def build_video(scenes, work, out, music=None):
     out.parent.mkdir(parents=True, exist_ok=True)
 
     motions = [0, 2, 1, 3, 4]
-    wavs, clips, all_words, offset = [], [], [], 0.0
+    wavs, clips, all_words, offset, starts = [], [], [], 0.0, []
     for i, s in enumerate(scenes):
         wav = work / f"scene{i}.wav"
         # small breath of silence after each scene, normalised format for clean concat
@@ -84,6 +115,7 @@ def build_video(scenes, work, out, music=None):
         _clip(s["image"], d, motions[i % len(motions)], clip)
         for w in s["words"]:
             all_words.append({"text": w["text"], "start": offset + w["start"], "end": offset + w["end"]})
+        starts.append(offset)
         wavs.append(wav)
         clips.append(clip)
         offset += d
@@ -92,6 +124,11 @@ def build_video(scenes, work, out, music=None):
     (work / "video_list.txt").write_text("".join(f"file '{p}'\n" for p in clips))
     voice = work / "voice.wav"
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(work / "audio_list.txt"), "-c", "copy", str(voice)])
+
+    try:
+        voice = _mix_sfx(work, voice, starts, offset)   # sound design; falls back to plain voice on any problem
+    except Exception as e:
+        print(f"[video] sound design skipped: {str(e)[:200]}")
 
     build_ass(all_words, work / "captions.ass")
 
