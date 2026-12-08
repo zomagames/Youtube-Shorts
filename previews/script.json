@@ -1,49 +1,48 @@
 {
-  "topic": "Venus day longer than year",
-  "title": "What If a Day Lasted Longer Than a Year?",
-  "description": "On Venus, the planet spins so slowly that one day stretches past 243 Earth days, while its year ends at 225 days. The Sun rises in the west.",
+  "topic": "Fast Radio Bursts mystery",
+  "title": "Mysterious Cosmic Radio Flashes Defy Explanation",
+  "description": "Astronomers detect brilliant millisecond radio bursts from deep space, but their origins remain unknown. No single theory accounts for all observed flashes.",
   "tags": [
-    "space",
-    "venus",
-    "planets",
+    "fast radio bursts",
+    "space mystery",
     "astronomy",
-    "sciencefacts",
-    "whatif",
-    "solarsystem",
-    "shorts"
+    "cosmic signals",
+    "unsolved phenomena",
+    "radio astronomy",
+    "deep space"
   ],
   "scenes": [
     {
-      "narration": "What if a single day lasted longer than a year?",
-      "image_prompt": "A cosmic hourglass floating in deep space, golden sand flowing upward against gravity, dramatic rim lighting, low camera angle looking up"
+      "narration": "Mysterious radio flashes strike Earth from deep space.",
+      "image_prompt": "A dark star-filled space background with a glowing blue-white radio pulse wave expanding toward a detailed Earth globe, viewed from a wide orbital perspective."
     },
     {
-      "narration": "On Venus this impossible situation actually happens every day.",
-      "image_prompt": "The planet Venus, a smooth pale-yellow cloud-covered globe with no rings and no moons, viewed from space at a slight three-quarter angle"
+      "narration": "First recorded in 2007, each very bright flash lasts only milliseconds.",
+      "image_prompt": "A massive radio telescope array under a clear night sky, a single intense point of light flashing briefly in the distant cosmos, low-angle view."
     },
     {
-      "narration": "The planet rotates slower than it circles the Sun.",
-      "image_prompt": "Venus rotating slowly on its axis with a faint arrow indicating sluggish spin, its orbital path around the Sun visible as a thin ellipse, wide space view"
+      "narration": "One burst can outshine the Sun's entire total output for days.",
+      "image_prompt": "A tiny ultra-bright flash beside a colossal glowing Sun, showing extreme energy contrast, side-view in space."
     },
     {
-      "narration": "One full Venus day stretches across 243 Earth days.",
-      "image_prompt": "Calendar pages flipping rapidly in zero gravity, each page marked Day 1 through Day 243, numbers bold and clear, extreme close-up macro shot"
+      "narration": "Some sources repeat, flashing from the exact same precise sky location.",
+      "image_prompt": "A static deep-space starfield where a single point repeatedly flashes at the exact same coordinates, wide-angle view."
     },
     {
-      "narration": "Yet the planet completes its orbit in 225 days.",
-      "image_prompt": "Venus completing a full orbit around the Sun, a counter displaying 225 days ticking down, top-down view of the inner solar system"
+      "narration": "Others appear once, mysteriously vanishing forever completely without a trace today.",
+      "image_prompt": "A lone brilliant flash erupting in empty space then fading to darkness, close-up transitioning to wide view."
     },
     {
-      "narration": "The Sun rises in the west and sets east.",
-      "image_prompt": "Rocky Venusian surface under thick yellow clouds, a dim yellow Sun rising on the western horizon, ground-level camera looking upward"
+      "narration": "Possible creators include highly magnetic neutron stars, black holes, or magnetars.",
+      "image_prompt": "Three compact cosmic objects side by side: a spinning neutron star with magnetic field lines, a black hole with glowing accretion disk, and a magnetar with intense magnetic loops, isometric view."
     },
     {
-      "narration": "You could have a birthday before tomorrow even arrives.",
-      "image_prompt": "A birthday cake with lit candles floating weightlessly beside a Venus calendar showing a birthday date appearing before the next day marker, surreal 3D composition"
+      "narration": "No single theory explains every burst observed across the universe today.",
+      "image_prompt": "A 3D map of the universe dotted with many flash points, connected by faint lines, viewed from a tilted perspective."
     },
     {
-      "narration": "One long day outlasts the entire planetary year.",
-      "image_prompt": "Split screen comparison: left side a clock face stuck at 243 days for one day, right side a clock face at 225 days for one year, clean 3D render, isometric view"
+      "narration": "The cosmos keeps sending mysterious signals we still cannot decode today.",
+      "image_prompt": "A sweeping radio wave pattern traveling through a star-filled void toward a distant radio telescope dish, dynamic perspective."
     }
   ]
 }
