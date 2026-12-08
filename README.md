@@ -38,12 +38,12 @@ the bot falls back to Pollinations.
    Google will warn the app is unverified: Advanced → continue.
 5. Add the three printed values as secrets: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`.
 
-### IMPORTANT: the YouTube audit
-YouTube locks videos uploaded through API projects that haven't passed an audit to **private**, and
-that lock can't be appealed (support.google.com/youtube/answer/7300965). A new project is unaudited.
-So until you pass the free "YouTube API Services - Audit and Quota Extension" form, every upload will
-be private and unusable. Apply for the audit as soon as step 4 works, using this project as the example.
-Meanwhile, run `dry-run` to build videos and download them from the run's Artifacts.
+### Is the YouTube audit needed?
+Probably not. Google's docs say uploads from unverified projects are not forced to private, and the default
+quota allows about 6 uploads a day. But an older help article says new API projects can be locked to private.
+Check the first real upload in YouTube Studio -> Content -> Visibility. If it says "Private" with a note about
+an unverified API project, apply for the free "YouTube API Services - Audit and Quota Extension" form.
+The test upload can be made safe: Actions -> Daily Short -> Run workflow -> action `post`, privacy `unlisted`.
 
 ### 5. First run
 Actions tab → **Daily Short** → Run workflow → `dry-run`. Download the `short` artifact and watch it.
@@ -55,8 +55,13 @@ When it looks good, run `post` once, then leave it. It runs daily at 15:00 UTC (
 - **Delete and post a new one:** Run workflow → `repost`.
 - Deleted topics stay in `data/history.json`, so they won't come back.
 
+## Debugging
+Every run saves 10-12 small preview frames, the caption file and the script to `previews/` in the repo,
+so you can check how a video looks without downloading it. Dry runs also keep the full video as an Artifact for 3 days.
+
 ## Optional
 - Background music: put royalty-free `.mp3` files in `assets/music/` (only music you have the rights to).
+- Caption font: `fonts/Anton-Regular.ttf` (open licence, loaded automatically). Caption look is in `src/captions.py`.
 - Different voice: set variable `EDGE_VOICE` (e.g. `en-GB-RyanNeural`) and `EDGE_RATE`.
 
 ## Known limits
