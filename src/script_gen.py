@@ -1,6 +1,7 @@
 """Script writing + fact check through OpenRouter free models."""
 import json
 import os
+import random
 import re
 import time
 
@@ -16,10 +17,22 @@ DEFAULT_MODELS = (
     "mistralai/mistral-small-3.2-24b-instruct:free"
 )
 
+FORMATS = [
+    "a shocking SCALE comparison (how big, old, far, long or fast something really is, compared to something familiar)",
+    "a WHAT-IF scenario that has a real, documented scientific answer",
+    "the most DANGEROUS or scariest real thing about a place, animal, substance or event",
+    "the surprising ORIGIN or hidden story behind an everyday thing",
+    "a MYTH people believe that is actually wrong (state the myth, then the truth)",
+    "an extreme RECORD (the biggest, oldest, deepest, hottest, fastest...)",
+    "a bizarre but fully documented HISTORICAL event that sounds fake",
+    "a MYSTERY that scientists still cannot fully explain (only documented facts, no speculation)",
+]
+
 SYSTEM = "You write accurate, punchy scripts for faceless YouTube Shorts. You reply with JSON only."
 
 PROMPT = """Write a script for a YouTube Short (about 35-45 seconds when spoken).
 
+Video format for THIS video: {fmt}.
 Topic: pick ONE surprising, well-documented fact from ANY area (history, science, space,
 nature, animals, the human body, technology, ancient civilizations, geography, inventions,
 mysteries that are actually documented...). Vary the area from video to video.
@@ -29,7 +42,9 @@ Do NOT reuse these recent topics:
 Rules:
 - Only use facts you are highly confident are true and widely documented. Do not invent
   dates, numbers, names or quotes. If unsure about a detail, leave it out or pick another fact.
-- Scene 1 is a hook: a curious question or a shocking true statement. No greetings, no "did you know".
+- Scene 1 is a HOOK of at most 10 words that opens a curiosity gap: a bold true claim or a question the
+  viewer needs answered. Do NOT give the answer yet; reveal it from scene 3 onward and keep building tension.
+  No greetings, no \"did you know\", no \"in this video\".
 - Last scene ends with a short punchy line that makes the fact land. No "subscribe", no "like".
 - Exactly 8 scenes. Each narration is 8-14 words (one short punchy sentence). Total 85-105 words.
 - Use simple everyday words a 12-year-old understands. No technical jargon (never words like
@@ -39,6 +54,9 @@ Rules:
 - Every scene adds something NEW. Never repeat the same idea. Build curiosity toward the last scene.
 - Each scene has an image_prompt: ONE concrete visual (subject, setting, camera angle) for a
   3D animated image. English. No text in the image. No real living people.
+  The image model knows nothing about the story: NAME the subject and describe what it looks like
+  (for Venus say 'the planet Venus, a smooth pale-yellow cloud-covered globe, no rings and no moons').
+  Never show the Moon or another planet unless that is the subject. Vary the camera angle between scenes.
 {hint}
 Return ONLY this JSON:
 {{"topic": "short topic label",
@@ -154,7 +172,7 @@ def _validate(d):
 
 def generate_script(recent_topics, hint=""):
     recent = "\n".join(f"- {t}" for t in recent_topics[-60:]) or "- (none yet)"
-    prompt = PROMPT.format(recent=recent, hint=(hint + "\n") if hint else "")
+    prompt = PROMPT.format(recent=recent, hint=(hint + "\n") if hint else "", fmt=random.choice(FORMATS))
     err = None
     for _ in range(3):
         model, text = _chat(
