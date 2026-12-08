@@ -1,48 +1,48 @@
 {
-  "topic": "1961 Goldsboro nuclear incident",
-  "title": "The 1961 Nuclear Accident That Nearly Destroyed North Carolina",
-  "description": "A B-52 crash dropped two live hydrogen bombs on North Carolina. One bomb armed itself completely—only a single faulty switch prevented a 4-megaton detonation.",
+  "topic": "Wow Signal Mystery",
+  "title": "The 72-Second Space Signal That Vanished Forever",
+  "description": "In 1977 a telescope caught a 72-second signal from Sagittarius that matched hydrogen's frequency. It never repeated, and its source remains unknown.",
   "tags": [
-    "nuclear history",
-    "cold war",
-    "broken arrow",
-    "1961 goldsboro",
-    "nuclear near miss",
-    "declassified",
-    "history facts"
+    "space mystery",
+    "Wow Signal",
+    "radio astronomy",
+    "unsolved",
+    "1977",
+    "SETI",
+    "cosmic signal"
   ],
   "scenes": [
     {
-      "narration": "A nuclear bomb nearly vaporized North Carolina in 1961.",
-      "image_prompt": "North Carolina tobacco farm fields under dramatic storm clouds, wide aerial view, early morning light"
+      "narration": "A mysterious 72-second space signal that never repeated again ever",
+      "image_prompt": "A large white radio telescope dish under a starry night sky, a thin bright blue pulse moving across the sky above it, low angle view"
     },
     {
-      "narration": "A B-52 bomber shattered midair, dropping two live hydrogen bombs.",
-      "image_prompt": "Silver B-52 Stratofortress bomber breaking apart in midair, debris scattering, side view against blue sky"
+      "narration": "It arrived from the constellation Sagittarius in August 1977 night sky",
+      "image_prompt": "The constellation Sagittarius as a pattern of bright stars against a dark sky, with a small red dot highlighting a specific region, wide angle view"
     },
     {
-      "narration": "Each weapon carried 250 times the destructive power of Hiroshima.",
-      "image_prompt": "Two silver Mark 39 hydrogen bombs falling through clouds toward green farmland, high angle view"
+      "narration": "The telescope printed a strange long code: six letters and numbers only",
+      "image_prompt": "A vintage dot matrix printer printing a long paper strip covered in small dot patterns, close-up side view"
     },
     {
-      "narration": "One bomb's parachute opened, activating three of four arming mechanisms.",
-      "image_prompt": "Single hydrogen bomb with white parachute deployed descending toward earth, close side view, parachute lines taut"
+      "narration": "Astronomer Jerry Ehman circled the code with red pen and wrote Wow excitedly",
+      "image_prompt": "A green CRT monitor showing a single highlighted line among static noise, close-up front view"
     },
     {
-      "narration": "The last barrier was a single low-voltage safety switch.",
-      "image_prompt": "Close-up of a vintage 1960s low-voltage toggle switch on bomb casing, metal finger flip, macro detail"
+      "narration": "The signal matched the exact hydrogen frequency, nature's universal broadcast channel",
+      "image_prompt": "A glowing hydrogen atom with one proton and one electron, emitting a spherical wave in dark space, macro view"
     },
     {
-      "narration": "Government experts later admitted one fragile switch prevented catastrophe.",
-      "image_prompt": "Declassified government document page with red 'TOP SECRET' stamp and handwritten notes, angled top-down view"
+      "narration": "No known natural object creates such a perfectly sharp, narrow beam shape",
+      "image_prompt": "A narrow intense blue laser-like beam cutting through a star-filled cosmos, side view"
     },
     {
-      "narration": "A full detonation would have erased everything within eight miles.",
-      "image_prompt": "Circular blast radius map overlaid on North Carolina landscape, eight-mile ring marked, aerial map view"
+      "narration": "Decades of long listening found no repeat, no second whisper ever again",
+      "image_prompt": "An array of radio telescope dishes in a desert plain under a starry sky, aerial view"
     },
     {
-      "narration": "We survived because a thin wire held its position.",
-      "image_prompt": "Single thin copper wire strand stretched taut against black background, extreme macro, dramatic side lighting"
+      "narration": "The universe whispered once, then fell silent forever after complete darkness",
+      "image_prompt": "A vast dark space with a single faint ripple fading into nothingness, deep space perspective"
     }
   ]
 }
