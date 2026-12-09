@@ -1,48 +1,48 @@
 {
-  "topic": "Sandwich Origin",
-  "title": "Why the Sandwich Was Invented at a Gambling Table",
-  "description": "A stubborn nobleman's gambling habit gave the world its favorite handheld meal. Discover the 1762 origin of the sandwich.",
+  "topic": "Mariana Trench vs Mount Everest depth",
+  "title": "Everest Would Disappear in the Mariana Trench",
+  "description": "Mount Everest is the tallest mountain on land, but the Mariana Trench swallows it whole with two kilometers of water to spare.",
   "tags": [
-    "sandwich history",
-    "food origins",
-    "Earl of Sandwich",
-    "surprising facts",
-    "shorts",
-    "food trivia",
-    "history shorts"
+    "scale comparison",
+    "Mariana Trench",
+    "Mount Everest",
+    "ocean depth",
+    "geography facts",
+    "science shorts",
+    "earth science"
   ],
   "scenes": [
     {
-      "narration": "A stubborn nobleman refused to leave the gambling table for hours.",
-      "image_prompt": "A wealthy 18th-century man in a velvet coat sitting at a green felt gambling table, cards and coins scattered, side view."
+      "narration": "What if Mount Everest vanished completely beneath the ocean waves?",
+      "image_prompt": "Mount Everest summit, snow-covered peak against blue sky, aerial drone view looking straight down at the rocky ridge"
     },
     {
-      "narration": "He demanded sliced meat placed between two pieces of bread quickly.",
-      "image_prompt": "A silver tray holding two slices of white bread with a slice of roasted meat between them, top-down view."
+      "narration": "The deepest ocean trench would swallow the entire giant whole.",
+      "image_prompt": "Mariana Trench, dark deep ocean abyss, vertical cross-section view showing steep walls descending into blackness with faint bioluminescent dots"
     },
     {
-      "narration": "His friends quickly copied the convenient eating style during games together.",
-      "image_prompt": "Several 18th-century gentlemen in coats eating bread-meat sandwiches at a card table, wide angle."
+      "narration": "Mount Everest rises nearly nine kilometers above the sea level.",
+      "image_prompt": "Mount Everest, massive snow-covered mountain rising through clouds, low angle looking up the steep north face from base camp"
     },
     {
-      "narration": "Soon the snack bore his aristocratic title forever: officially the Sandwich.",
-      "image_prompt": "A vintage wooden sign shaped like a sandwich, hanging on a tavern wall, front view."
+      "narration": "The Mariana Trench plunges almost eleven kilometers straight down into darkness.",
+      "image_prompt": "Mariana Trench Challenger Deep, deep underwater canyon with near-vertical walls, submersible lights cutting through pitch black water, wide angle lens"
     },
     {
-      "narration": "The Earl's name became a global food word across continents overnight.",
-      "image_prompt": "A world map made of tiny sandwich icons spreading across continents, aerial view."
+      "narration": "Place Everest at the very bottom and its peak disappears.",
+      "image_prompt": "Mount Everest sitting at the bottom of the Mariana Trench, summit far below the surface, side cross-section view showing scale"
     },
     {
-      "narration": "Today billions eat sandwiches daily without knowing the original Earl inventor.",
-      "image_prompt": "A diverse array of modern sandwiches stacked on a kitchen counter, close-up."
+      "narration": "Two full kilometers of water would still completely cover it.",
+      "image_prompt": "Ocean surface far above Mount Everest summit, two kilometers of deep blue water column with light rays fading downward, top-down perspective"
     },
     {
-      "narration": "A simple gambling habit created a global lunch icon still forever.",
-      "image_prompt": "A pair of dice rolling onto a green felt table next to a half-eaten sandwich, low angle."
+      "narration": "That missing height equals five Empire State Buildings stacked.",
+      "image_prompt": "Five Empire State Buildings stacked vertically next to Mount Everest silhouette, isometric view showing clear height comparison with tiny human figures for scale"
     },
     {
-      "narration": "Your lunch exists because a lord hated pausing his game for food.",
-      "image_prompt": "A modern hand holding a classic sandwich, bright kitchen background, eye-level."
+      "narration": "Our planet hides an inverted mountain range beneath the waves.",
+      "image_prompt": "Global Earth view from space showing glowing inverted topography under oceans, mid-ocean ridges and trenches illuminated in neon blues, rotating planet perspective"
     }
   ]
 }
