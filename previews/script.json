@@ -1,48 +1,47 @@
 {
-  "topic": "Mariana Trench vs Mount Everest depth",
-  "title": "Everest Would Disappear in the Mariana Trench",
-  "description": "Mount Everest is the tallest mountain on land, but the Mariana Trench swallows it whole with two kilometers of water to spare.",
+  "topic": "Viking horned helmets myth",
+  "title": "Vikings Never Wore Horned Helmets",
+  "description": "The iconic horned helmet is a 19th-century opera invention. Real Viking helmets were simple and practical.",
   "tags": [
-    "scale comparison",
-    "Mariana Trench",
-    "Mount Everest",
-    "ocean depth",
-    "geography facts",
-    "science shorts",
-    "earth science"
+    "Vikings",
+    "History Myths",
+    "Archaeology",
+    "Opera History",
+    "Ancient Warriors",
+    "Norse Culture"
   ],
   "scenes": [
     {
-      "narration": "What if Mount Everest vanished completely beneath the ocean waves?",
-      "image_prompt": "Mount Everest summit, snow-covered peak against blue sky, aerial drone view looking straight down at the rocky ridge"
+      "narration": "Vikings never actually wore horned helmets into any real battle",
+      "image_prompt": "Viking warrior in simple iron helmet without horns standing on misty battlefield, low camera angle looking up at figure"
     },
     {
-      "narration": "The deepest ocean trench would swallow the entire giant whole.",
-      "image_prompt": "Mariana Trench, dark deep ocean abyss, vertical cross-section view showing steep walls descending into blackness with faint bioluminescent dots"
+      "narration": "That famous image comes from 1800s German opera stage costumes",
+      "image_prompt": "Ornate 1800s opera house stage with wooden props and actors in horned helmets under gaslight, wide shot from audience perspective"
     },
     {
-      "narration": "Mount Everest rises nearly nine kilometers above the sea level.",
-      "image_prompt": "Mount Everest, massive snow-covered mountain rising through clouds, low angle looking up the steep north face from base camp"
+      "narration": "Real Viking helmets were simple iron or leather skull caps",
+      "image_prompt": "Simple rounded iron Viking helmet with nose guard resting on wooden table, top-down close-up showing construction details"
     },
     {
-      "narration": "The Mariana Trench plunges almost eleven kilometers straight down into darkness.",
-      "image_prompt": "Mariana Trench Challenger Deep, deep underwater canyon with near-vertical walls, submersible lights cutting through pitch black water, wide angle lens"
+      "narration": "Horns would catch enemy blades during fierce close combat",
+      "image_prompt": "Sword blade glancing off curved horn on helmet in combat clash, side view showing mechanical disadvantage, dramatic lighting"
     },
     {
-      "narration": "Place Everest at the very bottom and its peak disappears.",
-      "image_prompt": "Mount Everest sitting at the bottom of the Mariana Trench, summit far below the surface, side cross-section view showing scale"
+      "narration": "Archaeologists found zero horned helmets in ancient burial graves",
+      "image_prompt": "Archaeologist brush gently revealing simple iron helmet in soil grave, overhead shot showing excavation grid and artifacts"
     },
     {
-      "narration": "Two full kilometers of water would still completely cover it.",
-      "image_prompt": "Ocean surface far above Mount Everest summit, two kilometers of deep blue water column with light rays fading downward, top-down perspective"
+      "narration": "The popular myth started with Wagner's famous Ring Cycle operas",
+      "image_prompt": "Ornate conductor's baton resting on open Ring Cycle musical score with Norse runes, angled desk view with soft lighting"
     },
     {
-      "narration": "That missing height equals five Empire State Buildings stacked.",
-      "image_prompt": "Five Empire State Buildings stacked vertically next to Mount Everest silhouette, isometric view showing clear height comparison with tiny human figures for scale"
+      "narration": "Costume designer Carl Emil Doepler invented the dramatic horned look",
+      "image_prompt": "1870s costume design sketch of horned helmet on drafting table with ink and watercolor, angled view showing artistic notes"
     },
     {
-      "narration": "Our planet hides an inverted mountain range beneath the waves.",
-      "image_prompt": "Global Earth view from space showing glowing inverted topography under oceans, mid-ocean ridges and trenches illuminated in neon blues, rotating planet perspective"
+      "narration": "Vikings were practical warriors not theatrical stage actors ever",
+      "image_prompt": "Viking warrior in simple leather and iron gear walking away from battlefield toward fjord, back view wide shot at sunset"
     }
   ]
 }
