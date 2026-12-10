@@ -12,19 +12,18 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y blender ffmpeg libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6 libxfixes3 && blender --version | head -1
       - name: Render sample
         run: |
-          mkdir -p work/bl previews
+          mkdir -p work/bl previews; rm -f previews/bl*.jpg
           cat > work/spec.json <<'J'
           {"seconds":8,"fps":24,"items":[
-           {"name":"Person","height":1.75,"shape":"person","color":[0.2,0.4,0.9]},
            {"name":"Statue of Liberty","height":93,"shape":"tower","color":[0.4,0.75,0.65]},
            {"name":"Eiffel Tower","height":330,"shape":"tower","color":[0.55,0.5,0.45]},
-           {"name":"Burj Khalifa","height":828,"shape":"box","color":[0.7,0.75,0.85]},
-           {"name":"Mount Everest","height":8849,"shape":"mountain","color":[0.5,0.45,0.4]}]}
+           {"name":"Empire State","height":443,"shape":"box","color":[0.75,0.7,0.6]},
+           {"name":"Burj Khalifa","height":828,"shape":"box","color":[0.7,0.75,0.85]}]}
           J
           time blender -b -P tools/blender/scale_scene.py -- work/spec.json work/bl 2>&1 | tail -15
           ls work/bl | wc -l
           ffmpeg -y -v error -framerate 24 -i work/bl/f_%04d.png -vf scale=1080:1920 -pix_fmt yuv420p work/bl.mp4
-          ffmpeg -y -v error -i work/bl.mp4 -vf "fps=1,scale=270:-2" -q:v 4 previews/bl%02d.jpg
+          ffmpeg -y -v error -i work/bl.mp4 -vf "fps=1.5,scale=270:-2" -q:v 4 previews/bl%02d.jpg
       - name: Save previews
         if: always()
         run: |
