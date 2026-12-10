@@ -104,7 +104,7 @@ def build_video(scenes, work, out, music=None):
     out.parent.mkdir(parents=True, exist_ok=True)
 
     motions = [0, 2, 1, 3, 4]
-    wavs, clips, all_words, offset, starts = [], [], [], 0.0, []
+    wavs, clips, all_words, offset, starts, credits = [], [], [], 0.0, [], []
     for i, s in enumerate(scenes):
         wav = work / f"scene{i}.wav"
         # small breath of silence after each scene, normalised format for clean concat
@@ -116,6 +116,8 @@ def build_video(scenes, work, out, music=None):
         for w in s["words"]:
             all_words.append({"text": w["text"], "start": offset + w["start"], "end": offset + w["end"]})
         starts.append(offset)
+        if s.get("credit"):
+            credits.append((offset + 0.2, offset + d - 0.1, s["credit"]))
         wavs.append(wav)
         clips.append(clip)
         offset += d
@@ -130,7 +132,7 @@ def build_video(scenes, work, out, music=None):
     except Exception as e:
         print(f"[video] sound design skipped: {str(e)[:200]}")
 
-    build_ass(all_words, work / "captions.ass")
+    build_ass(all_words, work / "captions.ass", credits)
 
     cmd = ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(work / "video_list.txt"), "-i", str(voice)]
     if music and Path(music).exists():

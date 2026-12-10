@@ -12,7 +12,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from src import images, script_gen, video, voice
+from src import images, script_gen, stock, video, voice
 from src.config import MAX_SECONDS, MIN_SECONDS
 
 ROOT = Path(__file__).parent
@@ -68,15 +68,28 @@ def make_short(hist):
         (WORK / "script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False))
 
         print("--- images")
+        used_photos, credits = set(), []
         for i, s in enumerate(script["scenes"]):
             img = WORK / f"scene{i}.jpg"
-            provider = images.make_image(s["image_prompt"], img, seed=1000 * attempt + i)
+            credit = None
+            if s.get("photo_query"):
+                try:
+                    credit = stock.find_photo(s["photo_query"], img, used_photos)
+                except Exception as e:
+                    print(f"[photo] skipped: {str(e)[:150]}", flush=True)
+            if credit:
+                provider = "real photo"
+                scenes[i]["credit"] = credit
+                credits.append(credit)
+            else:
+                provider = images.make_image(s["image_prompt"], img, seed=1000 * attempt + i)
             scenes[i]["image"] = img
             print(f"[image {i + 1}/{len(scenes)}] via {provider}")
 
         print("--- video")
         dur = video.build_video(scenes, WORK, OUT, MUSIC)
         print(f"[video] {OUT} ({dur:.1f}s)")
+        script["credits"] = sorted(set(credits))
         return script, dur
     raise RuntimeError("Could not produce a good Short after 4 attempts")
 
@@ -89,7 +102,10 @@ def post(dry):
         return
     from src import upload
 
-    vid = upload.upload(OUT, script["title"], script["description"], script["tags"])
+    desc = script["description"]
+    if script.get("credits"):
+        desc += "\n\nImage credits:\n" + "\n".join(script["credits"])
+    vid = upload.upload(OUT, script["title"], desc, script["tags"])
     print(f"Uploaded: https://youtube.com/shorts/{vid}")
     hist["videos"].append({
         "id": vid,

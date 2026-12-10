@@ -1,0 +1,82 @@
+"""Real, freely licensed photos from Wikimedia Commons, with the credit text we must show."""
+import re
+import time
+
+import requests
+
+API = "https://commons.wikimedia.org/w/api.php"
+HEADERS = {"User-Agent": "nexxocaps-shorts/1.0 (https://github.com/zomagames/Youtube-Shorts; educational shorts bot)"}
+BAD_WORDS = ("logo", "diagram", "map of", "map-", "chart", "screenshot", "poster", "flag of", "icon",
+             "coat of arms", "scan", "text", "table", "graph", "infographic", "drawing")
+MIN_H = 1100          # tall enough for a sharp 9:16 crop
+
+
+def _tags(s):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s or "")).strip()
+
+
+def _meta(info, key):
+    return _tags(((info.get("extmetadata") or {}).get(key) or {}).get("value", ""))
+
+
+def _credit(info):
+    artist = _meta(info, "Artist")[:40] or "Unknown author"
+    lic = _meta(info, "LicenseShortName") or "free licence"
+    return f"Photo: {artist} / Wikimedia Commons, {lic}"
+
+
+def _search(query):
+    params = {
+        "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
+        "gsrsearch": f"{query} filetype:bitmap", "gsrlimit": 20,
+        "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1600,
+    }
+    r = requests.get(API, params=params, headers=HEADERS, timeout=30)
+    r.raise_for_status()
+    pages = (r.json().get("query") or {}).get("pages") or {}
+    return sorted(pages.values(), key=lambda p: p.get("index", 999))
+
+
+def find_photo(query, path, used):
+    """Download a good photo for `query` to `path`. Returns the credit text, or None if nothing suitable."""
+    query = re.sub(r"[^\w\s\-']", " ", query or "").strip()
+    if not query:
+        return None
+    tries = [query]
+    words = query.split()
+    if len(words) > 3:
+        tries.append(" ".join(words[:3]))
+    for q in tries:
+        try:
+            pages = _search(q)
+        except Exception as e:
+            print(f"[photo] search failed for '{q}': {str(e)[:150]}", flush=True)
+            return None
+        for p in pages:
+            title = p.get("title", "")
+            info = (p.get("imageinfo") or [{}])[0]
+            if title in used or info.get("mime") not in ("image/jpeg", "image/png"):
+                continue
+            if any(b in title.lower() for b in BAD_WORDS):
+                continue
+            if info.get("height", 0) < MIN_H or info.get("width", 0) < 700:
+                continue
+            nonfree = _meta(info, "NonFree").lower() == "true" or "fair use" in _meta(info, "LicenseShortName").lower()
+            if nonfree:
+                continue
+            url = info.get("thumburl") or info.get("url")
+            try:
+                r = requests.get(url, headers=HEADERS, timeout=60)
+                r.raise_for_status()
+                if len(r.content) < 20000:
+                    continue
+                with open(path, "wb") as f:
+                    f.write(r.content)
+            except Exception as e:
+                print(f"[photo] download failed: {str(e)[:150]}", flush=True)
+                time.sleep(1)
+                continue
+            used.add(title)
+            print(f"[photo] '{q}' -> {title}", flush=True)
+            return _credit(info)
+    return None

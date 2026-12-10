@@ -45,7 +45,8 @@ Rules:
 - Scene 1 is a HOOK of at most 10 words that opens a curiosity gap: a bold true claim or a question the
   viewer needs answered. Do NOT give the answer yet; reveal it from scene 3 onward and keep building tension.
   No greetings, no \"did you know\", no \"in this video\".
-- Last scene ends with a short punchy line that makes the fact land. No "subscribe", no "like".
+- The last scene ends with a punchy line OR a short question that invites an opinion in the comments
+  (for example \"Would you have guessed that?\"). No \"subscribe\", no \"like\".
 - Exactly 8 scenes. Each narration is 8-14 words (one short punchy sentence). Total 85-105 words.
 - Use simple everyday words a 12-year-old understands. No technical jargon (never words like
   'epithelium', 'amygdala', 'neurons'); explain with comparisons instead.
@@ -57,13 +58,17 @@ Rules:
   The image model knows nothing about the story: NAME the subject and describe what it looks like
   (for Venus say 'the planet Venus, a smooth pale-yellow cloud-covered globe, no rings and no moons').
   Never show the Moon or another planet unless that is the subject. Vary the camera angle between scenes.
+- Each scene also has a photo_query: 2-4 plain words naming a REAL, photographable thing that appears in
+  that scene (a place, animal, object, building, artefact, spacecraft, person long dead), such as
+  'Mariana Trench', 'Viking helmet museum', 'Great Pyramid Giza', 'magnetron'. Use an empty string \"\" for
+  abstract scenes, comparisons, hypotheticals, anything that cannot be photographed. Never name a living person.
 {hint}
 Return ONLY this JSON:
 {{"topic": "short topic label",
   "title": "max 70 chars, curiosity but truthful",
   "description": "1-2 sentences",
   "tags": ["5 to 8 tags"],
-  "scenes": [{{"narration": "...", "image_prompt": "..."}}]}}"""
+  "scenes": [{{"narration": "...", "image_prompt": "...", "photo_query": "..."}}]}}"""
 
 VERIFY = """You are a fact-checker for a short educational video script.
 Check ONLY for objectively false statements of fact: a wrong date, number, name, place or cause.
@@ -160,6 +165,8 @@ def _validate(d):
     for s in scenes:
         if not str(s.get("narration", "")).strip() or not str(s.get("image_prompt", "")).strip():
             raise ValueError("scene missing narration or image_prompt")
+    for s in scenes:
+        s["photo_query"] = str(s.get("photo_query") or "").strip()[:60]
     words = sum(len(s["narration"].split()) for s in scenes)
     if not 70 <= words <= 130:
         raise ValueError(f"narration is {words} words, need 70-130")

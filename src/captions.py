@@ -26,6 +26,7 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,{FONT},{FONT_SIZE},&H00FFFFFF,&H00FFFFFF,&H00101010,&H90000000,0,0,0,0,100,100,2,0,1,11,5,5,60,60,60,1
+Style: Credit,{FONT},34,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0.5,0,1,3,0,1,40,40,40,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -87,8 +88,8 @@ def _size_for(n_chars):
     return min(FONT_SIZE, max(60, fit))
 
 
-def build_ass(words, path):
-    """words: [{'text','start','end'}] in absolute video time."""
+def build_ass(words, path, credits=()):
+    """words: [{'text','start','end'}] in absolute video time. credits: [(start, end, text)] small photo credits."""
     lines = [HEADER]
     last_chunk = None
     for start, end, chunk, i in build_events(words):
@@ -99,5 +100,8 @@ def build_ass(words, path):
             tags += r"{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}"
             last_chunk = chunk
         lines.append(f"Dialogue: 0,{_ts(start)},{_ts(end)},Cap,,0,0,0,,{tags}{text}\n")
+    for cs, ce, ctext in credits:
+        ctext = ctext.replace("{", "(").replace("}", ")").replace("\n", " ")
+        lines.append(f"Dialogue: 1,{_ts(cs)},{_ts(ce)},Credit,,0,0,0,,{{\\an1\\pos(40,1600)\\alpha&H40&}}{ctext}\n")
     with open(path, "w", encoding="utf-8") as f:
         f.write("".join(lines))
