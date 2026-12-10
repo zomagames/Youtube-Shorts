@@ -1,49 +1,48 @@
 {
-  "topic": "T-Rex time gap",
-  "title": "T-Rex Lived Closer to iPhones Than Stegosaurus",
-  "description": "The gap between Stegosaurus and T-Rex is longer than the gap between T-Rex and the first iPhone. Time is deeper than you think.",
+  "topic": "Sharks predate trees",
+  "title": "Sharks Existed Millions of Years Before the First Trees",
+  "description": "Sharks have roamed Earth's oceans for about 400 million years, while the first true trees only appeared around 350 million years ago.",
   "tags": [
-    "dinosaurs",
-    "time scale",
+    "sharks",
+    "trees",
+    "evolution",
     "prehistoric",
-    "science facts",
-    "deep time",
-    "T-Rex",
-    "Stegosaurus",
-    "evolution"
+    "nature",
+    "science",
+    "history"
   ],
   "scenes": [
     {
-      "narration": "A Tyrannosaurus rex never saw a living Stegosaurus alive.",
-      "image_prompt": "A Tyrannosaurus rex skeleton standing in a dark museum hall, dramatic side lighting, low angle view"
+      "narration": "What lived on Earth before the first tree?",
+      "image_prompt": "A dim prehistoric ocean, faint silhouettes of unknown creatures, low-angle view"
     },
     {
-      "narration": "They were separated by a staggering eighty-three million years.",
-      "image_prompt": "A split screen showing a Stegosaurus fossil on left and T-Rex fossil on right, with a vast empty space between them, top-down view"
+      "narration": "Sharks first appeared in oceans around roughly 400 million years ago.",
+      "image_prompt": "A sleek early shark, gray streamlined body, swimming in clear blue water, side view"
     },
     {
-      "narration": "That gap exceeds the entire span from T-Rex to today.",
-      "image_prompt": "A timeline graphic as a 3D road stretching into distance, with a T-Rex model near the foreground and a tiny smartphone model at the far end, perspective view"
+      "narration": "The earliest true trees only emerged around 350 million years ago.",
+      "image_prompt": "A primitive tree-like plant, thin trunk with small fronds, standing on rocky shore, eye-level"
     },
     {
-      "narration": "Stegosaurus roamed lush Jurassic forests one hundred fifty million years ago.",
-      "image_prompt": "A Stegosaurus dinosaur walking through a dense Jurassic forest with giant ferns and conifers, dappled sunlight, eye-level view"
+      "narration": "So sharks outdate trees by roughly fifty million years in the past.",
+      "image_prompt": "Two side-by-side 3D models: ancient shark and early tree, with a faint glowing line between them, angled view"
     },
     {
-      "narration": "Tyrannosaurus rex hunted Cretaceous plains just sixty-six million years ago.",
-      "image_prompt": "A Tyrannosaurus rex standing on a Cretaceous floodplain with volcanoes smoking in background, golden hour lighting, low angle"
+      "narration": "Fossilized shark teeth look almost identical to modern shark teeth today.",
+      "image_prompt": "Close-up of a fossilized shark tooth, serrated edges, amber matrix, macro lens"
     },
     {
-      "narration": "The first iPhone launched sixty-six million years after T-Rex vanished.",
-      "image_prompt": "A sleek first-generation iPhone lying on a modern desk beside a T-Rex tooth fossil, macro close-up, shallow depth of field"
+      "narration": "Their basic body plan barely changed while forests rose and fell.",
+      "image_prompt": "Modern shark swimming beside a fossilized shark silhouette, both same shape, split view, slight angle"
     },
     {
-      "narration": "So T-Rex existed closer to smartphones than to Stegosaurus.",
-      "image_prompt": "A human hand holding a smartphone next to a T-Rex skeleton foot, size comparison, side view"
+      "narration": "Even the mighty dinosaurs appeared millions of years after sharks dominated.",
+      "image_prompt": "A towering dinosaur skeleton looming over a small shark model, dramatic low angle"
     },
     {
-      "narration": "Deep time stretches far farther than any fossil can show.",
-      "image_prompt": "An infinite desert landscape with layered rock strata glowing in sunset, camera pulling back high and wide to show vastness"
+      "narration": "Sharks remain Earth’s ultimate survivors today, still older than any wood.",
+      "image_prompt": "A shark gliding through a vibrant coral reef, sun rays filtering, wide-angle"
     }
   ]
 }
