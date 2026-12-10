@@ -14,7 +14,7 @@ jobs:
         run: |
           mkdir -p work/bl previews
           cat > work/spec.json <<'J'
-          {"seconds":4,"fps":24,"items":[
+          {"seconds":8,"fps":24,"items":[
            {"name":"Person","height":1.75,"shape":"person","color":[0.2,0.4,0.9]},
            {"name":"Statue of Liberty","height":93,"shape":"tower","color":[0.4,0.75,0.65]},
            {"name":"Eiffel Tower","height":330,"shape":"tower","color":[0.55,0.5,0.45]},
