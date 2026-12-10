@@ -1,47 +1,49 @@
 {
-  "topic": "Viking horned helmets myth",
-  "title": "Vikings Never Wore Horned Helmets",
-  "description": "The iconic horned helmet is a 19th-century opera invention. Real Viking helmets were simple and practical.",
+  "topic": "T-Rex time gap",
+  "title": "T-Rex Lived Closer to iPhones Than Stegosaurus",
+  "description": "The gap between Stegosaurus and T-Rex is longer than the gap between T-Rex and the first iPhone. Time is deeper than you think.",
   "tags": [
-    "Vikings",
-    "History Myths",
-    "Archaeology",
-    "Opera History",
-    "Ancient Warriors",
-    "Norse Culture"
+    "dinosaurs",
+    "time scale",
+    "prehistoric",
+    "science facts",
+    "deep time",
+    "T-Rex",
+    "Stegosaurus",
+    "evolution"
   ],
   "scenes": [
     {
-      "narration": "Vikings never actually wore horned helmets into any real battle",
-      "image_prompt": "Viking warrior in simple iron helmet without horns standing on misty battlefield, low camera angle looking up at figure"
+      "narration": "A Tyrannosaurus rex never saw a living Stegosaurus alive.",
+      "image_prompt": "A Tyrannosaurus rex skeleton standing in a dark museum hall, dramatic side lighting, low angle view"
     },
     {
-      "narration": "That famous image comes from 1800s German opera stage costumes",
-      "image_prompt": "Ornate 1800s opera house stage with wooden props and actors in horned helmets under gaslight, wide shot from audience perspective"
+      "narration": "They were separated by a staggering eighty-three million years.",
+      "image_prompt": "A split screen showing a Stegosaurus fossil on left and T-Rex fossil on right, with a vast empty space between them, top-down view"
     },
     {
-      "narration": "Real Viking helmets were simple iron or leather skull caps",
-      "image_prompt": "Simple rounded iron Viking helmet with nose guard resting on wooden table, top-down close-up showing construction details"
+      "narration": "That gap exceeds the entire span from T-Rex to today.",
+      "image_prompt": "A timeline graphic as a 3D road stretching into distance, with a T-Rex model near the foreground and a tiny smartphone model at the far end, perspective view"
     },
     {
-      "narration": "Horns would catch enemy blades during fierce close combat",
-      "image_prompt": "Sword blade glancing off curved horn on helmet in combat clash, side view showing mechanical disadvantage, dramatic lighting"
+      "narration": "Stegosaurus roamed lush Jurassic forests one hundred fifty million years ago.",
+      "image_prompt": "A Stegosaurus dinosaur walking through a dense Jurassic forest with giant ferns and conifers, dappled sunlight, eye-level view"
     },
     {
-      "narration": "Archaeologists found zero horned helmets in ancient burial graves",
-      "image_prompt": "Archaeologist brush gently revealing simple iron helmet in soil grave, overhead shot showing excavation grid and artifacts"
+      "narration": "Tyrannosaurus rex hunted Cretaceous plains just sixty-six million years ago.",
+      "image_prompt": "A Tyrannosaurus rex standing on a Cretaceous floodplain with volcanoes smoking in background, golden hour lighting, low angle"
     },
     {
-      "narration": "The popular myth started with Wagner's famous Ring Cycle operas",
-      "image_prompt": "Ornate conductor's baton resting on open Ring Cycle musical score with Norse runes, angled desk view with soft lighting"
+      "narration": "The first iPhone launched sixty-six million years after T-Rex vanished.",
+      "image_prompt": "A sleek first-generation iPhone lying on a modern desk beside a T-Rex tooth fossil, macro close-up, shallow depth of field"
     },
     {
-      "narration": "Costume designer Carl Emil Doepler invented the dramatic horned look",
-      "image_prompt": "1870s costume design sketch of horned helmet on drafting table with ink and watercolor, angled view showing artistic notes"
+      "narration": "So T-Rex existed closer to smartphones than to Stegosaurus.",
+      "image_prompt": "A human hand holding a smartphone next to a T-Rex skeleton foot, size comparison, side view"
     },
     {
-      "narration": "Vikings were practical warriors not theatrical stage actors ever",
-      "image_prompt": "Viking warrior in simple leather and iron gear walking away from battlefield toward fjord, back view wide shot at sunset"
+      "narration": "Deep time stretches far farther than any fossil can show.",
+      "image_prompt": "An infinite desert landscape with layered rock strata glowing in sunset, camera pulling back high and wide to show vastness"
     }
   ]
 }
