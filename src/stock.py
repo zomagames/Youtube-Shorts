@@ -8,6 +8,8 @@ API = "https://commons.wikimedia.org/w/api.php"
 HEADERS = {"User-Agent": "nexxocaps-shorts/1.0 (https://github.com/zomagames/Youtube-Shorts; educational shorts bot)"}
 BAD_WORDS = ("logo", "diagram", "map of", "map-", "chart", "screenshot", "poster", "flag of", "icon",
              "coat of arms", "scan", "text", "table", "graph", "infographic", "drawing")
+GENERIC = {"view", "photo", "aerial", "close", "up", "from", "of", "the", "a", "an", "in", "on", "at", "and",
+           "satellite", "space", "picture", "image", "old", "vintage", "historic", "closeup"}
 MIN_H = 1100          # tall enough for a sharp 9:16 crop
 
 
@@ -23,6 +25,15 @@ def _credit(info):
     artist = _meta(info, "Artist")[:40] or "Unknown author"
     lic = _meta(info, "LicenseShortName") or "free licence"
     return f"Photo: {artist} / Wikimedia Commons, {lic}"
+
+
+def _relevant(query, p, info):
+    """Every distinctive word of the query must appear in the file's title, description or categories."""
+    toks = [t.lower() for t in re.findall(r"[A-Za-z]{3,}", query) if t.lower() not in GENERIC]
+    if not toks:
+        return True
+    hay = " ".join([p.get("title", ""), _meta(info, "ImageDescription"), _meta(info, "Categories")]).lower()
+    return all(t.rstrip("s") in hay for t in toks)
 
 
 def _search(query):
@@ -58,6 +69,8 @@ def find_photo(query, path, used):
             if title in used or info.get("mime") not in ("image/jpeg", "image/png"):
                 continue
             if any(b in title.lower() for b in BAD_WORDS):
+                continue
+            if not _relevant(q, p, info):
                 continue
             if info.get("height", 0) < MIN_H or info.get("width", 0) < 700:
                 continue
