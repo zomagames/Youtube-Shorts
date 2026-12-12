@@ -12,7 +12,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y blender ffmpeg libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6 libxfixes3 && blender --version | head -1
       - name: Render sample
         run: |
-          mkdir -p work/bl previews; rm -f previews/bl*.jpg
+          mkdir -p work/bl previews; rm -rf blender-previews; mkdir -p blender-previews
           cat > work/spec.json <<'J'
           {"seconds":8,"fps":24,"items":[
            {"name":"Statue of Liberty","height":93,"shape":"tower","color":[0.4,0.75,0.65]},
@@ -23,10 +23,10 @@ jobs:
           time blender -b -P tools/blender/scale_scene.py -- work/spec.json work/bl 2>&1 | tail -15
           ls work/bl | wc -l
           ffmpeg -y -v error -framerate 24 -i work/bl/f_%04d.png -vf scale=1080:1920 -pix_fmt yuv420p work/bl.mp4
-          ffmpeg -y -v error -i work/bl.mp4 -vf "fps=1.5,scale=270:-2" -q:v 4 previews/bl%02d.jpg
+          ffmpeg -y -v error -i work/bl.mp4 -vf "fps=1.5,scale=270:-2" -q:v 4 blender-previews/bl%02d.jpg
       - name: Save previews
         if: always()
         run: |
           git config user.name shorts-bot; git config user.email bot@users.noreply.github.com
-          git add -f previews; git commit -m "blender preview" || true
+          git add -f blender-previews; git commit -m "blender preview" || true
           git pull --rebase origin main; git push || true
