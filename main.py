@@ -8,11 +8,12 @@
 import argparse
 import datetime
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
 
-from src import images, script_gen, stock, video, voice
+from src import images, scale3d, script_gen, stock, video, voice
 from src.config import MAX_SECONDS, MIN_SECONDS
 
 ROOT = Path(__file__).parent
@@ -31,10 +32,45 @@ def save_history(h):
     HISTORY.write_text(json.dumps(h, indent=2, ensure_ascii=False) + "\n")
 
 
+def make_3d_short(hist):
+    recent = " ".join(v["topic"] for v in hist["videos"][-6:])
+    names = [n for n, *_ in scale3d.LANDMARKS + scale3d.MOUNTAINS if n in recent]
+    items = scale3d.pick_items(names)
+    script = scale3d.write_script(items)
+    if WORK.exists():
+        shutil.rmtree(WORK)
+    WORK.mkdir(parents=True)
+    print("--- voice")
+    scenes, starts, total = [], [], 0.0
+    for i, s in enumerate(script["scenes"]):
+        mp3 = WORK / f"voice{i}.mp3"
+        words, dur = voice.synth_scene(s["narration"], mp3)
+        scenes.append({"audio": mp3, "words": words})
+        starts.append(total)
+        total += dur + 0.3
+    print(f"[voice] {total:.1f}s of narration")
+    if not MIN_SECONDS <= total <= MAX_SECONDS:
+        raise RuntimeError(f"3D narration is {total:.0f}s, outside the allowed range")
+    (WORK / "script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False))
+    print("--- 3d render")
+    bg = scale3d.render(items, starts, total, WORK)
+    print("--- video")
+    dur = video.build_video(scenes, WORK, OUT, MUSIC, bg_video=bg)
+    print(f"[video] {OUT} ({dur:.1f}s)")
+    script["credits"] = []
+    script["description"] += "\n\nHeights are real; the 3D scene is simplified and not to exact shape."
+    return script, dur
+
+
 def make_short(hist):
     """Returns (script, final_duration). Retries with a new script if facts or length are off."""
     topics = [v["topic"] for v in hist["videos"]]
     hint = ""
+    if len(hist["videos"]) % 3 == 2 or os.environ.get("FORCE_3D"):   # every 3rd video is a real 3D comparison
+        try:
+            return make_3d_short(hist)
+        except Exception as e:
+            print(f"[3d] failed, using the normal format instead: {str(e)[:300]}", flush=True)
     for attempt in range(1, 5):
         print(f"--- attempt {attempt}: writing script")
         script = script_gen.generate_script(topics, hint)

@@ -93,7 +93,7 @@ def _mix_sfx(work, voice, starts, total):
     return out
 
 
-def build_video(scenes, work, out, music=None):
+def build_video(scenes, work, out, music=None, bg_video=None):
     """
     scenes: [{'image': path, 'audio': path, 'words': [{'text','start','end'}]}]
             word times are relative to that scene's audio file.
@@ -112,7 +112,12 @@ def build_video(scenes, work, out, music=None):
              "-ar", "44100", "-ac", "2", str(wav)])
         d = duration(wav)
         clip = work / f"clip{i}.mp4"
-        _clip(s["image"], d, motions[i % len(motions)], clip)
+        if bg_video:
+            run(["ffmpeg", "-y", "-ss", f"{offset:.3f}", "-t", f"{d:.3f}", "-i", str(bg_video),
+                 "-vf", f"scale={W}:{H},fps={FPS},format=yuv420p", "-c:v", "libx264", "-preset", "veryfast",
+                 "-crf", "20", "-frames:v", str(max(int(round(d * FPS)), 2)), str(clip)])
+        else:
+            _clip(s["image"], d, motions[i % len(motions)], clip)
         for w in s["words"]:
             all_words.append({"text": w["text"], "start": offset + w["start"], "end": offset + w["end"]})
         starts.append(offset)

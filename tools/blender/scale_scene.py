@@ -82,10 +82,10 @@ g = bpy.context.active_object; g.scale = (x * 3, maxh * 30, 1); g.color = (0.28,
 
 # labels (face camera which looks toward +y), sized relative to their own item
 for it, px in zip(items, xs):
-    ts = it["height"] * 0.07
-    bpy.ops.object.text_add(location=(px, -it["height"] * 0.35, ts * 0.5))
+    ts = it["height"] * 0.06
+    bpy.ops.object.text_add(location=(px, -it["height"] * 0.35, ts * 0.3))
     t = bpy.context.active_object
-    t.data.body = f"{it['name']}\n{it['height']:,} m"
+    t.data.body = f"{it['name']}  {it['height']:,} m"
     t.data.size = ts; t.data.align_x = "CENTER"
     t.rotation_euler = (math.radians(90), 0, 0)
     t.color = (1, 1, 1, 1)
@@ -96,10 +96,16 @@ cam_d.clip_start = max(0.5, maxh * 0.003); cam_d.clip_end = maxh * 60
 cam = bpy.data.objects.new("c", cam_d); sc.collection.objects.link(cam); sc.camera = cam
 f0, f1 = sc.frame_start, sc.frame_end
 n = len(items)
-for i, (it, px) in enumerate(zip(items, xs)):
-    f = f0 + (f1 - f0) * i / max(1, n - 1)
-    h = it["height"]
-    cam.location = (px, -h * 2.0, h * 0.45)
+focus = spec.get("focus") or [{"t": secs * i / max(1, n - 1), "i": i} for i in range(n)]
+row_w = (xs[-1] - xs[0]) + maxh * 0.8
+for fk in focus:
+    f = f0 + int(fk["t"] * fps)
+    f = min(max(f, f0), f1)
+    if fk["i"] < 0:   # wide shot of the whole row
+        cam.location = ((xs[0] + xs[-1]) / 2, -max(row_w * 1.5, maxh * 2.2), maxh * 0.5)
+    else:
+        h = items[fk["i"]]["height"]
+        cam.location = (xs[fk["i"]], -h * 2.0, h * 0.45)
     cam.rotation_euler = (math.radians(90), 0, 0)
     cam.keyframe_insert("location", frame=f)
 
