@@ -147,6 +147,81 @@ def make_short(hist):
     raise RuntimeError("Could not produce a good Short after 4 attempts")
 
 
+JOB = ROOT / "job"
+
+
+def prepare():
+    """Cloud half of the local-AI-video flow: script, voice and first-frame images go into job/.
+    Your PC then animates each image into a clip, and `finish` builds and uploads the video."""
+    hist = load_history()
+    topics = [v["topic"] for v in hist["videos"]]
+    hint = ""
+    for attempt in range(1, 5):
+        print(f"--- attempt {attempt}: writing script")
+        script = script_gen.generate_script(topics, hint)
+        ok, issues = script_gen.verify_facts(script)
+        if not ok:
+            print("[fact-check] rejected:", issues)
+            topics.append(script["topic"])
+            hint = "Previous attempt was rejected by a fact-checker. Choose a different, extremely well-known fact."
+            continue
+        if JOB.exists():
+            shutil.rmtree(JOB)
+        JOB.mkdir(parents=True)
+        print("--- voice")
+        meta, total = [], 0.0
+        for i, sc in enumerate(script["scenes"]):
+            words, dur = voice.synth_scene(sc["narration"], JOB / f"voice{i}.mp3")
+            meta.append({"words": words, "dur": dur})
+            total += dur + 0.3
+        print(f"[voice] {total:.1f}s of narration")
+        if total > MAX_SECONDS or total < MIN_SECONDS:
+            hint = "The last script was too " + ("long." if total > MAX_SECONDS else "short.") + " Aim for 85-95 words in total."
+            topics.append(script["topic"])
+            continue
+        print("--- images")
+        for i, sc in enumerate(script["scenes"]):
+            provider = images.make_image(sc["image_prompt"], JOB / f"scene{i}.jpg", seed=1000 * attempt + i)
+            print(f"[image {i + 1}/{len(script['scenes'])}] via {provider}")
+        (JOB / "script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False))
+        (JOB / "scenes.json").write_text(json.dumps(meta))
+        print(f"[prepare] job ready in {JOB}: {script['title']}")
+        return
+    raise RuntimeError("Could not prepare a job after 4 attempts")
+
+
+def finish(dry):
+    """Builds the video from job/ (clips made on the PC; falls back to the still for any missing clip) and uploads it."""
+    if not (JOB / "DONE").exists():
+        print("No finished job (job/DONE missing): nothing to do.")
+        return
+    script = json.loads((JOB / "script.json").read_text())
+    meta = json.loads((JOB / "scenes.json").read_text())
+    scenes = []
+    for i, m in enumerate(meta):
+        sc = {"audio": JOB / f"voice{i}.mp3", "words": m["words"], "image": JOB / f"scene{i}.jpg"}
+        clip = JOB / f"clip{i}.mp4"
+        if clip.exists():
+            sc["footage"] = clip
+        scenes.append(sc)
+    print(f"[finish] {sum('footage' in x for x in scenes)}/{len(scenes)} scenes have AI video clips")
+    WORK.mkdir(parents=True, exist_ok=True)
+    dur = video.build_video(scenes, WORK, OUT, MUSIC)
+    print(f"[video] {OUT} ({dur:.1f}s)")
+    if dry:
+        print("Dry run: not uploading. Title:", script["title"])
+        return
+    from src import upload
+
+    vid = upload.upload(OUT, script["title"], script["description"], script["tags"])
+    print(f"Uploaded: https://youtube.com/shorts/{vid}")
+    hist = load_history()
+    hist["videos"].append({"id": vid, "topic": script["topic"], "title": script["title"],
+                           "date": datetime.datetime.utcnow().strftime("%Y-%m-%d"),
+                           "seconds": round(dur, 1), "status": "live"})
+    save_history(hist)
+
+
 def post(dry):
     hist = load_history()
     script, dur = make_short(hist)
@@ -189,7 +264,7 @@ def delete_last():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("action", nargs="?", default="post",
-                    choices=["post", "dry-run", "delete-last", "repost"])
+                    choices=["post", "dry-run", "delete-last", "repost", "prepare", "finish", "finish-dry"])
     a = ap.parse_args()
     if a.action == "post":
         post(dry=False)
@@ -197,6 +272,12 @@ if __name__ == "__main__":
         post(dry=True)
     elif a.action == "delete-last":
         delete_last()
+    elif a.action == "prepare":
+        prepare()
+    elif a.action == "finish":
+        finish(dry=False)
+    elif a.action == "finish-dry":
+        finish(dry=True)
     elif a.action == "repost":
         delete_last()
         post(dry=False)
