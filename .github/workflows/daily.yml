@@ -85,5 +85,17 @@ jobs:
         run: |
           git config user.name "shorts-bot"
           git config user.email "bot@users.noreply.github.com"
+          cp data/history.json /tmp/h.json 2>/dev/null || true
+          rm -rf /tmp/pv; cp -r previews /tmp/pv 2>/dev/null || true
           git add data/history.json previews
-          git diff --cached --quiet || (git commit -m "history $(date -u +%F)" && git pull --rebase -X theirs origin main && git push)
+          if ! git diff --cached --quiet; then
+            git commit -m "history $(date -u +%F)"
+            if ! (git pull --rebase -X theirs origin main && git push); then
+              git rebase --abort || true
+              git fetch origin main && git reset --hard origin/main
+              cp /tmp/h.json data/history.json 2>/dev/null || true
+              rm -rf previews; cp -r /tmp/pv previews 2>/dev/null || true
+              git add data/history.json previews
+              git commit -m "history $(date -u +%F)" && git push
+            fi
+          fi

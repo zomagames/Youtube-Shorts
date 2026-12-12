@@ -121,4 +121,5 @@ def find_clip(query, path, used):
             c = None
         if c:
             return c
+    print(f"[footage] none found for '{query}'", flush=True)
     return None
