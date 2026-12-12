@@ -1,0 +1,72 @@
+{
+  "topic": "trees vs stars count",
+  "title": "Earth Has More Trees Than Stars in the Galaxy",
+  "description": "Scientists counted every tree on Earth using satellite lasers. The total beats the Milky Way's star count by a shocking margin.",
+  "tags": [
+    "space",
+    "nature",
+    "science",
+    "trees",
+    "milky way",
+    "satellites",
+    "deforestation"
+  ],
+  "scenes": [
+    {
+      "narration": "Earth has more trees than stars in our entire galaxy.",
+      "image_prompt": "Earth from space, a blue marble swirling with white clouds, vast green continents visible, dramatic lighting",
+      "image_prompt_2": "extreme close-up of tree canopy texture, vibrant green leaves with sunlight filtering through, macro detail",
+      "footage_query": "earth from space",
+      "photo_query": "earth from space"
+    },
+    {
+      "narration": "The Milky Way holds about one hundred billion shining stars.",
+      "image_prompt": "the Milky Way galaxy viewed from above, a brilliant spiral of billions of stars with a bright central bulge, deep black background",
+      "image_prompt_2": "close-up of dense star field, countless points of light in varying colors, deep space",
+      "footage_query": "milky way galaxy",
+      "photo_query": "milky way galaxy"
+    },
+    {
+      "narration": "Our planet hosts roughly three trillion living trees right now.",
+      "image_prompt": "vast tropical rainforest canopy stretching to horizon, endless green texture, morning mist rising, aerial view",
+      "image_prompt_2": "low angle view up through towering rainforest trees, massive trunks disappearing into canopy, dappled light",
+      "footage_query": "rainforest canopy",
+      "photo_query": "amazon rainforest"
+    },
+    {
+      "narration": "That means thirty trees exist for every single star above.",
+      "image_prompt": "split screen: left side dense star field, right side dense forest canopy, visual comparison of density",
+      "image_prompt_2": "abstract visualization: thousands of tiny tree icons versus star icons, 30 to 1 ratio, clean graphic style",
+      "footage_query": "",
+      "photo_query": ""
+    },
+    {
+      "narration": "Researchers counted them using advanced satellite lasers from high orbit.",
+      "image_prompt": "satellite in orbit firing green laser pulses down at forest canopy, Earth curvature visible, high-tech visualization",
+      "image_prompt_2": "close-up of satellite instrument, golden foil and laser emitter, Earth reflected in solar panels",
+      "footage_query": "satellite orbit",
+      "photo_query": "landsat satellite"
+    },
+    {
+      "narration": "Dense tropical jungles can pack hundreds into one football field.",
+      "image_prompt": "forest floor looking up, massive buttress roots and towering trunks packed tight, humid atmosphere, wide angle",
+      "image_prompt_2": "aerial view of rainforest, football field outline superimposed, hundreds of tree crowns inside",
+      "footage_query": "rainforest trees",
+      "photo_query": "rainforest trees"
+    },
+    {
+      "narration": "Human activity removes ten billion trees every single year now.",
+      "image_prompt": "clear-cut forest area, bare earth and stumps contrasting with standing forest edge, dramatic aerial view",
+      "image_prompt_2": "close-up of tree stump with growth rings, chainsaw marks visible, fallen giant in background",
+      "footage_query": "deforestation clearcut",
+      "photo_query": "deforestation"
+    },
+    {
+      "narration": "Will we save them before the number falls much further?",
+      "image_prompt": "hands of different ages planting a small sapling in rich soil, sunlight, hopeful mood",
+      "image_prompt_2": "time-lapse style: single sapling growing into massive tree over decades, seasons changing rapidly",
+      "footage_query": "tree planting",
+      "photo_query": "tree planting"
+    }
+  ]
+}
