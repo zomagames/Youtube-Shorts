@@ -78,7 +78,7 @@ for it in items:
 
 # ground
 bpy.ops.mesh.primitive_plane_add(size=1, location=(x / 2, 0, 0))
-g = bpy.context.active_object; g.scale = (x * 3, maxh * 30, 1); g.color = (0.28, 0.5, 0.3, 1)
+g = bpy.context.active_object; g.scale = (x * 3, maxh * 30, 1); g.color = (0.42, 0.62, 0.38, 1)
 
 # labels (face camera which looks toward +y), sized relative to their own item
 for it, px in zip(items, xs):

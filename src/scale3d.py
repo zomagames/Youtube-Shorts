@@ -60,8 +60,8 @@ Use ONLY these facts and numbers, do not add other numbers:
 {_facts(items)}
 
 Structure: exactly {n + 2} scenes.
-Scene 1: a hook of at most 10 words that creates curiosity (a question works well).
-Scenes 2 to {n + 1}: one scene per object, in this order: {", ".join(i["name"] for i in items)}. Each is 12-18 words, says its name and height, and adds one short comparison to the previous object.
+Scene 1: a hook of at most 10 words that creates curiosity, for example 'Which of these is taller than you think?'. Never write 'in 3D today'.
+Scenes 2 to {n + 1}: one scene per object, in this order: {", ".join(i["name"] for i in items)}. Each is 10-14 words, says its name and height, and adds one short comparison to the previous object. Do NOT describe cities or skylines, and no filler words like 'proudly' or 'iconic'.
 Scene {n + 2}: a final scene of 12-20 words that stuns with the biggest comparison and ends with a short question that invites comments.
 Simple words. Total 85-110 words. No emojis.
 
