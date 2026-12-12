@@ -1,54 +1,124 @@
-"""Topic-specific real stock footage from Pexels (free licence, no credit required)."""
+"""Topic-specific real footage. Tries Pexels, then Pixabay (free keys, optional), then Wikimedia Commons (no key)."""
 import os
 import re
 
 import requests
 
-API = "https://api.pexels.com/videos/search"
 GENERIC = {"the", "a", "an", "of", "in", "on", "at", "and", "with", "view", "footage", "video", "close", "up", "shot"}
+HEADERS = {"User-Agent": "nexxocaps-shorts/1.0 (https://github.com/zomagames/Youtube-Shorts; educational shorts bot)"}
 
 
 def _tokens(q):
     return [t.lower().rstrip("s") for t in re.findall(r"[A-Za-z]{3,}", q) if t.lower() not in GENERIC]
 
 
-def find_clip(query, path, used, min_s=4):
-    """Download a portrait clip matching `query` to `path`. Returns a credit string or None."""
+def _clean(q):
+    return re.sub(r"[^\w\s\-']", " ", q or "").strip()
+
+
+def _save(url, path, headers=None, timeout=150):
+    d = requests.get(url, headers=headers, timeout=timeout)
+    d.raise_for_status()
+    if len(d.content) < 100000:
+        return False
+    with open(path, "wb") as f:
+        f.write(d.content)
+    return True
+
+
+def _pexels(query, path, used, min_s=4):
     key = os.environ.get("PEXELS_API_KEY")
-    query = re.sub(r"[^\w\s\-']", " ", query or "").strip()
+    query = _clean(query)
     if not key or not query:
         return None
     toks = _tokens(query)
-    for q in (query, " ".join(query.split()[:2])):
-        try:
-            r = requests.get(API, params={"query": q, "orientation": "portrait", "per_page": 20, "size": "medium"},
-                             headers={"Authorization": key}, timeout=30)
-            r.raise_for_status()
-            vids = r.json().get("videos", [])
-        except Exception as e:
-            print(f"[footage] search failed for '{q}': {str(e)[:120]}", flush=True)
-            return None
-        for v in vids:
-            vid = v.get("id")
-            slug = (v.get("url") or "").lower()          # e.g. .../video/waves-crashing-on-rocks-1234/
-            if vid in used or v.get("duration", 0) < min_s:
-                continue
-            if toks and not all(t in slug for t in toks[:2]):   # the clip's own title must mention the subject
-                continue
-            files = [f for f in v.get("video_files", []) if f.get("file_type") == "video/mp4" and f.get("height", 0) >= 1280]
-            files.sort(key=lambda f: f.get("height", 0))
-            if not files:
-                continue
-            try:
-                d = requests.get(files[0]["link"], timeout=120)
-                d.raise_for_status()
-                if len(d.content) < 100000:
-                    continue
-                open(path, "wb").write(d.content)
-            except Exception as e:
-                print(f"[footage] download failed: {str(e)[:120]}", flush=True)
-                continue
+    r = requests.get("https://api.pexels.com/videos/search",
+                     params={"query": query, "orientation": "portrait", "per_page": 20, "size": "medium"},
+                     headers={"Authorization": key}, timeout=30)
+    r.raise_for_status()
+    for v in r.json().get("videos", []):
+        vid = "pe" + str(v.get("id"))
+        slug = (v.get("url") or "").lower()
+        if vid in used or v.get("duration", 0) < min_s:
+            continue
+        if toks and not all(t in slug for t in toks[:2]):
+            continue
+        files = sorted((f for f in v.get("video_files", []) if f.get("file_type") == "video/mp4" and f.get("height", 0) >= 1280),
+                       key=lambda f: f.get("height", 0))
+        if files and _save(files[0]["link"], path):
             used.add(vid)
-            print(f"[footage] '{q}' -> {slug}", flush=True)
+            print(f"[footage] pexels '{query}' -> {slug}", flush=True)
             return f"Footage: {(v.get('user') or {}).get('name', 'Pexels')} / Pexels"
+    return None
+
+
+def _pixabay(query, path, used, min_s=4):
+    key = os.environ.get("PIXABAY_API_KEY")
+    query = _clean(query)
+    if not key or not query:
+        return None
+    toks = _tokens(query)
+    r = requests.get("https://pixabay.com/api/videos/", params={"key": key, "q": query, "per_page": 20}, timeout=30)
+    r.raise_for_status()
+    for h in r.json().get("hits", []):
+        vid = "pb" + str(h.get("id"))
+        tags = (h.get("tags") or "").lower()
+        if vid in used or h.get("duration", 0) < min_s:
+            continue
+        if toks and not all(t in tags for t in toks[:2]):
+            continue
+        v = h.get("videos") or {}
+        f = v.get("medium") or v.get("large") or v.get("small") or {}
+        if f.get("url") and _save(f["url"], path):
+            used.add(vid)
+            print(f"[footage] pixabay '{query}' -> {tags[:60]}", flush=True)
+            return f"Footage: {h.get('user', 'Pixabay')} / Pixabay"
+    return None
+
+
+def _commons(query, path, used, min_s=4):
+    """Free-licensed video from Wikimedia Commons. Often landscape, it gets cropped to 9:16."""
+    query = _clean(query)
+    if not query:
+        return None
+    toks = _tokens(query)
+    params = {"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
+              "gsrsearch": f"{query} filetype:video", "gsrlimit": 15, "prop": "imageinfo",
+              "iiprop": "url|size|mime|extmetadata"}
+    r = requests.get("https://commons.wikimedia.org/w/api.php", params=params, headers=HEADERS, timeout=30)
+    r.raise_for_status()
+    pages = sorted(((r.json().get("query") or {}).get("pages") or {}).values(), key=lambda p: p.get("index", 999))
+    for p in pages:
+        title = p.get("title", "")
+        info = (p.get("imageinfo") or [{}])[0]
+
+        def meta(k):
+            return re.sub(r"<[^>]+>", "", ((info.get("extmetadata") or {}).get(k) or {}).get("value", "")).strip()
+
+        if title in used or not (info.get("mime") or "").startswith("video"):
+            continue
+        if info.get("duration", 0) < min_s or info.get("size", 0) > 40_000_000:
+            continue
+        if meta("NonFree").lower() == "true" or "fair use" in meta("LicenseShortName").lower():
+            continue
+        hay = (title + " " + meta("ImageDescription") + " " + meta("Categories")).lower()
+        if toks and not all(t in hay for t in toks[:2]):
+            continue
+        if _save(info["url"], path, HEADERS, 180):
+            used.add(title)
+            print(f"[footage] commons '{query}' -> {title}", flush=True)
+            return f"Footage: {(meta('Artist') or 'unknown')[:40]} / Wikimedia Commons, {meta('LicenseShortName') or 'free licence'}"
+    return None
+
+
+def find_clip(query, path, used):
+    """Returns a credit string, or None when no matching clip was found."""
+    for fn in (_pexels, _pixabay, _commons):
+        try:
+            c = fn(query, path, used)
+        except Exception as e:
+            print(f"[footage] {fn.__name__} failed: {str(e)[:120]}", flush=True)
+            c = None
+        if c:
+            return c
     return None
