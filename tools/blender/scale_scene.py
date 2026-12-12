@@ -78,21 +78,21 @@ for it in items:
 
 # ground
 bpy.ops.mesh.primitive_plane_add(size=1, location=(x / 2, 0, 0))
-g = bpy.context.active_object; g.scale = (x * 3, maxh * 12, 1); g.color = (0.35, 0.6, 0.35, 1)
+g = bpy.context.active_object; g.scale = (x * 3, maxh * 30, 1); g.color = (0.28, 0.5, 0.3, 1)
 
 # labels (face camera which looks toward +y), sized relative to their own item
 for it, px in zip(items, xs):
     ts = it["height"] * 0.07
-    bpy.ops.object.text_add(location=(px, -it["height"] * 0.05, ts * 0.6))
+    bpy.ops.object.text_add(location=(px, -it["height"] * 0.35, ts * 0.5))
     t = bpy.context.active_object
     t.data.body = f"{it['name']}\n{it['height']:,} m"
     t.data.size = ts; t.data.align_x = "CENTER"
     t.rotation_euler = (math.radians(90), 0, 0)
-    t.color = (0.08, 0.08, 0.12, 1)
+    t.color = (1, 1, 1, 1)
 
 # camera: dolly from item to item, framing each by its own height
 cam_d = bpy.data.cameras.new("c"); cam_d.lens = 28; cam_d.sensor_fit = "VERTICAL"
-cam_d.clip_start = 0.05; cam_d.clip_end = 1e7
+cam_d.clip_start = max(0.5, maxh * 0.003); cam_d.clip_end = maxh * 60
 cam = bpy.data.objects.new("c", cam_d); sc.collection.objects.link(cam); sc.camera = cam
 f0, f1 = sc.frame_start, sc.frame_end
 n = len(items)
