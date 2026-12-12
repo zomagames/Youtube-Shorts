@@ -115,7 +115,11 @@ def build_video(scenes, work, out, music=None, bg_video=None):
              "-ar", "44100", "-ac", "2", str(wav)])
         d = duration(wav)
         clip = work / f"clip{i}.mp4"
-        if bg_video:
+        if s.get("footage"):   # real footage: loop/trim to the scene length, fill the 9:16 frame, same grade
+            run(["ffmpeg", "-y", "-stream_loop", "-1", "-i", str(s["footage"]), "-t", f"{d:.3f}",
+                 "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},{GRADE},format=yuv420p",
+                 "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", str(clip)])
+        elif bg_video:
             run(["ffmpeg", "-y", "-ss", f"{offset:.3f}", "-t", f"{d:.3f}", "-i", str(bg_video),
                  "-vf", f"scale={W}:{H},fps={FPS},format=yuv420p", "-c:v", "libx264", "-preset", "veryfast",
                  "-crf", "20", "-frames:v", str(max(int(round(d * FPS)), 2)), str(clip)])

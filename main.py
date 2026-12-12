@@ -13,7 +13,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from src import images, scale3d, script_gen, stock, video, voice
+from src import footage, images, scale3d, script_gen, stock, video, voice
 from src.config import MAX_SECONDS, MIN_SECONDS
 
 ROOT = Path(__file__).parent
@@ -104,10 +104,21 @@ def make_short(hist):
         (WORK / "script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False))
 
         print("--- images")
-        used_photos, credits = set(), []
+        used_photos, credits, used_clips = set(), [], set()
         for i, s in enumerate(script["scenes"]):
             img = WORK / f"scene{i}.jpg"
             credit = None
+            clip = WORK / f"footage{i}.mp4"
+            try:
+                fcredit = footage.find_clip(s.get("footage_query", ""), clip, used_clips)
+            except Exception as e:
+                fcredit = None
+                print(f"[footage] skipped: {str(e)[:150]}", flush=True)
+            if fcredit:
+                scenes[i]["footage"] = clip
+                credits.append(fcredit)
+                print(f"[image {i + 1}/{len(scenes)}] via real footage", flush=True)
+                continue
             if s.get("photo_query") and os.environ.get("USE_PHOTOS"):   # real photos only when asked: they break the 3D look
                 try:
                     credit = stock.find_photo(s["photo_query"], img, used_photos)
