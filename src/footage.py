@@ -97,6 +97,8 @@ def _commons(query, path, used, min_s=4):
 
         if title in used or not (info.get("mime") or "").startswith("video"):
             continue
+        if any(b in title.lower() for b in ("news", "cns", "report", "interview", "broadcast", "tv", "trailer", "logo", "screencast")):
+            continue
         if info.get("duration", 0) < min_s or info.get("size", 0) > 40_000_000:
             continue
         if meta("NonFree").lower() == "true" or "fair use" in meta("LicenseShortName").lower():
@@ -113,7 +115,10 @@ def _commons(query, path, used, min_s=4):
 
 def find_clip(query, path, used):
     """Returns a credit string, or None when no matching clip was found."""
-    for fn in (_pexels, _pixabay, _commons):
+    sources = [_pexels, _pixabay]
+    if os.environ.get("USE_COMMONS_VIDEO"):      # Commons clips are hit and miss (news logos, loose matches): opt-in only
+        sources.append(_commons)
+    for fn in sources:
         try:
             c = fn(query, path, used)
         except Exception as e:
