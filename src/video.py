@@ -49,6 +49,9 @@ def _zoompan(kind, n):
     return f"zoompan=z='{z}':x='{x}':y='{y}':d={n}:s={W * SS}x{H * SS}:fps={FPS}"
 
 
+GRADE = "eq=contrast=1.08:saturation=1.18:brightness=0.01,vignette=PI/5,noise=alls=5:allf=t"
+
+
 def _clip(image, dur, kind, out):
     n = max(int(math.ceil(dur * FPS)), 2)
     # zoompan rounds to whole pixels, which makes the picture wobble. Drawing it at 2x size and then
@@ -56,7 +59,7 @@ def _clip(image, dur, kind, out):
     iw, ih = int(W * SS * 1.5), int(H * SS * 1.5)
     vf = (
         f"scale={iw}:{ih}:force_original_aspect_ratio=increase,crop={iw}:{ih},"
-        f"{_zoompan(kind, n)},scale={W}:{H}:flags=lanczos,format=yuv420p"
+        f"{_zoompan(kind, n)},scale={W}:{H}:flags=lanczos,{GRADE},format=yuv420p"
     )
     run(["ffmpeg", "-y", "-i", str(image), "-vf", vf, "-frames:v", str(n), "-r", str(FPS),
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", str(out)])
@@ -117,7 +120,18 @@ def build_video(scenes, work, out, music=None, bg_video=None):
                  "-vf", f"scale={W}:{H},fps={FPS},format=yuv420p", "-c:v", "libx264", "-preset", "veryfast",
                  "-crf", "20", "-frames:v", str(max(int(round(d * FPS)), 2)), str(clip)])
         else:
-            _clip(s["image"], d, motions[i % len(motions)], clip)
+            imgs = s.get("images") or [s["image"]]
+            if len(imgs) == 1:
+                _clip(imgs[0], d, motions[i % len(motions)], clip)
+            else:   # two shots per scene: cut halfway, different camera move each, for a faster rhythm
+                halves = []
+                for k, im in enumerate(imgs):
+                    part = work / f"clip{i}_{k}.mp4"
+                    _clip(im, d / len(imgs), motions[(i * 2 + k) % len(motions)], part)
+                    halves.append(part)
+                (work / f"parts{i}.txt").write_text("".join(f"file '{p}'\n" for p in halves))
+                run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(work / f"parts{i}.txt"),
+                     "-c", "copy", str(clip)])
         for w in s["words"]:
             all_words.append({"text": w["text"], "start": offset + w["start"], "end": offset + w["end"]})
         starts.append(offset)

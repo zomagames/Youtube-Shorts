@@ -58,6 +58,8 @@ Rules:
   The image model knows nothing about the story: NAME the subject and describe what it looks like
   (for Venus say 'the planet Venus, a smooth pale-yellow cloud-covered globe, no rings and no moons').
   Never show the Moon or another planet unless that is the subject. Vary the camera angle between scenes.
+- Each scene also has image_prompt_2: a DIFFERENT shot of the same subject (extreme close-up detail, dramatic
+  low angle, or wide epic view) so the scene can cut between two shots. Same naming rules as image_prompt.
 - Each scene also has a photo_query: 2-4 plain words naming a REAL, photographable thing that appears in
   that scene (a place, animal, object, building, artefact, spacecraft, person long dead), such as
   'Mariana Trench', 'Viking helmet museum', 'Great Pyramid Giza', 'magnetron'. Use an empty string \"\" for
@@ -68,7 +70,7 @@ Return ONLY this JSON:
   "title": "max 70 chars, curiosity but truthful",
   "description": "1-2 sentences",
   "tags": ["5 to 8 tags"],
-  "scenes": [{{"narration": "...", "image_prompt": "...", "photo_query": "..."}}]}}"""
+  "scenes": [{{"narration": "...", "image_prompt": "...", "image_prompt_2": "...", "photo_query": "..."}}]}}"""
 
 VERIFY = """You are a fact-checker for a short educational video script.
 Check ONLY for objectively false statements of fact: a wrong date, number, name, place or cause.
@@ -167,6 +169,7 @@ def _validate(d):
             raise ValueError("scene missing narration or image_prompt")
     for s in scenes:
         s["photo_query"] = str(s.get("photo_query") or "").strip()[:60]
+        s["image_prompt_2"] = str(s.get("image_prompt_2") or "").strip() or s["image_prompt"] + ", extreme close-up detail"
     words = sum(len(s["narration"].split()) for s in scenes)
     if not 70 <= words <= 130:
         raise ValueError(f"narration is {words} words, need 70-130")

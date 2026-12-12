@@ -66,7 +66,7 @@ def make_short(hist):
     """Returns (script, final_duration). Retries with a new script if facts or length are off."""
     topics = [v["topic"] for v in hist["videos"]]
     hint = ""
-    if len(hist["videos"]) % 3 == 2 or os.environ.get("FORCE_3D"):   # every 3rd video is a real 3D comparison
+    if os.environ.get("FORCE_3D"):   # the Blender 3D format is off unless asked for (it looked too plain)
         try:
             return make_3d_short(hist)
         except Exception as e:
@@ -108,7 +108,7 @@ def make_short(hist):
         for i, s in enumerate(script["scenes"]):
             img = WORK / f"scene{i}.jpg"
             credit = None
-            if s.get("photo_query"):
+            if s.get("photo_query") and os.environ.get("USE_PHOTOS"):   # real photos only when asked: they break the 3D look
                 try:
                     credit = stock.find_photo(s["photo_query"], img, used_photos)
                 except Exception as e:
@@ -120,6 +120,12 @@ def make_short(hist):
             else:
                 provider = images.make_image(s["image_prompt"], img, seed=1000 * attempt + i)
             scenes[i]["image"] = img
+            img2 = WORK / f"scene{i}b.jpg"
+            try:
+                images.make_image(s.get("image_prompt_2") or s["image_prompt"], img2, seed=1000 * attempt + i + 500)
+                scenes[i]["images"] = [img, img2]
+            except Exception as e:
+                print(f"[image {i + 1}b] skipped: {str(e)[:120]}", flush=True)
             print(f"[image {i + 1}/{len(scenes)}] via {provider}")
 
         print("--- video")
