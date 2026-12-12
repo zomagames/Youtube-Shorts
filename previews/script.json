@@ -1,72 +1,72 @@
 {
-  "topic": "Denmark Strait underwater waterfall",
-  "title": "Earth's Biggest Waterfall Is Underwater",
-  "description": "The Denmark Strait cataract drops 11,000 feet—three times taller than Angel Falls—yet no human has ever seen it.",
+  "topic": "Bubble Wrap Origin",
+  "title": "Bubble Wrap Was Originally Wallpaper — Here's the Wild Story",
+  "description": "Two engineers invented bubble wrap in 1957 as textured wallpaper. When that failed, they tried greenhouse insulation — until IBM changed everything.",
   "tags": [
-    "ocean",
-    "waterfall",
-    "Denmark Strait",
-    "scale comparison",
-    "deep sea",
-    "geography",
-    "nature facts"
+    "bubble wrap",
+    "invention history",
+    "accidental invention",
+    "IBM 1401",
+    "packaging history",
+    "failed products",
+    "everyday origins"
   ],
   "scenes": [
     {
-      "narration": "Earth's largest waterfall hides deep beneath the dark ocean waves",
-      "image_prompt": "underwater waterfall in Denmark Strait, massive cascading water flowing down steep continental slope, dark blue ocean, dramatic lighting from above",
-      "image_prompt_2": "extreme close-up of water cascading over underwater cliff edge, bubbles and turbulence, dark depths below",
-      "footage_query": "ocean current",
-      "photo_query": "Denmark Strait"
+      "narration": "Bubble wrap was never meant for packing boxes.",
+      "image_prompt": "bubble wrap sheet, clear plastic with rows of air-filled hemispheres, top-down view, studio lighting",
+      "image_prompt_2": "extreme close-up of bubble wrap texture, individual transparent bubbles reflecting light, macro lens",
+      "footage_query": "bubble wrap packaging",
+      "photo_query": "bubble wrap"
     },
     {
-      "narration": "It drops three full times farther than famous Angel Falls",
-      "image_prompt": "Angel Falls Venezuela tallest land waterfall, thin water thread dropping from tabletop mountain into green jungle valley, aerial view",
-      "image_prompt_2": "low angle view looking up at Angel Falls tiny water ribbon against massive cliff face",
-      "footage_query": "Angel Falls",
-      "photo_query": "Angel Falls"
+      "narration": "Two engineers sealed shower curtains together in 1957.",
+      "image_prompt": "two men in 1950s work clothes standing at a workbench, sealing clear shower curtains together with heat, workshop setting, side view",
+      "image_prompt_2": "close-up of heat sealer machine fusing two layers of plastic shower curtain, steam rising, detailed mechanical parts",
+      "footage_query": "1950s workshop engineering",
+      "photo_query": "vintage heat sealer machine"
     },
     {
-      "narration": "Over eleven thousand feet straight down into total crushing darkness",
-      "image_prompt": "deep ocean depth scale visualization, underwater cliff dropping 3500 meters into abyss, measurement markers, dark blue to black gradient",
-      "image_prompt_2": "vertical cross-section view showing 11000 foot drop compared to Empire State Building silhouette for scale",
-      "footage_query": "deep ocean",
-      "photo_query": "Mariana Trench"
+      "narration": "They imagined textured wallpaper covering modern living rooms.",
+      "image_prompt": "modern 1950s living room wall covered in textured bubble-patterned wallpaper, mid-century furniture, warm lighting, wide angle",
+      "image_prompt_2": "close-up of bubble-textured wallpaper pattern on wall, subtle shadows in each hemisphere, tactile detail",
+      "footage_query": "1950s wallpaper installation",
+      "photo_query": "1950s textured wallpaper sample"
     },
     {
-      "narration": "Freezing dense water plunges over a massive hidden underwater cliff",
-      "image_prompt": "cold dense water flowing over underwater continental shelf edge, white turbulent cascade mixing with darker surrounding water, side view",
-      "image_prompt_2": "close-up of water density boundary, clear cold water plunging into darker warmer water, swirling mixing zone",
-      "footage_query": "underwater current",
-      "photo_query": "research vessel"
+      "narration": "The wallpaper dream burst — stores simply refused to stock it.",
+      "image_prompt": "empty 1950s store shelf with space for wallpaper rolls, dusty, disappointed store owner standing nearby, eye level",
+      "image_prompt_2": "close-up of rejected bubble wallpaper roll sitting alone on warehouse floor, plastic wrapping torn",
+      "footage_query": "empty store shelf 1950s",
+      "photo_query": "vintage wallpaper store display"
     },
     {
-      "narration": "No sunlight ever reaches this enormous underwater cascade of water",
-      "image_prompt": "deep ocean at 3000 meters depth, pitch black water with only bioluminescent creatures glowing, massive waterfall silhouette in darkness",
-      "image_prompt_2": "wide view of dark ocean depths, faint outline of massive cascading water feature disappearing into blackness",
-      "footage_query": "deep sea",
-      "photo_query": "deep sea submersible"
+      "narration": "They pivoted to greenhouse insulation but farmers said no thanks.",
+      "image_prompt": "large commercial greenhouse interior, rows of plants, bubble wrap sheets draped over roof structure, bright daylight, high angle",
+      "image_prompt_2": "close-up of bubble wrap attached to greenhouse metal frame, condensation on plastic, structural detail",
+      "footage_query": "greenhouse interior plants",
+      "photo_query": "commercial greenhouse structure"
     },
     {
-      "narration": "It moves more water than every river on Earth combined",
-      "image_prompt": "global river system map glowing blue, compared to single massive underwater flow in Denmark Strait, data visualization style",
-      "image_prompt_2": "split screen: world's rivers combined vs Denmark Strait cascade, volume comparison with cubic meter cubes",
-      "footage_query": "river aerial",
-      "photo_query": "Amazon River"
+      "narration": "Then IBM desperately needed cushioning for their brand new 1401 computer.",
+      "image_prompt": "IBM 1401 mainframe computer system, large cabinets with tape drives, 1960s computer room, raised floor, fluorescent lights, wide shot",
+      "image_prompt_2": "close-up of IBM 1401 control panel with blinking lights and switches, detailed vintage computing hardware",
+      "footage_query": "IBM 1401 computer",
+      "photo_query": "IBM 1401 mainframe"
     },
     {
-      "narration": "Yet no human eye has ever witnessed this hidden giant",
-      "image_prompt": "deep sea research submersible Alvin near underwater waterfall site, lights cutting through darkness, scientific instruments deployed",
-      "image_prompt_2": "ROV robotic arm collecting water samples near density cascade, control room monitors showing data",
-      "footage_query": "submersible dive",
-      "photo_query": "Alvin submersible"
+      "narration": "That single order turned a total flop into a phenomenon.",
+      "image_prompt": "cardboard shipping box filled with bubble wrap cushioning, IBM 1401 computer components nestled inside, packing station, side view",
+      "image_prompt_2": "extreme close-up of bubble wrap protecting delicate computer circuit board, bubbles compressed around edges",
+      "footage_query": "computer shipping packaging",
+      "photo_query": "vintage computer shipping crate"
     },
     {
-      "narration": "What other massive secrets sleep in the deep ocean?",
-      "image_prompt": "vast unexplored deep ocean floor stretching to horizon, mysterious shapes and hydrothermal vents, sense of infinite unknown",
-      "image_prompt_2": "extreme wide aerial view of ocean surface, text overlay '95% unexplored', tiny research ship for scale",
-      "footage_query": "ocean floor",
-      "photo_query": "hydrothermal vent"
+      "narration": "A failed wallpaper became the world's favorite packing material. Would you have guessed?",
+      "image_prompt": "split composition: left side 1950s wallpaper sample, right side modern bubble wrap roll, connected by arrow timeline, clean background",
+      "image_prompt_2": "hand holding both vintage wallpaper sample and modern bubble wrap, comparison scale, shallow depth of field",
+      "footage_query": "bubble wrap manufacturing",
+      "photo_query": "bubble wrap roll modern"
     }
   ]
 }
