@@ -1,48 +1,57 @@
 {
-  "topic": "Sharks predate trees",
-  "title": "Sharks Existed Millions of Years Before the First Trees",
-  "description": "Sharks have roamed Earth's oceans for about 400 million years, while the first true trees only appeared around 350 million years ago.",
+  "topic": "Great Emu War",
+  "title": "Australia Lost a War Against Birds",
+  "description": "In 1932, the Australian military deployed machine guns against 20,000 emus destroying wheat farms. The birds won.",
   "tags": [
-    "sharks",
-    "trees",
-    "evolution",
-    "prehistoric",
-    "nature",
-    "science",
-    "history"
+    "history",
+    "australia",
+    "emu war",
+    "bizarre history",
+    "military failure",
+    "animals",
+    "1930s",
+    "true story"
   ],
   "scenes": [
     {
-      "narration": "What lived on Earth before the first tree?",
-      "image_prompt": "A dim prehistoric ocean, faint silhouettes of unknown creatures, low-angle view"
+      "narration": "Australia once officially declared all-out war on large birds",
+      "image_prompt": "A vintage 1930s Australian military map spread on a wooden table, red arrows pointing at emu silhouettes across Western Australia, top-down overhead view",
+      "photo_query": "1930s Australian military map"
     },
     {
-      "narration": "Sharks first appeared in oceans around roughly 400 million years ago.",
-      "image_prompt": "A sleek early shark, gray streamlined body, swimming in clear blue water, side view"
+      "narration": "In 1932, desperate wheat farmers begged the government for soldiers",
+      "image_prompt": "A dusty 1930s Australian wheat farm at midday, farmer in worn suspenders and hat staring at flattened golden crops, low camera angle showing devastation",
+      "photo_query": "1930s Australian wheat farm"
     },
     {
-      "narration": "The earliest true trees only emerged around 350 million years ago.",
-      "image_prompt": "A primitive tree-like plant, thin trunk with small fronds, standing on rocky shore, eye-level"
+      "narration": "Over 20,000 emus completely devastated wheat fields across Western Australia",
+      "image_prompt": "Vast golden wheat field stretching to the horizon under bright sun, hundreds of tall grey-brown emus feeding and walking in loose formation, aerial drone perspective",
+      "photo_query": "emu flock wheat field"
     },
     {
-      "narration": "So sharks outdate trees by roughly fifty million years in the past.",
-      "image_prompt": "Two side-by-side 3D models: ancient shark and early tree, with a faint glowing line between them, angled view"
+      "narration": "Soldiers mounted heavy machine guns on trucks to hunt them",
+      "image_prompt": "1930s military Chevrolet truck with a Lewis machine gun mounted on the rear tray, two soldiers in khaki uniforms and slouch hats operating it, side profile view",
+      "photo_query": "Lewis gun truck 1932"
     },
     {
-      "narration": "Fossilized shark teeth look almost identical to modern shark teeth today.",
-      "image_prompt": "Close-up of a fossilized shark tooth, serrated edges, amber matrix, macro lens"
+      "narration": "The emus scattered chaotically, absorbed bullets, and simply kept running",
+      "image_prompt": "Emus sprinting in erratic zigzag patterns across open scrubland, dust clouds rising around their legs, feathers ruffling in wind, dynamic low angle capturing speed",
+      "photo_query": "running emu flock"
     },
     {
-      "narration": "Their basic body plan barely changed while forests rose and fell.",
-      "image_prompt": "Modern shark swimming beside a fossilized shark silhouette, both same shape, split view, slight angle"
+      "narration": "After weeks of combat, fewer than 1,000 birds were killed",
+      "image_prompt": "Official military report typed on foolscap paper, clipped to a clipboard, showing '986 killed' in ink stamps, close-up top-down view on desk",
+      "photo_query": "1932 military operation report"
     },
     {
-      "narration": "Even the mighty dinosaurs appeared millions of years after sharks dominated.",
-      "image_prompt": "A towering dinosaur skeleton looming over a small shark model, dramatic low angle"
+      "narration": "The military finally withdrew, utterly humiliated by flightless birds",
+      "image_prompt": "Empty desert military camp at sunset, canvas tents folded, supply crates stacked, last truck kicking up dust as it drives toward distant horizon, wide establishing shot",
+      "photo_query": "1930s Australian military camp"
     },
     {
-      "narration": "Sharks remain Earth’s ultimate survivors today, still older than any wood.",
-      "image_prompt": "A shark gliding through a vibrant coral reef, sun rays filtering, wide-angle"
+      "narration": "Would you have placed money on the emus winning?",
+      "image_prompt": "Single massive emu standing tall on a red-dirt hill at golden hour, silhouette against blazing orange sky, head held high in confident pose, heroic low angle",
+      "photo_query": "emu silhouette sunset"
     }
   ]
 }
