@@ -1,65 +1,72 @@
 {
-  "topic": "Voynich Manuscript mystery",
-  "title": "The 600-Year-Old Book No One Can Read",
-  "description": "A 15th-century manuscript written in an unknown script has baffled codebreakers and AI for over a century. Carbon-dated to the 1400s, its purpose and language remain a total mystery.",
+  "topic": "Denmark Strait underwater waterfall",
+  "title": "Earth's Biggest Waterfall Is Underwater",
+  "description": "The Denmark Strait cataract drops 11,000 feet—three times taller than Angel Falls—yet no human has ever seen it.",
   "tags": [
-    "Voynich Manuscript",
-    "unsolved mystery",
-    "ancient code",
-    "historical puzzle",
-    "undeciphered text",
-    "Yale Library",
-    "carbon dating",
-    "cryptography"
+    "ocean",
+    "waterfall",
+    "Denmark Strait",
+    "scale comparison",
+    "deep sea",
+    "geography",
+    "nature facts"
   ],
   "scenes": [
     {
-      "narration": "A 600-year-old book that no one can read.",
-      "image_prompt": "Voynich Manuscript, a thick vellum codex with worn brown leather cover and metal clasps, resting on a dark wooden table, top-down view",
-      "image_prompt_2": "Extreme close-up of the manuscript cover showing cracked leather texture and oxidized metal clasps",
-      "photo_query": "Voynich Manuscript"
+      "narration": "Earth's largest waterfall hides deep beneath the dark ocean waves",
+      "image_prompt": "underwater waterfall in Denmark Strait, massive cascading water flowing down steep continental slope, dark blue ocean, dramatic lighting from above",
+      "image_prompt_2": "extreme close-up of water cascading over underwater cliff edge, bubbles and turbulence, dark depths below",
+      "footage_query": "ocean current",
+      "photo_query": "Denmark Strait"
     },
     {
-      "narration": "Carbon dating shows it was made between 1404 and 1438.",
-      "image_prompt": "Voynich Manuscript vellum fragment inside a mass spectrometer chamber, glowing faintly, side view",
-      "image_prompt_2": "Wide view of a sterile radiocarbon dating laboratory with mass spectrometer and sample trays",
-      "photo_query": "mass spectrometer"
+      "narration": "It drops three full times farther than famous Angel Falls",
+      "image_prompt": "Angel Falls Venezuela tallest land waterfall, thin water thread dropping from tabletop mountain into green jungle valley, aerial view",
+      "image_prompt_2": "low angle view looking up at Angel Falls tiny water ribbon against massive cliff face",
+      "footage_query": "Angel Falls",
+      "photo_query": "Angel Falls"
     },
     {
-      "narration": "Every page uses a unique alphabet completely unknown to language experts.",
-      "image_prompt": "Voynich Manuscript open page displaying dense lines of elegant unknown characters in dark brown ink, top-down view",
-      "image_prompt_2": "Extreme close-up of the mysterious script showing ink feathering on vellum fibers",
-      "photo_query": "Voynich Manuscript"
+      "narration": "Over eleven thousand feet straight down into total crushing darkness",
+      "image_prompt": "deep ocean depth scale visualization, underwater cliff dropping 3500 meters into abyss, measurement markers, dark blue to black gradient",
+      "image_prompt_2": "vertical cross-section view showing 11000 foot drop compared to Empire State Building silhouette for scale",
+      "footage_query": "deep ocean",
+      "photo_query": "Mariana Trench"
     },
     {
-      "narration": "Detailed drawings depict unidentifiable plants and bathing women in strange pools.",
-      "image_prompt": "Voynich Manuscript folio illustrating fantastical green plants with tubular roots and nude female figures bathing in interconnected pools, angled view",
-      "image_prompt_2": "Close-up of a bizarre plant with star-shaped leaves and swollen root nodules",
-      "photo_query": "Voynich Manuscript"
+      "narration": "Freezing dense water plunges over a massive hidden underwater cliff",
+      "image_prompt": "cold dense water flowing over underwater continental shelf edge, white turbulent cascade mixing with darker surrounding water, side view",
+      "image_prompt_2": "close-up of water density boundary, clear cold water plunging into darker warmer water, swirling mixing zone",
+      "footage_query": "underwater current",
+      "photo_query": "research vessel"
     },
     {
-      "narration": "World War Two codebreakers and advanced AI have both failed completely.",
-      "image_prompt": "World War Two Bombe codebreaking machine with rotating drums beside a modern GPU server rack with blinking lights, dramatic low angle",
-      "image_prompt_2": "Extreme close-up of Bombe machine rotors and wiring details",
-      "photo_query": "Bombe machine"
+      "narration": "No sunlight ever reaches this enormous underwater cascade of water",
+      "image_prompt": "deep ocean at 3000 meters depth, pitch black water with only bioluminescent creatures glowing, massive waterfall silhouette in darkness",
+      "image_prompt_2": "wide view of dark ocean depths, faint outline of massive cascading water feature disappearing into blackness",
+      "footage_query": "deep sea",
+      "photo_query": "deep sea submersible"
     },
     {
-      "narration": "After more than one hundred years, not a single word is understood.",
-      "image_prompt": "Voynich Manuscript in a climate-controlled glass display case at Yale University Beinecke Library, low angle with soft lighting",
-      "image_prompt_2": "Close-up of the manuscript through glass showing environmental sensors and fiber optic lights",
-      "photo_query": "Voynich Manuscript Yale"
+      "narration": "It moves more water than every river on Earth combined",
+      "image_prompt": "global river system map glowing blue, compared to single massive underwater flow in Denmark Strait, data visualization style",
+      "image_prompt_2": "split screen: world's rivers combined vs Denmark Strait cascade, volume comparison with cubic meter cubes",
+      "footage_query": "river aerial",
+      "photo_query": "Amazon River"
     },
     {
-      "narration": "Tests confirm the inks and paints are authentic to the period.",
-      "image_prompt": "Electron microscope analyzing microscopic ink particles from the Voynich Manuscript, top-down view of sample chamber",
-      "image_prompt_2": "Extreme close-up of pigment particles magnified thousands of times, showing crystalline structure",
-      "photo_query": "electron microscope"
+      "narration": "Yet no human eye has ever witnessed this hidden giant",
+      "image_prompt": "deep sea research submersible Alvin near underwater waterfall site, lights cutting through darkness, scientific instruments deployed",
+      "image_prompt_2": "ROV robotic arm collecting water samples near density cascade, control room monitors showing data",
+      "footage_query": "submersible dive",
+      "photo_query": "Alvin submersible"
     },
     {
-      "narration": "Do you think you could solve the world's most mysterious manuscript?",
-      "image_prompt": "Empty wooden chair facing the Voynich Manuscript on a illuminated pedestal in a dimly lit room, wide shot",
-      "image_prompt_2": "Close-up of the manuscript cover with dust motes dancing in a beam of light",
-      "photo_query": "Voynich Manuscript"
+      "narration": "What other massive secrets sleep in the deep ocean?",
+      "image_prompt": "vast unexplored deep ocean floor stretching to horizon, mysterious shapes and hydrothermal vents, sense of infinite unknown",
+      "image_prompt_2": "extreme wide aerial view of ocean surface, text overlay '95% unexplored', tiny research ship for scale",
+      "footage_query": "ocean floor",
+      "photo_query": "hydrothermal vent"
     }
   ]
 }
