@@ -10,7 +10,7 @@ py -3.12 -m venv venv || pause & exit /b 1
 call venv\Scripts\activate.bat
 python -m pip install --upgrade pip
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121 || pause & exit /b 1
-pip install diffusers transformers accelerate pillow huggingface_hub || pause & exit /b 1
+pip install "diffusers==0.31.0" "transformers==4.46.3" "huggingface_hub<0.26" accelerate pillow numpy<2 || pause & exit /b 1
 echo.
 echo Now log in to Hugging Face (needed once to download the video model).
 echo Create a token at https://huggingface.co/settings/tokens (type "Read") and paste it when asked.
