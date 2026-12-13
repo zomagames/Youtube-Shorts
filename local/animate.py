@@ -36,8 +36,11 @@ def sync():
         if r.returncode:
             print("[animate] no job branch yet or no internet:", r.stderr.strip()[:150])
             return False
-        sh("git", "reset", "--hard", "origin/job", cwd=JOBREPO)
-        sh("git", "clean", "-fd", cwd=JOBREPO)
+        before = sh("git", "rev-parse", "HEAD", cwd=JOBREPO).stdout.strip()
+        after = sh("git", "rev-parse", "origin/job", cwd=JOBREPO).stdout.strip()
+        if before != after:                 # only wipe local files when a NEW job arrived (keeps clips of a job in progress)
+            sh("git", "reset", "--hard", "origin/job", cwd=JOBREPO)
+            sh("git", "clean", "-fd", cwd=JOBREPO)
     job = JOBREPO / "job"
     return (job / "script.json").exists() and not (job / "DONE").exists()
 
@@ -126,11 +129,15 @@ def run_once(pipe_holder):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--loop", action="store_true")
+    ap.add_argument("--shutdown", action="store_true", help="turn the PC off 2 minutes after a job is finished and pushed")
     a = ap.parse_args()
     holder = [None]
     while True:
         try:
-            run_once(holder)
+            if run_once(holder) and a.shutdown:
+                print("[animate] all done. Shutting down in 2 minutes (run 'shutdown /a' to cancel).", flush=True)
+                subprocess.run(["shutdown", "/s", "/t", "120"])
+                break
         except Exception as e:
             print("[animate] error:", str(e)[:500], flush=True)
         if not a.loop:
