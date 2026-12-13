@@ -49,7 +49,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_PRIVACY: ${{ inputs.privacy || vars.YT_PRIVACY }}
-        run: python main.py ${{ inputs.action || 'finish' }}
+        run: python main.py ${{ inputs.action || 'finish-dry' }}   # pushes from the PC only TEST (no upload) until real posting is switched on
       - name: Keep the video file for 3 days
         if: always()
         uses: actions/upload-artifact@v4
@@ -63,6 +63,9 @@ jobs:
         run: |
           git config user.name "shorts-bot"
           git config user.email "bot@users.noreply.github.com"
+          if [ -f out/short.mp4 ] && [ "${{ inputs.action || 'finish-dry' }}" = "finish-dry" ]; then
+            mkdir -p previews && cp out/short.mp4 previews/last.mp4 && git add -f previews/last.mp4
+          fi
           git add data/history.json
           if ! git diff --cached --quiet; then
             git commit -m "history $(date -u +%F)"
