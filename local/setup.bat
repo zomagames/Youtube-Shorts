@@ -3,7 +3,9 @@ REM One-time setup on your Windows PC. Needs: Python 3.10+, Git, ffmpeg (all ins
 cd /d %~dp0
 where git >nul 2>nul || (echo Git is missing. Run:  winget install Git.Git   then open a NEW terminal and run this again. & exit /b 1)
 where ffmpeg >nul 2>nul || (echo ffmpeg is missing. Run:  winget install Gyan.FFmpeg   then open a NEW terminal and run this again. & exit /b 1)
-python -m venv venv || exit /b 1
+py -3.12 --version >nul 2>nul || (echo Python 3.12 is missing. Run:  winget install Python.Python.3.12   then open a NEW terminal and run this again. & exit /b 1)
+if exist venv rmdir /s /q venv
+py -3.12 -m venv venv || exit /b 1
 call venv\Scripts\activate.bat
 python -m pip install --upgrade pip
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121 || exit /b 1
