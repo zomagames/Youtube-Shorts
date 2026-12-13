@@ -9,7 +9,7 @@ if exist venv rmdir /s /q venv
 py -3.12 -m venv venv || pause & exit /b 1
 call venv\Scripts\activate.bat
 python -m pip install --upgrade pip
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121 || pause & exit /b 1
+pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121 || pause & exit /b 1
 pip install "diffusers==0.31.0" "transformers==4.46.3" "huggingface_hub<0.26" accelerate pillow "numpy<2" || pause & exit /b 1
 echo.
 echo Now log in to Hugging Face (needed once to download the video model).
