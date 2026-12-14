@@ -60,12 +60,14 @@ def _pixabay(query, path, used, min_s=4):
     toks = _tokens(query)
     r = requests.get("https://pixabay.com/api/videos/", params={"key": key, "q": query, "per_page": 20}, timeout=30)
     r.raise_for_status()
-    for h in r.json().get("hits", []):
+    hits = r.json().get("hits", [])
+    print(f"[footage] pixabay '{query}': {len(hits)} hits", flush=True)
+    for h in hits:
         vid = "pb" + str(h.get("id"))
         tags = (h.get("tags") or "").lower()
         if vid in used or h.get("duration", 0) < min_s:
             continue
-        if toks and not all(t in tags for t in toks[:2]):
+        if toks and not any(t in tags for t in toks):      # Pixabay already ranks by relevance; need at least one word in its tags
             continue
         v = h.get("videos") or {}
         f = v.get("medium") or v.get("large") or v.get("small") or {}

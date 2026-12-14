@@ -60,9 +60,10 @@ Rules:
   Never show the Moon or another planet unless that is the subject. Vary the camera angle between scenes.
 - Each scene also has image_prompt_2: a DIFFERENT shot of the same subject (extreme close-up detail, dramatic
   low angle, or wide epic view) so the scene can cut between two shots. Same naming rules as image_prompt.
-- Each scene also has footage_query: 2-3 plain words for REAL video footage that literally shows what the
-  narration is about (for a volcano scene 'volcano eruption', for the Great Wall 'great wall china', for
-  sharks 'shark swimming'). Never just a mood like 'nature' or 'sky'. Use "" if it cannot be filmed.
+- Each scene also has footage_query (REQUIRED, never empty): 1-3 plain words you would type into a stock-video
+  site (Pixabay) to get real footage that fits the scene, even if only loosely: 'forest trees', 'explosion smoke',
+  'scientist laboratory', 'old book', 'night sky stars', 'ocean waves'. Prefer common visible things over rare
+  names or places (use 'volcano eruption', not 'Mount Vesuvius 79 AD').
 - Each scene also has a photo_query: 2-4 plain words naming a REAL, photographable thing that appears in
   that scene (a place, animal, object, building, artefact, spacecraft, person long dead), such as
   'Mariana Trench', 'Viking helmet museum', 'Great Pyramid Giza', 'magnetron'. Use an empty string \"\" for
