@@ -113,18 +113,48 @@ def _commons(query, path, used, min_s=4):
     return None
 
 
-def find_clip(query, path, used):
-    """Returns a credit string, or None when no matching clip was found."""
-    sources = [_pexels, _pixabay]
-    if os.environ.get("USE_COMMONS_VIDEO"):      # Commons clips are hit and miss (news logos, loose matches): opt-in only
-        sources.append(_commons)
-    for fn in sources:
+def _nasa(query, path, used, min_s=4):
+    """Public-domain NASA video (space, science, Earth, aircraft). No key needed."""
+    query = _clean(query)
+    if not query:
+        return None
+    toks = _tokens(query)
+    r = requests.get("https://images-api.nasa.gov/search", params={"q": query, "media_type": "video"},
+                     headers=HEADERS, timeout=30)
+    r.raise_for_status()
+    for it in (r.json().get("collection", {}).get("items") or [])[:15]:
+        d = (it.get("data") or [{}])[0]
+        nid = "na" + str(d.get("nasa_id"))
+        hay = ((d.get("title") or "") + " " + (d.get("description") or "") + " " + " ".join(d.get("keywords") or [])).lower()
+        if nid in used or (toks and not all(t in hay for t in toks[:2])):
+            continue
         try:
-            c = fn(query, path, used)
-        except Exception as e:
-            print(f"[footage] {fn.__name__} failed: {str(e)[:120]}", flush=True)
-            c = None
-        if c:
-            return c
+            lst = requests.get(it["href"], headers=HEADERS, timeout=30).json()
+        except Exception:
+            continue
+        mp4 = [u for u in lst if u.lower().endswith(".mp4")]
+        pick = next((u for u in mp4 if "~medium" in u), None) or next((u for u in mp4 if "~large" in u), None) \
+            or next((u for u in mp4 if "~orig" not in u), None)
+        if pick and _save(pick.replace("http://", "https://"), path, HEADERS, 180):
+            used.add(nid)
+            print(f"[footage] nasa '{query}' -> {d.get('title')}", flush=True)
+            return "Footage: NASA (public domain)"
+    return None
+
+
+def find_clip(query, path, used, fallback=""):
+    """Returns a credit string, or None when no matching clip was found."""
+    sources = [_pexels, _pixabay, _nasa, _commons]
+    words = (query or "").split()
+    queries = [q for q in dict.fromkeys([query, " ".join(words[:2]), fallback]) if q]
+    for q in queries:                      # exact words first, then looser ones
+        for fn in sources:
+            try:
+                c = fn(q, path, used)
+            except Exception as e:
+                print(f"[footage] {fn.__name__} failed: {str(e)[:120]}", flush=True)
+                c = None
+            if c:
+                return c
     print(f"[footage] none found for '{query}'", flush=True)
     return None
