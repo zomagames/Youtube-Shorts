@@ -1,72 +1,73 @@
 {
-  "topic": "Tunguska Event Mystery",
-  "title": "1908 Siberian Explosion Flattened Forest, No Crater",
-  "description": "In 1908 a massive blast devastated 2,000 square kilometres of Siberian forest, yet no impact crater was ever found. Scientists still debate the cause.",
+  "topic": "Great Molasses Flood 1919",
+  "title": "The Boston Molasses Flood That Sounds Fake But Isn't",
+  "description": "In 1919, a massive tank burst in Boston, unleashing a 35 mph wave of molasses that killed 21 people and destroyed buildings. A disaster so bizarre it sounds invented, but every detail is documented.",
   "tags": [
-    "Tunguska",
-    "1908",
-    "mystery",
-    "explosion",
-    "Siberia",
-    "science",
-    "unsolved"
+    "history",
+    "boston",
+    "1919",
+    "disaster",
+    "molasses",
+    "weird history",
+    "true story",
+    "forgotten history"
   ],
   "scenes": [
     {
-      "narration": "A massive explosion flattened a forest, leaving no crater.",
-      "image_prompt": "Aerial top-down view of a vast Siberian forest where thousands of trees lie flat in a radial pattern, early morning light casting long shadows.",
-      "image_prompt_2": "Extreme close-up of a single fallen tree trunk showing rough bark and splintered wood, forest floor visible.",
-      "footage_query": "",
-      "photo_query": "Tunguska forest"
+      "narration": "A massive wave of molasses killed twenty-one people",
+      "image_prompt": "a dark brown viscous wave of molasses surging through a 1919 Boston street, low angle, dramatic lighting",
+      "image_prompt_2": "extreme close-up of thick molasses splashing against a brick building wall, droplets frozen in air",
+      "footage_query": "molasses flood wave",
+      "photo_query": "Great Molasses Flood 1919"
     },
     {
-      "narration": "It occurred on June 30, 1908, above remote Siberian wilderness morning sky.",
-      "image_prompt": "Low-angle view across a faint circular clearing in the Siberian taiga at sunrise, mist hovering over the ground.",
-      "image_prompt_2": "Wide epic high-altitude view showing the entire circular clearing surrounded by dense forest, morning light.",
-      "footage_query": "",
-      "photo_query": "Siberian taiga"
+      "narration": "In nineteen nineteen Boston a massive storage tank ruptured",
+      "image_prompt": "a massive cylindrical steel tank fifty feet tall splitting open along a seam, rivets popping, Boston waterfront background",
+      "image_prompt_2": "wide view of the ruptured tank from above, dark syrup gushing out like a broken dam",
+      "footage_query": "industrial tank explosion",
+      "photo_query": "Purity Distilling Company tank Boston"
     },
     {
-      "narration": "Trees fell outward in a huge radial pattern from ground zero center.",
-      "image_prompt": "Ground-level perspective looking outward from the center of a radial tree-fall pattern, snow-covered ground and fallen trunks stretching to horizon.",
-      "image_prompt_2": "Drone view straight down showing the perfect radial pattern of fallen trees on snow, center point marked.",
-      "footage_query": "",
-      "photo_query": "fallen trees"
+      "narration": "Over two million gallons rushed out at thirty-five miles per hour",
+      "image_prompt": "aerial view of two million gallons of dark molasses spreading through Commercial Street, tiny model cars and horses for scale",
+      "image_prompt_2": "low angle shot of the molasses front advancing like a tsunami, fifteen feet high, crushing a wooden cart",
+      "footage_query": "liquid spill disaster",
+      "photo_query": "Commercial Street Boston 1919"
     },
     {
-      "narration": "The blast released energy equal to fifteen megatons of TNT estimated by researchers.",
-      "image_prompt": "Side view at canopy level of a huge translucent spherical shockwave expanding through the forest, tree tops bending.",
-      "image_prompt_2": "Close-up of the shockwave front hitting individual tree crowns, leaves and branches rippling.",
-      "footage_query": "",
-      "photo_query": "forest canopy"
+      "narration": "The sticky brown flood crushed buildings and drowned horses",
+      "image_prompt": "a three-story brick building collapsed and leaning, submerged in dark molasses, twisted steel girders visible",
+      "image_prompt_2": "close-up of a horse trapped in sticky molasses up to its neck, desperate expression, period harness",
+      "footage_query": "building collapse debris",
+      "photo_query": "molasses flood damage Boston"
     },
     {
-      "narration": "No impact crater was ever found despite extensive scientific searches across the area.",
-      "image_prompt": "Over-the-shoulder shot of a scientist in insulated coat kneeling, using a handheld instrument on the forest floor, no crater in sight.",
-      "image_prompt_2": "Wide view of a research camp with tents, equipment, and researchers scattered across the flat terrain.",
-      "footage_query": "Tunguska scientific expedition",
-      "photo_query": "Tunguska expedition camp"
+      "narration": "Rescuers struggled through waist-deep syrup to reach trapped victims",
+      "image_prompt": "firefighters in 1919 uniforms wading through chest-deep molasses, pulling a survivor on a makeshift raft",
+      "image_prompt_2": "extreme close-up of a rescuer's boot stuck in the sticky sludge, thick strands pulling as he lifts his foot",
+      "footage_query": "rescue workers disaster",
+      "photo_query": "Boston Fire Department 1919"
     },
     {
-      "narration": "Eyewitnesses reported a brilliant fireball streaking across the dawn sky that morning.",
-      "image_prompt": "Low-angle view looking up at a brilliant fireball with a glowing tail streaking across a pale dawn sky above dark coniferous forest.",
-      "image_prompt_2": "Extreme close-up of the fireball head, intense white light and trailing sparks against the blue sky.",
-      "footage_query": "",
-      "photo_query": "dawn sky"
+      "narration": "Cleanup took weeks and the harbor stayed brown for months",
+      "image_prompt": "wide shot of Boston Harbor turned brown, workers with shovels and hoses cleaning streets, steam rising",
+      "image_prompt_2": "close-up of a worker scraping hardened molasses off cobblestones with a metal shovel, texture detail",
+      "footage_query": "industrial cleanup workers",
+      "photo_query": "Boston Harbor cleanup 1919"
     },
     {
-      "narration": "Experts still argue whether a comet, asteroid, or airburst caused the explosion.",
-      "image_prompt": "Three-quarter view in deep space showing an icy comet nucleus, a rocky asteroid fragment, and a glowing spherical airburst cloud side by side.",
-      "image_prompt_2": "Extreme close-up of the comet nucleus surface, revealing cracked ice and dust jets.",
-      "footage_query": "",
-      "photo_query": "comet nucleus"
+      "narration": "The company paid millions in damages but blamed anarchists",
+      "image_prompt": "a 1920s courtroom interior, lawyers at tables, a large diagram of the tank on an easel, jury watching",
+      "image_prompt_2": "close-up of a cracked steel plate from the tank on a display table, metallurgical test marks visible",
+      "footage_query": "courtroom trial vintage",
+      "photo_query": "molasses flood trial documents"
     },
     {
-      "narration": "What do you think truly caused the massive blast event in 1908?",
-      "image_prompt": "Wide night view of the Siberian forest under a starry sky, a luminous green aurora forming a perfect question-mark shape above the trees.",
-      "image_prompt_2": "Close-up of the aurora question-mark, vibrant green curtains swirling, forest silhouette below.",
-      "footage_query": "",
-      "photo_query": "aurora borealis"
+      "narration": "A real disaster that sounds completely made up would you believe it",
+      "image_prompt": "modern Boston Commercial Street today, ordinary traffic, a small plaque on a building wall marking the event",
+      "image_prompt_2": "extreme close-up of the bronze plaque text readable, molasses flood memorial, raindrops on metal",
+      "footage_query": "city street plaque memorial",
+      "photo_query": "Great Molasses Flood plaque Boston"
     }
   ]
 }

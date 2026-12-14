@@ -13,94 +13,79 @@ Style: Credit,Anton,34,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,0:00:00.10,0:00:00.24,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}A {\c&HFFFFFF&}MASSIVE
-Dialogue: 0,0:00:00.24,0:00:00.62,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}A {\c&H00E5FF&}MASSIVE
-Dialogue: 0,0:00:00.62,0:00:01.16,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}EXPLOSION
-Dialogue: 0,0:00:01.16,0:00:01.57,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}FLATTENED {\c&HFFFFFF&}A
-Dialogue: 0,0:00:01.57,0:00:01.62,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}FLATTENED {\c&H00E5FF&}A
-Dialogue: 0,0:00:01.62,0:00:02.41,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}FOREST {\c&HFFFFFF&}LEAVING
-Dialogue: 0,0:00:02.41,0:00:02.67,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}FOREST {\c&H00E5FF&}LEAVING
-Dialogue: 0,0:00:02.67,0:00:02.82,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}NO {\c&HFFFFFF&}CRATER
-Dialogue: 0,0:00:02.82,0:00:03.38,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}NO {\c&H00E5FF&}CRATER
-Dialogue: 0,0:00:04.00,0:00:04.17,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}IT {\c&HFFFFFF&}OCCURRED
-Dialogue: 0,0:00:04.17,0:00:04.50,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}IT {\c&H00E5FF&}OCCURRED
-Dialogue: 0,0:00:04.50,0:00:04.62,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}ON
-Dialogue: 0,0:00:04.62,0:00:06.47,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}JUNE 30, 1908
-Dialogue: 0,0:00:06.69,0:00:06.92,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}ABOVE {\c&HFFFFFF&}REMOTE
-Dialogue: 0,0:00:06.92,0:00:07.28,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}ABOVE {\c&H00E5FF&}REMOTE
-Dialogue: 0,0:00:07.28,0:00:07.90,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}SIBERIAN
-Dialogue: 0,0:00:07.90,0:00:08.34,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}WILDERNESS
-Dialogue: 0,0:00:08.34,0:00:08.63,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}MORNING {\c&HFFFFFF&}SKY
-Dialogue: 0,0:00:08.63,0:00:09.09,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}MORNING {\c&H00E5FF&}SKY
-Dialogue: 0,0:00:09.70,0:00:10.04,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}TREES {\c&HFFFFFF&}FELL
-Dialogue: 0,0:00:10.04,0:00:10.27,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}TREES {\c&H00E5FF&}FELL
-Dialogue: 0,0:00:10.27,0:00:10.58,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}OUTWARD {\c&HFFFFFF&}IN
-Dialogue: 0,0:00:10.58,0:00:10.71,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}OUTWARD {\c&H00E5FF&}IN
-Dialogue: 0,0:00:10.71,0:00:10.75,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}A {\c&HFFFFFF&}HUGE
-Dialogue: 0,0:00:10.75,0:00:11.26,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}A {\c&H00E5FF&}HUGE
-Dialogue: 0,0:00:11.26,0:00:11.64,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}RADIAL {\c&HFFFFFF&}PATTERN
-Dialogue: 0,0:00:11.64,0:00:12.00,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}RADIAL {\c&H00E5FF&}PATTERN
-Dialogue: 0,0:00:12.00,0:00:12.14,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}FROM {\c&HFFFFFF&}GROUND
-Dialogue: 0,0:00:12.14,0:00:12.42,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}FROM {\c&H00E5FF&}GROUND
-Dialogue: 0,0:00:12.42,0:00:12.69,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}ZERO {\c&HFFFFFF&}CENTER
-Dialogue: 0,0:00:12.69,0:00:13.20,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}ZERO {\c&H00E5FF&}CENTER
-Dialogue: 0,0:00:13.82,0:00:13.99,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}THE {\c&HFFFFFF&}BLAST
-Dialogue: 0,0:00:13.99,0:00:14.33,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}THE {\c&H00E5FF&}BLAST
-Dialogue: 0,0:00:14.33,0:00:14.74,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}RELEASED
-Dialogue: 0,0:00:14.74,0:00:15.08,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}ENERGY {\c&HFFFFFF&}EQUAL
-Dialogue: 0,0:00:15.08,0:00:15.39,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}ENERGY {\c&H00E5FF&}EQUAL
-Dialogue: 0,0:00:15.39,0:00:15.48,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}TO {\c&HFFFFFF&}FIFTEEN
-Dialogue: 0,0:00:15.48,0:00:15.96,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}TO {\c&H00E5FF&}FIFTEEN
-Dialogue: 0,0:00:15.96,0:00:16.49,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}MEGATONS {\c&HFFFFFF&}OF
-Dialogue: 0,0:00:16.49,0:00:16.59,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}MEGATONS {\c&H00E5FF&}OF
-Dialogue: 0,0:00:16.59,0:00:17.33,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}TNT {\c&HFFFFFF&}ESTIMATED
-Dialogue: 0,0:00:17.33,0:00:17.84,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}TNT {\c&H00E5FF&}ESTIMATED
-Dialogue: 0,0:00:17.84,0:00:17.99,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}BY {\c&HFFFFFF&}RESEARCHERS
-Dialogue: 0,0:00:17.99,0:00:18.84,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}BY {\c&H00E5FF&}RESEARCHERS
-Dialogue: 0,0:00:19.47,0:00:19.73,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}NO {\c&HFFFFFF&}IMPACT
-Dialogue: 0,0:00:19.73,0:00:20.16,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}NO {\c&H00E5FF&}IMPACT
-Dialogue: 0,0:00:20.16,0:00:20.50,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}CRATER {\c&HFFFFFF&}WAS
-Dialogue: 0,0:00:20.50,0:00:20.68,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}CRATER {\c&H00E5FF&}WAS
-Dialogue: 0,0:00:20.68,0:00:20.87,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}EVER {\c&HFFFFFF&}FOUND
-Dialogue: 0,0:00:20.87,0:00:21.25,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}EVER {\c&H00E5FF&}FOUND
-Dialogue: 0,0:00:21.25,0:00:21.66,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}DESPITE
-Dialogue: 0,0:00:21.66,0:00:22.15,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}EXTENSIVE
-Dialogue: 0,0:00:22.15,0:00:22.74,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}SCIENTIFIC
-Dialogue: 0,0:00:22.74,0:00:23.11,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}SEARCHES
-Dialogue: 0,0:00:23.11,0:00:23.47,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}ACROSS {\c&HFFFFFF&}THE
-Dialogue: 0,0:00:23.47,0:00:23.57,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}ACROSS {\c&H00E5FF&}THE
-Dialogue: 0,0:00:23.57,0:00:24.10,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}AREA
-Dialogue: 0,0:00:24.71,0:00:25.33,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}EYEWITNESSES
-Dialogue: 0,0:00:25.33,0:00:25.78,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}REPORTED {\c&HFFFFFF&}A
-Dialogue: 0,0:00:25.78,0:00:25.86,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}REPORTED {\c&H00E5FF&}A
-Dialogue: 0,0:00:25.86,0:00:26.30,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}BRILLIANT
-Dialogue: 0,0:00:26.30,0:00:26.85,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}FIREBALL
-Dialogue: 0,0:00:26.85,0:00:27.27,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}STREAKING
-Dialogue: 0,0:00:27.27,0:00:27.62,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}ACROSS {\c&HFFFFFF&}THE
-Dialogue: 0,0:00:27.62,0:00:27.73,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}ACROSS {\c&H00E5FF&}THE
-Dialogue: 0,0:00:27.73,0:00:28.00,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}DAWN {\c&HFFFFFF&}SKY
-Dialogue: 0,0:00:28.00,0:00:28.33,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}DAWN {\c&H00E5FF&}SKY
-Dialogue: 0,0:00:28.33,0:00:28.45,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}THAT {\c&HFFFFFF&}MORNING
-Dialogue: 0,0:00:28.45,0:00:28.93,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}THAT {\c&H00E5FF&}MORNING
-Dialogue: 0,0:00:29.55,0:00:30.05,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}EXPERTS {\c&HFFFFFF&}STILL
-Dialogue: 0,0:00:30.05,0:00:30.30,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}EXPERTS {\c&H00E5FF&}STILL
-Dialogue: 0,0:00:30.30,0:00:30.66,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}ARGUE {\c&HFFFFFF&}WHETHER
-Dialogue: 0,0:00:30.66,0:00:30.91,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}ARGUE {\c&H00E5FF&}WHETHER
-Dialogue: 0,0:00:30.91,0:00:30.97,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}A {\c&HFFFFFF&}COMET
-Dialogue: 0,0:00:30.97,0:00:31.46,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}A {\c&H00E5FF&}COMET
-Dialogue: 0,0:00:31.67,0:00:32.45,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}ASTEROID {\c&HFFFFFF&}OR
-Dialogue: 0,0:00:32.45,0:00:32.58,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}ASTEROID {\c&H00E5FF&}OR
-Dialogue: 0,0:00:32.58,0:00:33.01,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}AIRBURST
-Dialogue: 0,0:00:33.01,0:00:33.37,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}CAUSED {\c&HFFFFFF&}THE
-Dialogue: 0,0:00:33.37,0:00:33.45,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}CAUSED {\c&H00E5FF&}THE
-Dialogue: 0,0:00:33.45,0:00:34.77,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}EXPLOSION {\c&HFFFFFF&}WHAT
-Dialogue: 0,0:00:34.77,0:00:34.95,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}EXPLOSION {\c&H00E5FF&}WHAT
-Dialogue: 0,0:00:34.95,0:00:35.00,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}DO {\c&HFFFFFF&}YOU
-Dialogue: 0,0:00:35.00,0:00:35.12,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}DO {\c&H00E5FF&}YOU
-Dialogue: 0,0:00:35.12,0:00:35.31,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}THINK {\c&HFFFFFF&}TRULY
-Dialogue: 0,0:00:35.31,0:00:35.65,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}THINK {\c&H00E5FF&}TRULY
-Dialogue: 0,0:00:35.65,0:00:35.97,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}CAUSED {\c&HFFFFFF&}THE
-Dialogue: 0,0:00:35.97,0:00:36.04,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}CAUSED {\c&H00E5FF&}THE
-Dialogue: 0,0:00:36.04,0:00:36.47,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}MASSIVE {\c&HFFFFFF&}BLAST
-Dialogue: 0,0:00:36.47,0:00:36.84,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}MASSIVE {\c&H00E5FF&}BLAST
-Dialogue: 0,0:00:36.84,0:00:37.09,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}EVENT {\c&HFFFFFF&}IN 1908
-Dialogue: 0,0:00:37.09,0:00:38.12,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}EVENT {\c&H00E5FF&}IN 1908
+Dialogue: 0,0:00:00.24,0:00:00.66,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}A {\c&H00E5FF&}MASSIVE
+Dialogue: 0,0:00:00.66,0:00:00.86,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}WAVE {\c&HFFFFFF&}OF
+Dialogue: 0,0:00:00.86,0:00:00.94,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}WAVE {\c&H00E5FF&}OF
+Dialogue: 0,0:00:00.94,0:00:01.44,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}MOLASSES
+Dialogue: 0,0:00:01.44,0:00:01.77,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}KILLED
+Dialogue: 0,0:00:01.77,0:00:02.26,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}TWENTY-ONE
+Dialogue: 0,0:00:02.26,0:00:03.40,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}PEOPLE {\c&HFFFFFF&}IN
+Dialogue: 0,0:00:03.40,0:00:03.59,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}PEOPLE {\c&H00E5FF&}IN
+Dialogue: 0,0:00:03.59,0:00:03.99,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}NINETEEN
+Dialogue: 0,0:00:03.99,0:00:04.43,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}NINETEEN
+Dialogue: 0,0:00:04.43,0:00:04.87,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}BOSTON {\c&HFFFFFF&}A
+Dialogue: 0,0:00:04.87,0:00:04.93,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}BOSTON {\c&H00E5FF&}A
+Dialogue: 0,0:00:04.93,0:00:05.38,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}MASSIVE
+Dialogue: 0,0:00:05.38,0:00:05.75,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}STORAGE {\c&HFFFFFF&}TANK
+Dialogue: 0,0:00:05.75,0:00:05.98,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}STORAGE {\c&H00E5FF&}TANK
+Dialogue: 0,0:00:05.98,0:00:07.13,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}RUPTURED {\c&HFFFFFF&}OVER
+Dialogue: 0,0:00:07.13,0:00:07.41,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}RUPTURED {\c&H00E5FF&}OVER
+Dialogue: 0,0:00:07.41,0:00:07.63,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}TWO {\c&HFFFFFF&}MILLION
+Dialogue: 0,0:00:07.63,0:00:07.98,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}TWO {\c&H00E5FF&}MILLION
+Dialogue: 0,0:00:07.98,0:00:08.41,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}GALLONS {\c&HFFFFFF&}RUSHED
+Dialogue: 0,0:00:08.41,0:00:08.74,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}GALLONS {\c&H00E5FF&}RUSHED
+Dialogue: 0,0:00:08.74,0:00:08.93,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}OUT {\c&HFFFFFF&}AT
+Dialogue: 0,0:00:08.93,0:00:09.02,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}OUT {\c&H00E5FF&}AT
+Dialogue: 0,0:00:09.02,0:00:09.63,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}THIRTY-FIVE
+Dialogue: 0,0:00:09.63,0:00:09.96,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}MILES {\c&HFFFFFF&}PER
+Dialogue: 0,0:00:09.96,0:00:10.14,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}MILES {\c&H00E5FF&}PER
+Dialogue: 0,0:00:10.14,0:00:11.20,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}HOUR {\c&HFFFFFF&}THE
+Dialogue: 0,0:00:11.20,0:00:11.37,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}HOUR {\c&H00E5FF&}THE
+Dialogue: 0,0:00:11.37,0:00:11.67,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}STICKY {\c&HFFFFFF&}BROWN
+Dialogue: 0,0:00:11.67,0:00:11.96,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}STICKY {\c&H00E5FF&}BROWN
+Dialogue: 0,0:00:11.96,0:00:12.29,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}FLOOD {\c&HFFFFFF&}CRUSHED
+Dialogue: 0,0:00:12.29,0:00:12.64,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}FLOOD {\c&H00E5FF&}CRUSHED
+Dialogue: 0,0:00:12.64,0:00:13.09,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}BUILDINGS {\c&HFFFFFF&}AND
+Dialogue: 0,0:00:13.09,0:00:13.18,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}BUILDINGS {\c&H00E5FF&}AND
+Dialogue: 0,0:00:13.18,0:00:13.49,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}DROWNED {\c&HFFFFFF&}HORSES
+Dialogue: 0,0:00:13.49,0:00:14.12,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}DROWNED {\c&H00E5FF&}HORSES
+Dialogue: 0,0:00:14.74,0:00:15.32,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}RESCUERS
+Dialogue: 0,0:00:15.32,0:00:15.79,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}STRUGGLED
+Dialogue: 0,0:00:15.79,0:00:15.98,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}THROUGH
+Dialogue: 0,0:00:15.98,0:00:16.49,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}WAIST-DEEP
+Dialogue: 0,0:00:16.49,0:00:16.88,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}SYRUP {\c&HFFFFFF&}TO
+Dialogue: 0,0:00:16.88,0:00:16.99,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}SYRUP {\c&H00E5FF&}TO
+Dialogue: 0,0:00:16.99,0:00:17.26,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}REACH {\c&HFFFFFF&}TRAPPED
+Dialogue: 0,0:00:17.26,0:00:17.61,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}REACH {\c&H00E5FF&}TRAPPED
+Dialogue: 0,0:00:17.61,0:00:18.22,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}VICTIMS
+Dialogue: 0,0:00:18.83,0:00:19.27,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}CLEANUP {\c&HFFFFFF&}TOOK
+Dialogue: 0,0:00:19.27,0:00:19.42,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}CLEANUP {\c&H00E5FF&}TOOK
+Dialogue: 0,0:00:19.42,0:00:19.77,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}WEEKS {\c&HFFFFFF&}AND
+Dialogue: 0,0:00:19.77,0:00:19.91,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}WEEKS {\c&H00E5FF&}AND
+Dialogue: 0,0:00:19.91,0:00:19.98,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}THE {\c&HFFFFFF&}HARBOR
+Dialogue: 0,0:00:19.98,0:00:20.37,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}THE {\c&H00E5FF&}HARBOR
+Dialogue: 0,0:00:20.37,0:00:20.64,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}STAYED {\c&HFFFFFF&}BROWN
+Dialogue: 0,0:00:20.64,0:00:20.89,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}STAYED {\c&H00E5FF&}BROWN
+Dialogue: 0,0:00:20.89,0:00:21.03,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}FOR {\c&HFFFFFF&}MONTHS
+Dialogue: 0,0:00:21.03,0:00:21.63,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}FOR {\c&H00E5FF&}MONTHS
+Dialogue: 0,0:00:22.25,0:00:22.43,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}THE {\c&HFFFFFF&}COMPANY
+Dialogue: 0,0:00:22.43,0:00:22.76,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}THE {\c&H00E5FF&}COMPANY
+Dialogue: 0,0:00:22.76,0:00:23.06,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}PAID {\c&HFFFFFF&}MILLIONS
+Dialogue: 0,0:00:23.06,0:00:23.47,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}PAID {\c&H00E5FF&}MILLIONS
+Dialogue: 0,0:00:23.47,0:00:23.57,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}IN {\c&HFFFFFF&}DAMAGES
+Dialogue: 0,0:00:23.57,0:00:24.06,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}IN {\c&H00E5FF&}DAMAGES
+Dialogue: 0,0:00:24.06,0:00:24.22,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}BUT {\c&HFFFFFF&}BLAMED
+Dialogue: 0,0:00:24.22,0:00:24.59,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}BUT {\c&H00E5FF&}BLAMED
+Dialogue: 0,0:00:24.59,0:00:25.96,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}ANARCHISTS {\c&HFFFFFF&}A
+Dialogue: 0,0:00:25.96,0:00:26.12,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}ANARCHISTS {\c&H00E5FF&}A
+Dialogue: 0,0:00:26.12,0:00:26.39,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}REAL {\c&HFFFFFF&}DISASTER
+Dialogue: 0,0:00:26.39,0:00:26.91,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}REAL {\c&H00E5FF&}DISASTER
+Dialogue: 0,0:00:26.91,0:00:27.04,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}THAT {\c&HFFFFFF&}SOUNDS
+Dialogue: 0,0:00:27.04,0:00:27.38,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}THAT {\c&H00E5FF&}SOUNDS
+Dialogue: 0,0:00:27.38,0:00:27.92,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}COMPLETELY
+Dialogue: 0,0:00:27.92,0:00:28.19,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}MADE {\c&HFFFFFF&}UP
+Dialogue: 0,0:00:28.19,0:00:28.32,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}MADE {\c&H00E5FF&}UP
+Dialogue: 0,0:00:28.32,0:00:28.46,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}WOULD {\c&HFFFFFF&}YOU
+Dialogue: 0,0:00:28.46,0:00:28.53,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}WOULD {\c&H00E5FF&}YOU
+Dialogue: 0,0:00:28.53,0:00:28.89,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}BELIEVE {\c&HFFFFFF&}IT
+Dialogue: 0,0:00:28.89,0:00:29.14,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}BELIEVE {\c&H00E5FF&}IT
