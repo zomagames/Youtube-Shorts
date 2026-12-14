@@ -36,6 +36,12 @@ def sync():
         if r.returncode:
             print("[animate] no job branch yet or no internet:", r.stderr.strip()[:150])
             return False
+        ahead = sh("git", "rev-list", "origin/job..HEAD", cwd=JOBREPO, check=False).stdout.strip()
+        if ahead:                           # finished clips committed earlier but never pushed: push them, never reset
+            print("[animate] found finished clips that were not pushed yet, pushing them now", flush=True)
+            sh("git", "push", "origin", "job", cwd=JOBREPO)
+            print("[animate] clips pushed. GitHub will now build and upload the video.", flush=True)
+            return False
         before = sh("git", "rev-parse", "HEAD", cwd=JOBREPO).stdout.strip()
         after = sh("git", "rev-parse", "origin/job", cwd=JOBREPO).stdout.strip()
         if before != after:                 # only wipe local files when a NEW job arrived (keeps clips of a job in progress)
