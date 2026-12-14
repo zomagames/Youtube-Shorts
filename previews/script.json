@@ -1,0 +1,73 @@
+{
+  "topic": "Lake Nyos Limnic Eruption",
+  "title": "The Lake That Killed 1,700 People in One Night",
+  "description": "Lake Nyos in Cameroon holds a deadly secret: dissolved carbon dioxide that erupted in 1986, suffocating entire villages while they slept. Degassing pipes now reduce the risk, but the threat remains.",
+  "tags": [
+    "Lake Nyos",
+    "Limnic Eruption",
+    "Carbon Dioxide",
+    "Natural Disaster",
+    "Cameroon",
+    "Deadly Lake",
+    "Science Facts",
+    "Hidden Dangers"
+  ],
+  "scenes": [
+    {
+      "narration": "A deadly lake in Cameroon that kills you while you sleep",
+      "image_prompt": "Lake Nyos Cameroon, calm blue volcanic crater lake surrounded by green hills, aerial view",
+      "image_prompt_2": "Lake Nyos Cameroon, extreme close-up of still water surface reflecting sky, macro detail",
+      "footage_query": "Lake Nyos Cameroon",
+      "photo_query": "Lake Nyos Cameroon"
+    },
+    {
+      "narration": "One August night in 1986, over 1,700 people never woke up",
+      "image_prompt": "African village huts near lake at night, moonlight, silent darkness, wide view",
+      "image_prompt_2": "Thatched roof hut interior, sleeping mat on floor, dim moonlight through doorway, low angle",
+      "footage_query": "African village night",
+      "photo_query": "Cameroon village hut"
+    },
+    {
+      "narration": "The deep water held invisible gas under crushing pressure",
+      "image_prompt": "Deep volcanic lake cross-section, dissolved CO2 bubbles under high pressure, scientific illustration style, cutaway view",
+      "image_prompt_2": "Extreme close-up of water molecules with trapped gas bubbles, high pressure visualization, microscopic view",
+      "footage_query": "deep lake underwater",
+      "photo_query": "volcanic lake cross section"
+    },
+    {
+      "narration": "A small landslide unleashed a massive suffocating gas cloud",
+      "image_prompt": "Rocks falling into lake edge, triggering white gas cloud eruption, dramatic low angle",
+      "image_prompt_2": "Wide epic view of landslide hitting water, massive white cloud rising from lake surface",
+      "footage_query": "landslide into water",
+      "photo_query": "landslide lake"
+    },
+    {
+      "narration": "Heavy carbon dioxide rolled downhill like a silent invisible killer",
+      "image_prompt": "Thick white carbon dioxide cloud hugging ground, rolling down hillside toward villages, aerial view",
+      "image_prompt_2": "Low angle view of dense white gas cloud advancing over grass, swallowing everything",
+      "footage_query": "gas cloud rolling downhill",
+      "photo_query": "carbon dioxide cloud"
+    },
+    {
+      "narration": "Entire villages were completely wiped out in mere minutes",
+      "image_prompt": "Silent village after disaster, huts standing but no life, eerie stillness, wide view",
+      "image_prompt_2": "Close-up of empty doorway, personal items left behind, dust motes in light, ground level",
+      "footage_query": "abandoned African village",
+      "photo_query": "disaster victim village"
+    },
+    {
+      "narration": "Degassing pipes now vent gas, but the deadly threat remains",
+      "image_prompt": "Lake Nyos with floating degassing pipes releasing gas columns, raft platform, daytime, aerial view",
+      "image_prompt_2": "Close-up of pipe nozzle releasing powerful gas jet into air, water droplets, side view",
+      "footage_query": "Lake Nyos degassing pipe",
+      "photo_query": "Lake Nyos degassing pipe"
+    },
+    {
+      "narration": "Would you dare swim there knowing what lurks below?",
+      "image_prompt": "Person silhouette at lake edge looking at water, reflection shows gas bubbles rising, dramatic lighting",
+      "image_prompt_2": "Extreme close-up of lake water surface, bubbles rising from depths, ominous calm, macro",
+      "footage_query": "person at lake edge",
+      "photo_query": "Lake Nyos swimming"
+    }
+  ]
+}
