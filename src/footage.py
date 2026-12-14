@@ -145,8 +145,7 @@ def _nasa(query, path, used, min_s=4):
 def find_clip(query, path, used, fallback=""):
     """Returns a credit string, or None when no matching clip was found."""
     sources = [_pexels, _pixabay, _nasa, _commons]
-    words = (query or "").split()
-    queries = [q for q in dict.fromkeys([query, " ".join(words[:2]), fallback]) if q]
+    queries = [query] if query else []        # exact query only: loose retries returned unrelated clips
     for q in queries:                      # exact words first, then looser ones
         for fn in sources:
             try:
