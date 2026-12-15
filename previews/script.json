@@ -1,107 +1,118 @@
 {
-  "topic": "Mary Celeste ghost ship mystery",
-  "title": "Ghost Ship Sailed 12 Years After Crew Vanished",
-  "description": "The Mary Celeste was found adrift in 1872 with no crew but zero damage. The mystery of why experienced sailors abandoned a seaworthy ship remains unsolved.",
+  "topic": "Largest living organism",
+  "title": "A Fungus Bigger Than a Blue Whale",
+  "description": "The Armillaria ostoyae in Oregon spans over 2,300 acres and weighs around 600 tons, making it the largest living organism on Earth.",
   "tags": [
-    "Mary Celeste",
-    "ghost ship",
-    "maritime mystery",
-    "1872",
-    "unsolved",
-    "Atlantic Ocean",
-    "Captain Briggs",
-    "sea mystery"
+    "largest organism",
+    "fungus",
+    "Armillaria ostoyae",
+    "nature record",
+    "science facts",
+    "short documentary"
   ],
   "scenes": [
     {
-      "narration": "A ghost ship found sailing with no crew aboard",
-      "image_prompt": "The Mary Celeste, a two-masted brigantine sailing ship, white hull black topsides, under full sail on calm blue Atlantic waters, low angle view, photorealistic",
-      "image_prompt_2": "Extreme close-up of the Mary Celeste's wooden deck planks and rope rigging, morning light, no people, highly detailed 3D render",
-      "footage_query": "sailing ship ocean",
-      "photo_query": "Mary Celeste ship"
+      "narration": "A single organism covers thousands of acres.",
+      "image_prompt": "A massive underground fungal network, white thread-like mycelium spreading through dark soil, viewed from above",
+      "image_prompt_2": "Close-up of white mycelium threads glowing under subtle blue light",
+      "footage_query": "forest floor",
+      "footage_query_2": "underground roots",
+      "photo_query": "Armillaria ostoyae"
     },
     {
-      "narration": "The Mary Celeste drifted into the Atlantic Ocean in December of 1872",
-      "image_prompt": "Vintage nautical map of the Atlantic Ocean showing the Azores and Portugal, parchment texture, compass rose, 1870s cartography style, top-down view",
-      "image_prompt_2": "Close-up of map coordinates marked with ink quill near Azores islands, aged paper fibers visible, 3D animated texture",
-      "footage_query": "old map navigation",
-      "photo_query": "Atlantic Ocean map 1872"
+      "narration": "In Oregon's Malheur National Forest, a hidden fungus thrives unseen beneath the ancient trees.",
+      "image_prompt": "Malheur National Forest, dense coniferous trees with misty atmosphere, aerial view",
+      "image_prompt_2": "Ground-level view of forest floor covered in pine needles",
+      "footage_query": "forest trees",
+      "footage_query_2": "misty forest",
+      "photo_query": "Malheur National Forest"
     },
     {
-      "narration": "Captain Briggs his wife young daughter and seven experienced sailors simply vanished",
-      "image_prompt": "Captain Benjamin Briggs formal portrait in 1870s naval uniform, side profile, stern expression, sepia tone photographic style, 3D render of historical figure",
-      "image_prompt_2": "Group of seven 1870s sailors in wool uniforms standing on wooden deck, candid pose, period-accurate clothing details, low angle",
-      "footage_query": "1870s sailor portrait",
-      "photo_query": "Captain Benjamin Briggs"
+      "narration": "It began as a tiny microscopic spore centuries ago, invisible to the naked eye.",
+      "image_prompt": "A single microscopic fungal spore, translucent sphere, floating in dark soil",
+      "image_prompt_2": "Extreme close-up of spore surface texture",
+      "footage_query": "spore",
+      "footage_query_2": "microscopic particle",
+      "photo_query": "fungal spore"
     },
     {
-      "narration": "The vessel was completely seaworthy its cargo untouched meals left half-eaten on tables",
-      "image_prompt": "Interior of ship's cabin wooden table set with tin plates half-eaten bread knife fork, morning light through porthole, dust motes, photorealistic 3D",
-      "image_prompt_2": "Cargo hold stacked with wooden barrels labeled 'alcohol' secured with rope netting, dim lantern light, detailed wood grain textures",
-      "footage_query": "ship cabin interior",
-      "photo_query": "19th century ship cabin"
+      "narration": "The spore germinated, sending countless white threads through the deep dark forest soil.",
+      "image_prompt": "White mycelium threads emerging from a spore, spreading through dark soil",
+      "image_prompt_2": "Side view of threads branching like tiny roots",
+      "footage_query": "mycelium growth",
+      "footage_query_2": "fungal threads",
+      "photo_query": "mycelium"
     },
     {
-      "narration": "No signs of violence mutiny or struggle were found anywhere on the deck",
-      "image_prompt": "Clean wooden deck of Mary Celeste no blood no damage no disturbed items, coiled ropes neat, railings intact, bright noon sun, wide shot",
-      "image_prompt_2": "Close-up of pristine deck plank showing no scratches or marks, wood grain perfect, macro 3D detail",
-      "footage_query": "clean ship deck",
-      "photo_query": "Mary Celeste deck"
+      "narration": "Over millennia those threads merged, forming one vast colossal underground network spanning acres.",
+      "image_prompt": "Vast underground network of fused white mycelium forming a continuous web",
+      "image_prompt_2": "Wide aerial view showing network spanning across soil",
+      "footage_query": "underground network",
+      "footage_query_2": "fungal web",
+      "photo_query": "Armillaria ostoyae network"
     },
     {
-      "narration": "The only lifeboat was missing yet ropes dangled loose over the wooden side",
-      "image_prompt": "Empty davits on ship side where lifeboat should hang, loose hemp ropes trailing into calm sea water, dramatic low angle, 3D render",
-      "image_prompt_2": "Extreme close-up of rope fibers frayed at end dangling over turquoise water, sunlight refracting through droplets",
-      "footage_query": "ship lifeboat davits",
-      "photo_query": "ship davit ropes"
+      "narration": "Today the network stretches across roughly 2,385 acres beneath the forest floor silently quietly.",
+      "image_prompt": "Map overlay showing 2,385 acres of forest with glowing fungal network beneath",
+      "image_prompt_2": "Zoom out to show forest canopy with hidden network below",
+      "footage_query": "forest map",
+      "footage_query_2": "aerial forest",
+      "photo_query": "Malheur National Forest map"
     },
     {
-      "narration": "The captain's log ended abruptly nine days before the ship was finally discovered",
-      "image_prompt": "Captain's logbook open on wooden desk, fountain pen resting on last dated entry November 25 1872, handwritten script, warm candlelight, 3D detail",
-      "image_prompt_2": "Macro shot of ink handwriting on aged paper showing final coordinates 36°56'N 27°20'W, paper texture fibers visible",
-      "footage_query": "old logbook writing",
-      "photo_query": "Mary Celeste logbook"
+      "narration": "That size makes it the largest ever known living organism on planet Earth today.",
+      "image_prompt": "Comparison illustration: blue whale next to massive fungal network silhouette",
+      "image_prompt_2": "Silhouette of fungus network dwarfing a whale",
+      "footage_query": "blue whale",
+      "footage_query_2": "whale size comparison",
+      "photo_query": "blue whale"
     },
     {
-      "narration": "A British court inquiry found zero evidence of piracy insurance fraud or human error",
-      "image_prompt": "Victorian courtroom interior wooden benches judge wig gavel, British admiralty flag, serious officials seated, dramatic side lighting, 3D architectural render",
-      "image_prompt_2": "Close-up of official document stamped 'Admiralty Court' with wax seal, ink signature, parchment texture",
-      "footage_query": "victorian courtroom",
-      "photo_query": "Admiralty Court document"
+      "narration": "Estimates put its weight near 600 tons, heavier than a massive fully grown blue whale.",
+      "image_prompt": "Scale graphic showing 600-ton weight, fungus network and whale side by side",
+      "image_prompt_2": "Close-up of weight numbers ticking up",
+      "footage_query": "weight scale",
+      "footage_query_2": "heavy object",
+      "photo_query": "scale weight"
     },
     {
-      "narration": "Modern scientists still debate alcohol fumes rogue waves or sudden panic evacuation theories",
-      "image_prompt": "Modern oceanography laboratory multiple screens showing wave simulations alcohol vapor models, scientists in lab coats discussing, cool blue lighting, 3D render",
-      "image_prompt_2": "Screen close-up showing 3D simulation of alcohol vapor explosion inside wooden barrel, particle physics visualization",
-      "footage_query": "science laboratory research",
-      "photo_query": "oceanography lab"
+      "narration": "Its growth is powered by rich decaying wood and tree roots hidden below ground.",
+      "image_prompt": "Decaying logs on forest floor with white fungal threads penetrating wood",
+      "image_prompt_2": "Close-up of wood fibers being broken down",
+      "footage_query": "decaying wood",
+      "footage_query_2": "rotting log",
+      "photo_query": "decaying log"
     },
     {
-      "narration": "Nine barrels of industrial alcohol had leaked which may have sparked sheer terror below",
-      "image_prompt": "Wooden barrel in ship hold leaking clear liquid forming puddle on planks, vapor wisps rising, dim lantern light, hazardous atmosphere, 3D detail",
-      "image_prompt_2": "Extreme macro of wood grain cracking liquid seeping through pores, barrel hoop rusted, microscopic detail",
-      "footage_query": "leaking barrel liquid",
-      "photo_query": "wooden alcohol barrel"
+      "narration": "The fungus releases enzymes that dissolve lignin, absorbing the released nutrients for energy quickly.",
+      "image_prompt": "Enzyme molecules attacking lignin chains, stylized molecular animation",
+      "image_prompt_2": "Zoom into chemical reaction showing breakdown",
+      "footage_query": "enzyme animation",
+      "footage_query_2": "molecular reaction",
+      "photo_query": ""
     },
     {
-      "narration": "The cursed vessel sailed twelve more years plagued by accidents deaths and financial losses",
-      "image_prompt": "Mary Celeste under different owners, weathered hull patched sails, stormy Atlantic waves crashing over bow, dramatic wide epic view, 3D render",
-      "image_prompt_2": "Close-up of ship's name 'Mary Celeste' painted on stern, peeling paint barnacles, salt stains, low angle",
-      "footage_query": "old ship storm",
-      "photo_query": "Mary Celeste later years"
+      "narration": "Researchers identified the giant in 1998 using groundbreaking advanced DNA fingerprinting techniques in labs.",
+      "image_prompt": "Scientists in a lab analyzing DNA sequences on screens, petri dishes with fungus",
+      "image_prompt_2": "Close-up of DNA sequencer readout",
+      "footage_query": "laboratory DNA",
+      "footage_query_2": "scientist lab",
+      "photo_query": "DNA sequencer"
     },
     {
-      "narration": "In 1885 a corrupt captain deliberately wrecked it for insurance money and was caught",
-      "image_prompt": "Ship intentionally run aground on Caribbean reef, hull breached, captain rowing away in small boat, sunset lighting, cinematic wide shot, 3D",
-      "image_prompt_2": "Close-up of captain's face in rowboat watching ship burn, cold expression, period clothing, dramatic backlight",
-      "footage_query": "shipwreck reef",
-      "photo_query": "Gilbert Watson captain"
+      "narration": "A single genetic individual can survive for thousands of years remarkably continuously without dying.",
+      "image_prompt": "Ancient fungal network glowing faintly, timelapse showing centuries passing",
+      "image_prompt_2": "Cross-section showing growth rings like tree rings",
+      "footage_query": "time lapse forest",
+      "footage_query_2": "fungus growth",
+      "photo_query": "Armillaria ostoyae"
     },
     {
-      "narration": "What would force you to abandon a perfectly sound ship in the open ocean",
-      "image_prompt": "Empty ship deck stretching to horizon, no land visible, calm infinite ocean, philosophical mood, centered composition, 3D atmospheric render",
-      "image_prompt_2": "Viewer POV standing at rail looking down at dark water reflection of sky, ripples disturbing mirror surface, immersive angle",
-      "footage_query": "ocean horizon empty",
+      "narration": "Could any other organism ever surpass this astonishing natural record ever in the future?",
+      "image_prompt": "Question mark formed by fungal threads on dark background",
+      "image_prompt_2": "Wide shot of forest with faint glowing network, inviting thought",
+      "footage_query": "question mark",
+      "footage_query_2": "forest mystery",
       "photo_query": ""
     }
   ]
