@@ -56,6 +56,9 @@ Rules:
   (9-10) WHY it happened: explain the real cause or mechanism in plain words, (11) what happened next or
   what it changed, (12) the most striking final detail, (13) a short question that invites comments.
   Explain the reasons behind things (because..., which meant..., so...), do not just state facts.
+- Write every narration as natural spoken English with correct punctuation: commas in lists and between
+  clauses, a full stop at the end of each sentence, and a question mark on the final question. The voice
+  reads the punctuation, so missing commas make it sound rushed.
 - Use simple everyday words a 12-year-old understands. No technical jargon (never words like
   'epithelium', 'amygdala', 'neurons'); explain with comparisons instead.
 - Prefer facts with firm numbers or dates. Avoid statistics that scientists dispute or that are only
