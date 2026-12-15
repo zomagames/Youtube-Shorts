@@ -1,73 +1,108 @@
 {
-  "topic": "Great Molasses Flood 1919",
-  "title": "The Boston Molasses Flood That Sounds Fake But Isn't",
-  "description": "In 1919, a massive tank burst in Boston, unleashing a 35 mph wave of molasses that killed 21 people and destroyed buildings. A disaster so bizarre it sounds invented, but every detail is documented.",
+  "topic": "Mary Celeste ghost ship mystery",
+  "title": "Ghost Ship Sailed 12 Years After Crew Vanished",
+  "description": "The Mary Celeste was found adrift in 1872 with no crew but zero damage. The mystery of why experienced sailors abandoned a seaworthy ship remains unsolved.",
   "tags": [
-    "history",
-    "boston",
-    "1919",
-    "disaster",
-    "molasses",
-    "weird history",
-    "true story",
-    "forgotten history"
+    "Mary Celeste",
+    "ghost ship",
+    "maritime mystery",
+    "1872",
+    "unsolved",
+    "Atlantic Ocean",
+    "Captain Briggs",
+    "sea mystery"
   ],
   "scenes": [
     {
-      "narration": "A massive wave of molasses killed twenty-one people",
-      "image_prompt": "a dark brown viscous wave of molasses surging through a 1919 Boston street, low angle, dramatic lighting",
-      "image_prompt_2": "extreme close-up of thick molasses splashing against a brick building wall, droplets frozen in air",
-      "footage_query": "molasses flood wave",
-      "photo_query": "Great Molasses Flood 1919"
+      "narration": "A ghost ship found sailing with no crew aboard",
+      "image_prompt": "The Mary Celeste, a two-masted brigantine sailing ship, white hull black topsides, under full sail on calm blue Atlantic waters, low angle view, photorealistic",
+      "image_prompt_2": "Extreme close-up of the Mary Celeste's wooden deck planks and rope rigging, morning light, no people, highly detailed 3D render",
+      "footage_query": "sailing ship ocean",
+      "photo_query": "Mary Celeste ship"
     },
     {
-      "narration": "In nineteen nineteen Boston a massive storage tank ruptured",
-      "image_prompt": "a massive cylindrical steel tank fifty feet tall splitting open along a seam, rivets popping, Boston waterfront background",
-      "image_prompt_2": "wide view of the ruptured tank from above, dark syrup gushing out like a broken dam",
-      "footage_query": "industrial tank explosion",
-      "photo_query": "Purity Distilling Company tank Boston"
+      "narration": "The Mary Celeste drifted into the Atlantic Ocean in December of 1872",
+      "image_prompt": "Vintage nautical map of the Atlantic Ocean showing the Azores and Portugal, parchment texture, compass rose, 1870s cartography style, top-down view",
+      "image_prompt_2": "Close-up of map coordinates marked with ink quill near Azores islands, aged paper fibers visible, 3D animated texture",
+      "footage_query": "old map navigation",
+      "photo_query": "Atlantic Ocean map 1872"
     },
     {
-      "narration": "Over two million gallons rushed out at thirty-five miles per hour",
-      "image_prompt": "aerial view of two million gallons of dark molasses spreading through Commercial Street, tiny model cars and horses for scale",
-      "image_prompt_2": "low angle shot of the molasses front advancing like a tsunami, fifteen feet high, crushing a wooden cart",
-      "footage_query": "liquid spill disaster",
-      "photo_query": "Commercial Street Boston 1919"
+      "narration": "Captain Briggs his wife young daughter and seven experienced sailors simply vanished",
+      "image_prompt": "Captain Benjamin Briggs formal portrait in 1870s naval uniform, side profile, stern expression, sepia tone photographic style, 3D render of historical figure",
+      "image_prompt_2": "Group of seven 1870s sailors in wool uniforms standing on wooden deck, candid pose, period-accurate clothing details, low angle",
+      "footage_query": "1870s sailor portrait",
+      "photo_query": "Captain Benjamin Briggs"
     },
     {
-      "narration": "The sticky brown flood crushed buildings and drowned horses",
-      "image_prompt": "a three-story brick building collapsed and leaning, submerged in dark molasses, twisted steel girders visible",
-      "image_prompt_2": "close-up of a horse trapped in sticky molasses up to its neck, desperate expression, period harness",
-      "footage_query": "building collapse debris",
-      "photo_query": "molasses flood damage Boston"
+      "narration": "The vessel was completely seaworthy its cargo untouched meals left half-eaten on tables",
+      "image_prompt": "Interior of ship's cabin wooden table set with tin plates half-eaten bread knife fork, morning light through porthole, dust motes, photorealistic 3D",
+      "image_prompt_2": "Cargo hold stacked with wooden barrels labeled 'alcohol' secured with rope netting, dim lantern light, detailed wood grain textures",
+      "footage_query": "ship cabin interior",
+      "photo_query": "19th century ship cabin"
     },
     {
-      "narration": "Rescuers struggled through waist-deep syrup to reach trapped victims",
-      "image_prompt": "firefighters in 1919 uniforms wading through chest-deep molasses, pulling a survivor on a makeshift raft",
-      "image_prompt_2": "extreme close-up of a rescuer's boot stuck in the sticky sludge, thick strands pulling as he lifts his foot",
-      "footage_query": "rescue workers disaster",
-      "photo_query": "Boston Fire Department 1919"
+      "narration": "No signs of violence mutiny or struggle were found anywhere on the deck",
+      "image_prompt": "Clean wooden deck of Mary Celeste no blood no damage no disturbed items, coiled ropes neat, railings intact, bright noon sun, wide shot",
+      "image_prompt_2": "Close-up of pristine deck plank showing no scratches or marks, wood grain perfect, macro 3D detail",
+      "footage_query": "clean ship deck",
+      "photo_query": "Mary Celeste deck"
     },
     {
-      "narration": "Cleanup took weeks and the harbor stayed brown for months",
-      "image_prompt": "wide shot of Boston Harbor turned brown, workers with shovels and hoses cleaning streets, steam rising",
-      "image_prompt_2": "close-up of a worker scraping hardened molasses off cobblestones with a metal shovel, texture detail",
-      "footage_query": "industrial cleanup workers",
-      "photo_query": "Boston Harbor cleanup 1919"
+      "narration": "The only lifeboat was missing yet ropes dangled loose over the wooden side",
+      "image_prompt": "Empty davits on ship side where lifeboat should hang, loose hemp ropes trailing into calm sea water, dramatic low angle, 3D render",
+      "image_prompt_2": "Extreme close-up of rope fibers frayed at end dangling over turquoise water, sunlight refracting through droplets",
+      "footage_query": "ship lifeboat davits",
+      "photo_query": "ship davit ropes"
     },
     {
-      "narration": "The company paid millions in damages but blamed anarchists",
-      "image_prompt": "a 1920s courtroom interior, lawyers at tables, a large diagram of the tank on an easel, jury watching",
-      "image_prompt_2": "close-up of a cracked steel plate from the tank on a display table, metallurgical test marks visible",
-      "footage_query": "courtroom trial vintage",
-      "photo_query": "molasses flood trial documents"
+      "narration": "The captain's log ended abruptly nine days before the ship was finally discovered",
+      "image_prompt": "Captain's logbook open on wooden desk, fountain pen resting on last dated entry November 25 1872, handwritten script, warm candlelight, 3D detail",
+      "image_prompt_2": "Macro shot of ink handwriting on aged paper showing final coordinates 36°56'N 27°20'W, paper texture fibers visible",
+      "footage_query": "old logbook writing",
+      "photo_query": "Mary Celeste logbook"
     },
     {
-      "narration": "A real disaster that sounds completely made up would you believe it",
-      "image_prompt": "modern Boston Commercial Street today, ordinary traffic, a small plaque on a building wall marking the event",
-      "image_prompt_2": "extreme close-up of the bronze plaque text readable, molasses flood memorial, raindrops on metal",
-      "footage_query": "city street plaque memorial",
-      "photo_query": "Great Molasses Flood plaque Boston"
+      "narration": "A British court inquiry found zero evidence of piracy insurance fraud or human error",
+      "image_prompt": "Victorian courtroom interior wooden benches judge wig gavel, British admiralty flag, serious officials seated, dramatic side lighting, 3D architectural render",
+      "image_prompt_2": "Close-up of official document stamped 'Admiralty Court' with wax seal, ink signature, parchment texture",
+      "footage_query": "victorian courtroom",
+      "photo_query": "Admiralty Court document"
+    },
+    {
+      "narration": "Modern scientists still debate alcohol fumes rogue waves or sudden panic evacuation theories",
+      "image_prompt": "Modern oceanography laboratory multiple screens showing wave simulations alcohol vapor models, scientists in lab coats discussing, cool blue lighting, 3D render",
+      "image_prompt_2": "Screen close-up showing 3D simulation of alcohol vapor explosion inside wooden barrel, particle physics visualization",
+      "footage_query": "science laboratory research",
+      "photo_query": "oceanography lab"
+    },
+    {
+      "narration": "Nine barrels of industrial alcohol had leaked which may have sparked sheer terror below",
+      "image_prompt": "Wooden barrel in ship hold leaking clear liquid forming puddle on planks, vapor wisps rising, dim lantern light, hazardous atmosphere, 3D detail",
+      "image_prompt_2": "Extreme macro of wood grain cracking liquid seeping through pores, barrel hoop rusted, microscopic detail",
+      "footage_query": "leaking barrel liquid",
+      "photo_query": "wooden alcohol barrel"
+    },
+    {
+      "narration": "The cursed vessel sailed twelve more years plagued by accidents deaths and financial losses",
+      "image_prompt": "Mary Celeste under different owners, weathered hull patched sails, stormy Atlantic waves crashing over bow, dramatic wide epic view, 3D render",
+      "image_prompt_2": "Close-up of ship's name 'Mary Celeste' painted on stern, peeling paint barnacles, salt stains, low angle",
+      "footage_query": "old ship storm",
+      "photo_query": "Mary Celeste later years"
+    },
+    {
+      "narration": "In 1885 a corrupt captain deliberately wrecked it for insurance money and was caught",
+      "image_prompt": "Ship intentionally run aground on Caribbean reef, hull breached, captain rowing away in small boat, sunset lighting, cinematic wide shot, 3D",
+      "image_prompt_2": "Close-up of captain's face in rowboat watching ship burn, cold expression, period clothing, dramatic backlight",
+      "footage_query": "shipwreck reef",
+      "photo_query": "Gilbert Watson captain"
+    },
+    {
+      "narration": "What would force you to abandon a perfectly sound ship in the open ocean",
+      "image_prompt": "Empty ship deck stretching to horizon, no land visible, calm infinite ocean, philosophical mood, centered composition, 3D atmospheric render",
+      "image_prompt_2": "Viewer POV standing at rail looking down at dark water reflection of sky, ripples disturbing mirror surface, immersive angle",
+      "footage_query": "ocean horizon empty",
+      "photo_query": ""
     }
   ]
 }
