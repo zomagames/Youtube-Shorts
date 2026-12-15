@@ -110,7 +110,7 @@ def make_short(hist):
             credit = None
             clip = WORK / f"footage{i}.mp4"
             try:
-                fcredit = footage.find_clip(s.get("footage_query") or s.get("photo_query") or " ".join(script["topic"].split()[:2]), clip, used_clips)
+                fcredit = footage.find_clip(s.get("footage_query") or s.get("photo_query") or " ".join(script["topic"].split()[:2]), clip, used_clips, alt=s.get("footage_query_2", ""), context=s.get("narration", ""))
             except Exception as e:
                 fcredit = None
                 print(f"[footage] skipped: {str(e)[:150]}", flush=True)

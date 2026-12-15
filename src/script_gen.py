@@ -75,6 +75,8 @@ Rules:
   site (Pixabay) to get real footage that fits the scene, even if only loosely: 'forest trees', 'explosion smoke',
   'scientist laboratory', 'old book', 'night sky stars', 'ocean waves'. Prefer common visible things over rare
   names or places (use 'volcano eruption', not 'Mount Vesuvius 79 AD').
+- Each scene also has footage_query_2: a DIFFERENT 1-3 word stock-video search for the same scene, using other
+  common words (if footage_query is 'ship ocean', this could be 'sailing boat sea').
 - Each scene also has a photo_query: 2-4 plain words naming a REAL, photographable thing that appears in
   that scene (a place, animal, object, building, artefact, spacecraft, person long dead), such as
   'Mariana Trench', 'Viking helmet museum', 'Great Pyramid Giza', 'magnetron'. Use an empty string \"\" for
@@ -85,7 +87,7 @@ Return ONLY this JSON:
   "title": "max 60 chars. A surprising contrast or absurd outcome, plain words, truthful (like 'Australia Lost a War Against Birds')",
   "description": "1-2 sentences",
   "tags": ["5 to 8 tags"],
-  "scenes": [{{"narration": "...", "image_prompt": "...", "image_prompt_2": "...", "footage_query": "...", "photo_query": "..."}}]}}"""
+  "scenes": [{{"narration": "...", "image_prompt": "...", "image_prompt_2": "...", "footage_query": "...", "footage_query_2": "...", "photo_query": "..."}}]}}"""
 
 VERIFY = """You are a fact-checker for a short educational video script.
 Check ONLY for objectively false statements of fact: a wrong date, number, name, place or cause.
@@ -185,6 +187,7 @@ def _validate(d):
     for s in scenes:
         s["photo_query"] = str(s.get("photo_query") or "").strip()[:60]
         s["footage_query"] = str(s.get("footage_query") or "").strip()[:50]
+        s["footage_query_2"] = str(s.get("footage_query_2") or "").strip()[:50]
         s["image_prompt_2"] = str(s.get("image_prompt_2") or "").strip() or s["image_prompt"] + ", extreme close-up detail"
     words = sum(len(s["narration"].split()) for s in scenes)
     if not 140 <= words <= 250:

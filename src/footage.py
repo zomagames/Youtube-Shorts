@@ -52,28 +52,47 @@ def _pexels(query, path, used, min_s=4):
     return None
 
 
-def _pixabay(query, path, used, min_s=4):
+STOP = GENERIC | {"was", "were", "that", "this", "with", "from", "into", "have", "had", "has", "for", "its", "their",
+                  "they", "them", "then", "than", "but", "not", "are", "who", "what", "when", "which", "while", "after",
+                  "before", "about", "over", "under", "more", "most", "only", "even", "just", "yet", "still", "never", "ever"}
+
+
+def _pixabay(query, path, used, min_s=4, alt="", context=""):
+    """Search Pixabay with both queries, score every hit by how many scene words appear in its tags, take the best."""
     key = os.environ.get("PIXABAY_API_KEY")
-    query = _clean(query)
-    if not key or not query:
+    query, alt = _clean(query), _clean(alt)
+    if not key or not (query or alt):
         return None
-    toks = _tokens(query)
-    r = requests.get("https://pixabay.com/api/videos/", params={"key": key, "q": query, "per_page": 20}, timeout=30)
-    r.raise_for_status()
-    hits = r.json().get("hits", [])
-    print(f"[footage] pixabay '{query}': {len(hits)} hits", flush=True)
-    for h in hits:
+    q1, q2 = set(_tokens(query)), set(_tokens(alt))
+    ctx = {t for t in _tokens(context) if t not in STOP and len(t) >= 4} - q1 - q2
+    pool = {}
+    for q in [x for x in (query, alt) if x]:
+        try:
+            r = requests.get("https://pixabay.com/api/videos/", params={"key": key, "q": q, "per_page": 30}, timeout=30)
+            r.raise_for_status()
+        except Exception as e:
+            print(f"[footage] pixabay search failed for '{q}': {str(e)[:100]}", flush=True)
+            continue
+        for h in r.json().get("hits", []):
+            pool[h.get("id")] = h
+    best = []
+    for h in pool.values():
         vid = "pb" + str(h.get("id"))
-        tags = (h.get("tags") or "").lower()
+        text = ((h.get("tags") or "") + " " + (h.get("pageURL") or "")).lower()
         if vid in used or h.get("duration", 0) < min_s:
             continue
-        if toks and not any(t in tags for t in toks):      # Pixabay already ranks by relevance; need at least one word in its tags
-            continue
+        score = 3 * sum(t in text for t in q1) + 2 * sum(t in text for t in q2) + sum(t in text for t in ctx)
+        best.append((score, h))
+    best.sort(key=lambda x: -x[0])
+    print(f"[footage] pixabay '{query}' / '{alt}': {len(pool)} hits, best scores {[b[0] for b in best[:3]]}", flush=True)
+    for score, h in best[:4]:
+        if score < 3:                          # needs at least one primary word, or two weaker matches
+            break
         v = h.get("videos") or {}
         f = v.get("medium") or v.get("large") or v.get("small") or {}
         if f.get("url") and _save(f["url"], path):
-            used.add(vid)
-            print(f"[footage] pixabay '{query}' -> {tags[:60]}", flush=True)
+            used.add("pb" + str(h.get("id")))
+            print(f"[footage] pixabay chose (score {score}): {(h.get('tags') or '')[:70]}", flush=True)
             return f"Footage: {h.get('user', 'Pixabay')} / Pixabay"
     return None
 
@@ -144,18 +163,16 @@ def _nasa(query, path, used, min_s=4):
     return None
 
 
-def find_clip(query, path, used, fallback=""):
+def find_clip(query, path, used, alt="", context=""):
     """Returns a credit string, or None when no matching clip was found."""
     sources = [_pexels, _pixabay, _nasa, _commons]
-    queries = [query] if query else []        # exact query only: loose retries returned unrelated clips
-    for q in queries:                      # exact words first, then looser ones
-        for fn in sources:
-            try:
-                c = fn(q, path, used)
-            except Exception as e:
-                print(f"[footage] {fn.__name__} failed: {str(e)[:120]}", flush=True)
-                c = None
-            if c:
-                return c
+    for fn in sources:
+        try:
+            c = fn(query, path, used, alt=alt, context=context) if fn is _pixabay else fn(query, path, used)
+        except Exception as e:
+            print(f"[footage] {fn.__name__} failed: {str(e)[:120]}", flush=True)
+            c = None
+        if c:
+            return c
     print(f"[footage] none found for '{query}'", flush=True)
     return None
