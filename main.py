@@ -97,7 +97,7 @@ def make_short(hist):
         if total > MAX_SECONDS or total < MIN_SECONDS:
             print("[length] outside the allowed range, rewriting")
             hint = "The last script was too long." if total > MAX_SECONDS else "The last script was too short."
-            hint += " Aim for 85-95 words in total."
+            hint += " Aim for about 190 words in total."
             topics.append(script["topic"])
             continue
 
@@ -176,7 +176,7 @@ def prepare():
             total += dur + 0.3
         print(f"[voice] {total:.1f}s of narration")
         if total > MAX_SECONDS or total < MIN_SECONDS:
-            hint = "The last script was too " + ("long." if total > MAX_SECONDS else "short.") + " Aim for 85-95 words in total."
+            hint = "The last script was too " + ("long." if total > MAX_SECONDS else "short.") + " Aim for about 190 words in total."
             topics.append(script["topic"])
             continue
         print("--- images")

@@ -1,0 +1,26 @@
+name: Voice samples
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install edge-tts
+      - name: Make samples
+        run: |
+          mkdir -p voice-samples
+          TEXT="In nineteen thirty two, Australia sent soldiers with machine guns to fight twenty thousand emus. The birds scattered, absorbed the bullets, and kept running. After weeks of battle, the military withdrew. So why did the emus win? Because they split into tiny groups that no gun could follow."
+          for v in en-US-AndrewNeural en-US-BrianNeural en-US-ChristopherNeural en-US-GuyNeural en-GB-RyanNeural en-US-EricNeural en-AU-WilliamNeural; do
+            edge-tts --voice $v --rate=+4% --text "$TEXT" --write-media voice-samples/$v.mp3 || true
+          done
+          ls -la voice-samples
+      - name: Save
+        run: |
+          git config user.name shorts-bot; git config user.email bot@users.noreply.github.com
+          git add -f voice-samples; git commit -m "voice samples" || true
+          git pull --rebase -X theirs origin main; git push

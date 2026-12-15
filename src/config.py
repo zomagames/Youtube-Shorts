@@ -2,11 +2,11 @@
 import os
 
 W, H, FPS = 1080, 1920, 30
-MAX_SECONDS = 58.0          # keep Shorts safely under 60s
-MIN_SECONDS = 25.0
+MAX_SECONDS = 105.0         # Shorts can be up to 3 minutes; aim for about 75-90s
+MIN_SECONDS = 55.0
 
 VOICE = os.environ.get("EDGE_VOICE", "en-US-AndrewNeural")
-VOICE_RATE = os.environ.get("EDGE_RATE", "+8%")
+VOICE_RATE = os.environ.get("EDGE_RATE", "+4%")
 
 # Added to every image prompt so all scenes share the same 3D look.
 IMAGE_STYLE = (

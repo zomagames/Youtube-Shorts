@@ -33,7 +33,7 @@ FORMATS = [
 
 SYSTEM = "You write accurate, punchy scripts for faceless YouTube Shorts. You reply with JSON only."
 
-PROMPT = """Write a script for a YouTube Short (about 35-45 seconds when spoken).
+PROMPT = """Write a script for a YouTube Short that EXPLAINS a story properly (about 70-85 seconds when spoken).
 
 Video format for THIS video: {fmt}.
 Topic: pick ONE surprising, well-documented fact from ANY area (history, science, space,
@@ -50,7 +50,12 @@ Rules:
   No greetings, no \"did you know\", no \"in this video\".
 - The last scene ends with a punchy line OR a short question that invites an opinion in the comments
   (for example \"Would you have guessed that?\"). No \"subscribe\", no \"like\".
-- Exactly 8 scenes. Each narration is 8-14 words (one short punchy sentence). Total 85-105 words.
+- Exactly 13 scenes. Each narration is 10-18 words (one or two short sentences). Total 170-210 words.
+- Structure it like a mini documentary, not a list of facts: (1) hook, (2) who/where/when in one clear
+  sentence, (3-5) how it started and the concrete details, (6-8) the escalation or surprising turn,
+  (9-10) WHY it happened: explain the real cause or mechanism in plain words, (11) what happened next or
+  what it changed, (12) the most striking final detail, (13) a short question that invites comments.
+  Explain the reasons behind things (because..., which meant..., so...), do not just state facts.
 - Use simple everyday words a 12-year-old understands. No technical jargon (never words like
   'epithelium', 'amygdala', 'neurons'); explain with comparisons instead.
 - Prefer facts with firm numbers or dates. Avoid statistics that scientists dispute or that are only
@@ -169,8 +174,8 @@ def _json_from(text):
 
 def _validate(d):
     scenes = d.get("scenes")
-    if not isinstance(scenes, list) or not 6 <= len(scenes) <= 10:
-        raise ValueError("need 6-10 scenes")
+    if not isinstance(scenes, list) or not 10 <= len(scenes) <= 16:
+        raise ValueError("need 10-16 scenes")
     for s in scenes:
         if not str(s.get("narration", "")).strip() or not str(s.get("image_prompt", "")).strip():
             raise ValueError("scene missing narration or image_prompt")
@@ -179,8 +184,8 @@ def _validate(d):
         s["footage_query"] = str(s.get("footage_query") or "").strip()[:50]
         s["image_prompt_2"] = str(s.get("image_prompt_2") or "").strip() or s["image_prompt"] + ", extreme close-up detail"
     words = sum(len(s["narration"].split()) for s in scenes)
-    if not 70 <= words <= 130:
-        raise ValueError(f"narration is {words} words, need 70-130")
+    if not 140 <= words <= 250:
+        raise ValueError(f"narration is {words} words, need 140-250")
     d["title"] = str(d.get("title", "")).strip()[:90] or "Did you know this?"
     d["description"] = str(d.get("description", "")).strip()
     d["topic"] = str(d.get("topic", d["title"])).strip()
