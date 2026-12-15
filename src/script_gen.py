@@ -25,6 +25,9 @@ FORMATS = [
     "a MYTH people believe that is actually wrong (state the myth, then the truth)",
     "an extreme RECORD (the biggest, oldest, deepest, hottest, fastest...)",
     "a bizarre but fully documented HISTORICAL event that sounds fake",
+    "an ABSURD TRUE STORY where an unlikely loser or winner is the surprise, in the style of 'Australia Lost a War Against Birds'",
+    "an ABSURD TRUE STORY where an unlikely loser or winner is the surprise, in the style of 'Australia Lost a War Against Birds'",
+    "a bizarre but fully documented HISTORICAL event that sounds fake (a famous, funny, well-documented one)",
     "a MYSTERY that scientists still cannot fully explain (only documented facts, no speculation)",
 ]
 
@@ -71,7 +74,7 @@ Rules:
 {hint}
 Return ONLY this JSON:
 {{"topic": "short topic label",
-  "title": "max 70 chars, curiosity but truthful",
+  "title": "max 60 chars. A surprising contrast or absurd outcome, plain words, truthful (like 'Australia Lost a War Against Birds')",
   "description": "1-2 sentences",
   "tags": ["5 to 8 tags"],
   "scenes": [{{"narration": "...", "image_prompt": "...", "image_prompt_2": "...", "footage_query": "...", "photo_query": "..."}}]}}"""
