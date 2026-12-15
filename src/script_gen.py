@@ -56,6 +56,10 @@ Rules:
   (9-10) WHY it happened: explain the real cause or mechanism in plain words, (11) what happened next or
   what it changed, (12) the most striking final detail, (13) a short question that invites comments.
   Explain the reasons behind things (because..., which meant..., so...), do not just state facts.
+- No filler: never pad with adverbs like 'silently', 'quietly', 'remarkably', 'astonishing', 'incredibly'.
+  Every sentence must carry a concrete fact or a clear step of the explanation.
+- For sizes, weights, ages and counts, use only figures that are widely documented and consistent across
+  sources. If sources disagree, say 'estimated' and pick a different fact instead.
 - Write every narration as natural spoken English with correct punctuation: commas in lists and between
   clauses, a full stop at the end of each sentence, and a question mark on the final question. The voice
   reads the punctuation, so missing commas make it sound rushed.
