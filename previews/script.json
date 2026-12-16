@@ -1,127 +1,78 @@
 {
-  "topic": "Bulls and red cape myth",
-  "title": "Bulls Don't Hate Red, They Hate Motion",
-  "description": "The common belief that bulls charge because of the red cape is false; they react to movement, not color.",
+  "topic": "Great Molasses Flood",
+  "title": "Boston Drowned in a Molasses Wave",
+  "description": "In 1919 a massive tank burst, sending a deadly wave of molasses through Boston's streets, killing 21 and reshaping safety laws.",
   "tags": [
-    "myth busting",
-    "bullfighting",
-    "animal vision",
-    "science facts",
-    "color blindness",
-    "matador",
-    "tradition"
+    "history",
+    "boston",
+    "molasses",
+    "disaster",
+    "true story",
+    "weird facts"
   ],
   "scenes": [
     {
-      "narration": "Why do bulls charge at a bright red cape today?",
-      "image_prompt": "A muscular brown bull standing in a sunlit sand arena, eyes fixed on a vivid red muleta held by an unseen matador, low angle view",
-      "image_prompt_2": "Extreme close-up of the bull's eye reflecting the red cape, shallow depth of field",
-      "footage_query": "bull arena",
-      "footage_query_2": "bullfight sand",
-      "photo_query": "Muleta"
+      "narration": "A massive wave of sticky molasses suddenly drowned a Boston street instantly.",
+      "image_prompt": "A huge dark brown wave of molasses crashing over a cobblestone street in Boston, low angle view",
+      "image_prompt_2": "Close-up of thick molasses swirling around a streetlamp",
+      "footage_query": "molasses spill",
+      "footage_query_2": "sticky liquid wave",
+      "photo_query": "Great Molasses Flood"
     },
     {
-      "narration": "In Spanish bullfights, matadors wave a bright red cape to provoke the animal.",
-      "image_prompt": "Silhouetted matador in traditional suit, raising a bright red muleta high in a dusty arena, wide shot",
-      "image_prompt_2": "Close-up of the muleta fabric fluttering, texture visible",
-      "footage_query": "matador cape",
-      "footage_query_2": "bullfight performance",
-      "photo_query": "Bullfighting"
+      "narration": "In 1919, a massive steel storage tank burst in Boston's North End.",
+      "image_prompt": "A towering steel storage tank with riveted seams standing in a snowy Boston harbor, wide shot",
+      "image_prompt_2": "Extreme close-up of tank rivets and rust",
+      "footage_query": "steel tank industrial",
+      "footage_query_2": "large metal container",
+      "photo_query": "Purity Distilling Company tank"
     },
     {
-      "narration": "The cape's vivid color became linked in the crowd's mind to the animal's rage.",
-      "image_prompt": "Crowd of shadowy spectators in a circular arena, focus on a single red cape swirling, dramatic lighting",
-      "image_prompt_2": "Wide panoramic view of arena with cape a bright spot",
-      "footage_query": "crowd arena",
-      "footage_query_2": "spectators cheering",
-      "photo_query": "Muleta"
+      "narration": "The tank stored two million gallons, warmed by sun, then cracked open violently.",
+      "image_prompt": "Sunlight heating the metal tank, visible heat shimmer, midday sky, side view",
+      "image_prompt_2": "Thermal camera view showing hot spots on tank surface",
+      "footage_query": "tank heating sun",
+      "footage_query_2": "sunlight on metal",
+      "photo_query": "molasses storage tank"
     },
     {
-      "narration": "But scientists discovered bulls cannot see red because they lack the necessary cone cells.",
-      "image_prompt": "Laboratory microscope view showing cattle retina cross-section, missing red-sensitive cone cells, scientific illustration style",
-      "image_prompt_2": "Close-up of cone cell diagram with red channel highlighted as absent",
-      "footage_query": "microscope retina",
-      "footage_query_2": "science lab",
-      "photo_query": "Cone cell"
+      "narration": "A fifteen-foot wave surged at thirty-five miles per hour, crushing everything in its path.",
+      "image_prompt": "Fifteen-foot molasses wave smashing brick buildings, debris flying, dynamic perspective",
+      "image_prompt_2": "Top-down view of wave spreading across neighborhood",
+      "footage_query": "flood wave destruction",
+      "footage_query_2": "building collapse",
+      "photo_query": "molasses flood damage Boston"
     },
     {
-      "narration": "Bulls are color‑blind to red, perceiving only blues and yellows in their vision every day.",
-      "image_prompt": "First-person view through a bull's eyes, landscape rendered in muted blues and yellows, no red tones",
-      "image_prompt_2": "Split screen comparing human color vision vs bull dichromatic vision",
-      "footage_query": "animal vision simulation",
-      "footage_query_2": "color blindness test",
-      "photo_query": "Cattle"
+      "narration": "Poor rivets and thin steel failed under pressure from sudden temperature rise overnight.",
+      "image_prompt": "Microscopic view of steel rivets snapping under stress, dramatic lighting",
+      "image_prompt_2": "Cross-section of tank wall showing thin steel",
+      "footage_query": "metal rivets closeup",
+      "footage_query_2": "steel failure",
+      "photo_query": "steel tank rivets"
     },
     {
-      "narration": "They react to the cape's swift movement, not its hue, which triggers the charge.",
-      "image_prompt": "Red muleta snapping sharply in the air, bull mid-charge with dust kicking up, dynamic motion blur",
-      "image_prompt_2": "Low angle close-up of bull's hooves pounding sand as cape whips",
-      "footage_query": "bull charging",
-      "footage_query_2": "cape waving",
-      "photo_query": "Muleta"
+      "narration": "Twenty-one people died, one hundred fifty injured, and cleanup lasted several weeks.",
+      "image_prompt": "Rescue workers in period uniforms pulling survivors from sticky rubble, wide street view",
+      "image_prompt_2": "Close-up of a hand covered in molasses",
+      "footage_query": "emergency rescue",
+      "footage_query_2": "cleanup crew",
+      "photo_query": "Boston molasses flood victims"
     },
     {
-      "narration": "Early spectators assumed the red fabric itself provoked the beast, creating a lasting myth.",
-      "image_prompt": "Vintage oil painting style scene of 18th-century bullfight, spectators pointing at red cape, dramatic chiaroscuro",
-      "image_prompt_2": "Close-up of painted cape with exaggerated red glow",
-      "footage_query": "historical painting",
-      "footage_query_2": "old artwork",
-      "photo_query": "Bullfighting"
+      "narration": "The sweet smell lingered for months, reminding residents of the disaster daily.",
+      "image_prompt": "Thick molasses residue coating streets, sunrise light, lingering vapor",
+      "image_prompt_2": "Macro shot of molasses crystals on pavement",
+      "footage_query": "sweet smell air",
+      "footage_query_2": "air sniffing",
+      "photo_query": "molasses residue Boston"
     },
     {
-      "narration": "Researchers tested gray capes and found bulls charged fiercely as with red in tests.",
-      "image_prompt": "Controlled arena test: a gray muleta waved, bull charging identically, scientific observation cameras around",
-      "image_prompt_2": "Side-by-side split of red vs gray cape trials, identical charge paths",
-      "footage_query": "experiment bull",
-      "footage_query_2": "gray cape test",
-      "photo_query": "Muleta"
-    },
-    {
-      "narration": "Matadors kept the red cape for tradition and spectacle, not because it influences the bull.",
-      "image_prompt": "Matador in ornate traje de luces, holding red muleta aloft, spotlight on cape, ceremonial pose",
-      "image_prompt_2": "Close-up of embroidered cape fabric, gold trim glinting",
-      "footage_query": "matador costume",
-      "footage_query_2": "traditional bullfight",
-      "photo_query": "Matador"
-    },
-    {
-      "narration": "A bull will charge any moving flag, whether red, blue, or plain white cloth.",
-      "image_prompt": "Bull charging a series of flags—red, blue, white—each fluttering in wind, sequential panels",
-      "image_prompt_2": "Wide shot of arena with multiple flags, bull running past each",
-      "footage_query": "bull flag",
-      "footage_query_2": "flag waving",
-      "photo_query": "Flag"
-    },
-    {
-      "narration": "The myth persists because red looks dramatic on camera and fits the cultural narrative.",
-      "image_prompt": "Television camera pointed at bright red muleta in arena, screen showing vivid color, cinematic lighting",
-      "image_prompt_2": "Close-up of camera lens reflecting red cape",
-      "footage_query": "camera filming",
-      "footage_query_2": "tv broadcast",
-      "photo_query": "Myth"
-    },
-    {
-      "narration": "We often trust vivid stories over simple biology, letting spectacle replace scientific fact.",
-      "image_prompt": "Open storybook with dramatic bullfight illustration beside a biology textbook showing cattle eye anatomy, contrast lighting",
-      "image_prompt_2": "Close-up of textbook page with cone cell diagram",
-      "footage_query": "book pages",
-      "footage_query_2": "science textbook",
-      "photo_query": "Biology"
-    },
-    {
-      "narration": "Next time you watch a bullfight, notice the motion, not the shade of the cape.",
-      "image_prompt": "Viewer's perspective from stands, cape a blur of motion, bull reacting, focus on movement lines",
-      "image_prompt_2": "Slow-motion replay of cape whip, motion trails highlighted",
-      "footage_query": "slow motion cape",
-      "footage_query_2": "bullfight replay",
-      "photo_query": "Bullfighting"
-    },
-    {
-      "narration": "Would you have guessed the cape's color makes no difference to the bull?",
-      "image_prompt": "Red muleta floating in dark space, a large glowing question mark hovering above, minimalist 3D",
-      "image_prompt_2": "Close-up of question mark reflecting cape colors",
-      "footage_query": "question mark animation",
-      "footage_query_2": "3d question mark",
+      "narration": "Would you have expected molasses to be that deadly in a city?",
+      "image_prompt": "A glowing question mark floating over a city skyline at dusk",
+      "image_prompt_2": "Silhouette of a person looking up at the question mark",
+      "footage_query": "question mark",
+      "footage_query_2": "thought bubble",
       "photo_query": ""
     }
   ]
