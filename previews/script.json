@@ -1,104 +1,127 @@
 {
-  "topic": "Great Wall space visibility myth",
-  "title": "The Great Wall Is Invisible From Space",
-  "description": "Everyone thinks the Great Wall is the only man-made object visible from space. Astronauts and photos prove it's a myth that started decades before spaceflight.",
+  "topic": "Post-it Note origin",
+  "title": "A Failed Glue Became the World's Sticky Note",
+  "description": "The ubiquitous Post‑it Note began as a laboratory accident when a 3M chemist created a glue that barely stuck. A colleague turned that weak adhesive into a reusable bookmark, launching a global office staple.",
   "tags": [
-    "Great Wall",
-    "space myth",
-    "astronauts",
-    "China",
-    "history",
-    "science",
-    "debunked"
+    "Post-it Note",
+    "invention",
+    "3M",
+    "adhesive",
+    "office supplies",
+    "history"
   ],
   "scenes": [
     {
-      "narration": "Can you really see the Great Wall from space with your naked eyes?",
-      "image_prompt": "the Great Wall of China winding across mountains, viewed from low Earth orbit, curved Earth horizon visible, photorealistic 3D render",
-      "image_prompt_2": "extreme close-up of the Great Wall bricks and watchtower, rough stone texture, morning light, 3D render",
-      "footage_query": "Great Wall China aerial",
-      "footage_query_2": "Great Wall mountains landscape",
-      "photo_query": "Great Wall of China"
+      "narration": "A sticky note was born from a failed glue in 1968 at 3M research project.",
+      "image_prompt": "A single yellow sticky note floating in a dark lab, soft lighting, close-up.",
+      "image_prompt_2": "A spilled glue droplet on a polished metal surface, macro view.",
+      "footage_query": "sticky note",
+      "footage_query_2": "glue spill",
+      "photo_query": "Post-it Note"
     },
     {
-      "narration": "Astronauts have searched for the Great Wall from orbit since the 1960s.",
-      "image_prompt": "astronaut in white spacesuit looking through round window of space station, Earth below with clouds, 3D render",
-      "image_prompt_2": "close-up of astronaut helmet visor reflecting Earth curvature, space station interior blurred, 3D render",
-      "footage_query": "astronaut space station window",
-      "footage_query_2": "astronaut looking out window",
-      "photo_query": "International Space Station cupola"
+      "narration": "Chemist Spencer Silver invented a weak adhesive while researching aerospace sealants in the lab.",
+      "image_prompt": "A 3M research laboratory bench with beakers and a glowing adhesive sample, wide angle.",
+      "image_prompt_2": "Close-up of a clear viscous liquid in a glass vial, macro.",
+      "footage_query": "laboratory",
+      "footage_query_2": "chemical experiment",
+      "photo_query": "3M"
     },
     {
-      "narration": "The myth started in 1932, decades before any human reached space.",
-      "image_prompt": "vintage 1930s newspaper cartoon showing Great Wall from space, retro art style, yellowed paper texture, 3D render",
-      "image_prompt_2": "close-up of vintage cartoon panel showing tiny wall visible from moon, halftone print dots visible, 3D render",
-      "footage_query": "old newspaper cartoon",
-      "footage_query_2": "vintage magazine illustration",
-      "photo_query": "Ripley's Believe It or Not 1932"
+      "narration": "The glue stuck paper but peeled off cleanly every single time repeatedly without tearing.",
+      "image_prompt": "A sheet of white paper with a corner lifted, showing adhesive residue free, side view.",
+      "image_prompt_2": "Extreme close-up of paper fibers separating from glue, macro.",
+      "footage_query": "paper peel",
+      "footage_query_2": "adhesive test",
+      "photo_query": "Adhesive"
     },
     {
-      "narration": "A Ripley's Believe It or Not cartoon first claimed it was visible.",
-      "image_prompt": "artist drawing cartoon at desk, Great Wall sketch on paper, 1930s office setting, 3D render",
-      "image_prompt_2": "close-up of hand drawing the Great Wall with fountain pen, ink bottle nearby, 3D render",
-      "footage_query": "artist drawing cartoon",
-      "footage_query_2": "vintage illustration process",
-      "photo_query": "Robert Ripley cartoonist"
+      "narration": "Years later, colleague Art Fry needed bookmarks for his church choir rehearsals Sunday.",
+      "image_prompt": "A church choir folder with paper bookmarks sticking out, shallow depth.",
+      "image_prompt_2": "Hand placing a paper strip into a hymn book, close-up.",
+      "footage_query": "choir rehearsal",
+      "footage_query_2": "bookmark",
+      "photo_query": "Bookmark"
     },
     {
-      "narration": "From low orbit, the wall is too narrow and follows natural terrain.",
-      "image_prompt": "Great Wall from directly above at 400 km altitude, thin brown line following ridges, vast mountainous landscape, 3D render",
-      "image_prompt_2": "side view showing Great Wall width compared to mountain ridge, scale comparison, 3D render",
-      "footage_query": "Great Wall aerial view",
-      "footage_query_2": "mountain ridge aerial",
-      "photo_query": "Great Wall of China satellite view"
+      "narration": "He realized Silver's adhesive could hold paper temporarily without damage or residue ever.",
+      "image_prompt": "A finger pressing a sticky note onto a notebook, then lifting cleanly, slow motion.",
+      "image_prompt_2": "Microscopic view of adhesive spheres contacting paper fibers.",
+      "footage_query": "sticky note",
+      "footage_query_2": "paper lift",
+      "photo_query": "Microsphere"
     },
     {
-      "narration": "Its materials match the surrounding soil color, making it nearly invisible.",
-      "image_prompt": "close-up of Great Wall bricks and rammed earth, same beige color as surrounding soil, 3D render",
-      "image_prompt_2": "wide shot of wall blending into hillside, camouflaged by matching earth tones, 3D render",
-      "footage_query": "Great Wall bricks texture",
-      "footage_query_2": "mountain soil texture",
-      "photo_query": "Great Wall construction materials"
+      "narration": "Fry coated paper strips with the glue, creating reusable sticky notes prototype in 1974.",
+      "image_prompt": "A roll of prototype sticky notes on a lab table, top-down view.",
+      "image_prompt_2": "Close-up of adhesive coating being applied to paper strip.",
+      "footage_query": "prototype",
+      "footage_query_2": "coating machine",
+      "photo_query": "Paper"
     },
     {
-      "narration": "Even with perfect conditions, astronauts need zoom cameras to spot it.",
-      "image_prompt": "telephoto camera lens pointing at Earth from space station, Great Wall barely visible on screen, 3D render",
-      "image_prompt_2": "close-up of camera sensor showing zoomed-in Great Wall segment, pixelated but detectable, 3D render",
-      "footage_query": "space camera zoom Earth",
-      "footage_query_2": "satellite camera lens",
-      "photo_query": "ISS camera equipment"
+      "narration": "3M launched the product nationwide as Post‑it Notes in 1980, changing offices forever globally.",
+      "image_prompt": "Office desk filled with colorful Post‑it Notes, wide shot.",
+      "image_prompt_2": "Stack of Post‑it Note pads in retail packaging, eye level.",
+      "footage_query": "office desk",
+      "footage_query_2": "product launch",
+      "photo_query": "Post-it Note"
     },
     {
-      "narration": "Chinese astronaut Yang Liwei confirmed he could not see it in 2003.",
-      "image_prompt": "Chinese astronaut in Shenzhou capsule, looking thoughtful, Earth visible through window, 3D render",
-      "image_prompt_2": "close-up of Shenzhou capsule interior, control panels, small window showing Earth curve, 3D render",
-      "footage_query": "astronaut in capsule",
-      "footage_query_2": "spacecraft interior window",
-      "photo_query": "Shenzhou 5 capsule"
+      "narration": "Today billions of notes stick on desks worldwide every single day in offices millions.",
+      "image_prompt": "Global map with tiny sticky notes popping up on cities, isometric view.",
+      "image_prompt_2": "Close-up of a desk covered in notes, shallow focus.",
+      "footage_query": "office notes",
+      "footage_query_2": "world map",
+      "photo_query": "Desk"
     },
     {
-      "narration": "NASA photos reveal the wall only with zoom lenses and ideal lighting.",
-      "image_prompt": "NASA satellite image of Great Wall segment, enhanced contrast shows thin line, mountainous terrain, 3D render",
-      "image_prompt_2": "split screen: naked-eye view vs zoomed satellite view of same wall section, 3D render",
-      "footage_query": "satellite image Earth",
-      "footage_query_2": "NASA Earth observation",
-      "photo_query": "Great Wall NASA satellite photo"
+      "narration": "The adhesive uses tiny microscopic microspheres that only bond under pressure when pressed firmly.",
+      "image_prompt": "3D animation of microspheres embedding into paper surface under pressure, cross-section.",
+      "image_prompt_2": "Microspheres glowing, separating when pressure released, macro.",
+      "footage_query": "microspheres",
+      "footage_query_2": "pressure test",
+      "photo_query": "Microsphere"
     },
     {
-      "narration": "The wall is impressive on Earth, but disappears completely from space.",
-      "image_prompt": "tourists walking on Great Wall at Badaling section, massive stone structure, watchtowers, blue sky, 3D render",
-      "image_prompt_2": "low angle view looking up at Great Wall watchtower, imposing scale, ancient bricks, 3D render",
-      "footage_query": "Great Wall tourists walking",
-      "footage_query_2": "Great Wall watchtower",
-      "photo_query": "Great Wall Badaling section"
+      "narration": "No residue remains because the spheres separate easily after removal, leaving surfaces clean completely.",
+      "image_prompt": "Clean glass surface after sticky note removed, no marks, bright lighting.",
+      "image_prompt_2": "Microscopic view of spheres detaching from surface.",
+      "footage_query": "clean surface",
+      "footage_query_2": "residue test",
+      "photo_query": "Surface"
     },
     {
-      "narration": "What other space myths have you believed for years without ever checking them?",
-      "image_prompt": "person scrolling phone at night, space myth graphics floating around head, curious expression, 3D render",
-      "image_prompt_2": "close-up of phone screen showing space fact-check article, thumb hovering, 3D render",
-      "footage_query": "person phone night",
-      "footage_query_2": "scrolling smartphone",
-      "photo_query": ""
+      "narration": "Initially called Press‑n‑Peel, the name changed to Post‑it for better marketing appeal successful.",
+      "image_prompt": "Vintage Press‑n‑Peel packaging box next to modern Post‑it pad, side by side.",
+      "image_prompt_2": "Close-up of logo transition animation.",
+      "footage_query": "vintage packaging",
+      "footage_query_2": "branding",
+      "photo_query": "Post-it Note"
+    },
+    {
+      "narration": "Office workers adopted them instantly for quick reminders and colorful organization across the world.",
+      "image_prompt": "Busy open-plan office with walls covered in notes, panoramic.",
+      "image_prompt_2": "Hand writing on a sticky note, close-up.",
+      "footage_query": "office workers",
+      "footage_query_2": "sticky note writing",
+      "photo_query": "Office"
+    },
+    {
+      "narration": "Silver and Fry received the National Inventors Hall honor in 2000 for their invention together.",
+      "image_prompt": "Medal of National Inventors Hall of Fame on velvet cushion, dramatic lighting.",
+      "image_prompt_2": "Certificate with names blurred, close-up.",
+      "footage_query": "award ceremony",
+      "footage_query_2": "medal",
+      "photo_query": "National Inventors Hall of Fame"
+    },
+    {
+      "narration": "Would you have guessed a failed glue created this everyday item we rely on today?",
+      "image_prompt": "A single sticky note with a question mark drawn, floating in space, soft glow.",
+      "image_prompt_2": "Extreme close-up of the question mark ink texture.",
+      "footage_query": "question mark",
+      "footage_query_2": "sticky note",
+      "photo_query": "Post-it Note"
     }
   ]
 }
