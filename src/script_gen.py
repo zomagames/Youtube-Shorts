@@ -33,7 +33,14 @@ FORMATS = [
 
 SYSTEM = "You write accurate, punchy scripts for faceless YouTube Shorts. You reply with JSON only."
 
-PROMPT = """Write a script for a YouTube Short that EXPLAINS a story properly (about 70-85 seconds when spoken).
+LENGTHS = [
+    # (name, scenes, words, seconds, weight)
+    ("short", 8, "100-120", "35-45", 3),
+    ("medium", 11, "140-165", "55-65", 4),
+    ("long", 14, "190-220", "80-95", 3),
+]
+
+PROMPT = """Write a script for a YouTube Short that EXPLAINS a story properly (about {secs} seconds when spoken).
 
 Video format for THIS video: {fmt}.
 Topic: pick ONE surprising, well-documented fact from ANY area (history, science, space,
@@ -50,11 +57,11 @@ Rules:
   No greetings, no \"did you know\", no \"in this video\".
 - The last scene ends with a punchy line OR a short question that invites an opinion in the comments
   (for example \"Would you have guessed that?\"). No \"subscribe\", no \"like\".
-- Exactly 13 scenes. Each narration is 10-18 words (one or two short sentences). Total 170-210 words.
-- Structure it like a mini documentary, not a list of facts: (1) hook, (2) who/where/when in one clear
-  sentence, (3-5) how it started and the concrete details, (6-8) the escalation or surprising turn,
-  (9-10) WHY it happened: explain the real cause or mechanism in plain words, (11) what happened next or
-  what it changed, (12) the most striking final detail, (13) a short question that invites comments.
+- Exactly {scenes} scenes. Each narration is 10-18 words (one or two short sentences). Total {words} words.
+- Structure it like a mini documentary, not a list of facts: hook; who/where/when in one clear sentence;
+  how it started with concrete details; the escalation or surprising turn; WHY it happened (the real cause or
+  mechanism in plain words); what happened next or what it changed; the most striking final detail; and a
+  short closing question that invites comments. Spread these beats across your scenes.
   Explain the reasons behind things (because..., which meant..., so...), do not just state facts.
 - No filler: never pad with adverbs like 'silently', 'quietly', 'remarkably', 'astonishing', 'incredibly'.
   Every sentence must carry a concrete fact or a clear step of the explanation.
@@ -81,10 +88,11 @@ Rules:
   names or places (use 'volcano eruption', not 'Mount Vesuvius 79 AD').
 - Each scene also has footage_query_2: a DIFFERENT 1-3 word stock-video search for the same scene, using other
   common words (if footage_query is 'ship ocean', this could be 'sailing boat sea').
-- Each scene also has a photo_query: 2-4 plain words naming a REAL, photographable thing that appears in
-  that scene (a place, animal, object, building, artefact, spacecraft, person long dead), such as
-  'Mariana Trench', 'Viking helmet museum', 'Great Pyramid Giza', 'magnetron'. Use an empty string \"\" for
-  abstract scenes, comparisons, hypotheticals, anything that cannot be photographed. Never name a living person.
+- Each scene also has a photo_query: the MOST SPECIFIC real, photographable thing that the narration of that
+  scene names, 2-5 words, exactly as it would be titled on Wikipedia/Wikimedia Commons: for example
+  'Mary Celeste ship', 'Armillaria ostoyae', 'Emu War Australia', 'Great Pyramid of Giza', 'magnetron',
+  'Tunguska event forest'. Give one for as many scenes as you can (at least half of them). Use "" only when
+  nothing real can be photographed (comparisons, hypotheticals, abstract ideas). Never name a living person.
 {hint}
 Return ONLY this JSON:
 {{"topic": "short topic label",
@@ -183,8 +191,8 @@ def _json_from(text):
 
 def _validate(d):
     scenes = d.get("scenes")
-    if not isinstance(scenes, list) or not 10 <= len(scenes) <= 16:
-        raise ValueError("need 10-16 scenes")
+    if not isinstance(scenes, list) or not 7 <= len(scenes) <= 16:
+        raise ValueError("need 7-16 scenes")
     for s in scenes:
         if not str(s.get("narration", "")).strip() or not str(s.get("image_prompt", "")).strip():
             raise ValueError("scene missing narration or image_prompt")
@@ -194,8 +202,8 @@ def _validate(d):
         s["footage_query_2"] = str(s.get("footage_query_2") or "").strip()[:50]
         s["image_prompt_2"] = str(s.get("image_prompt_2") or "").strip() or s["image_prompt"] + ", extreme close-up detail"
     words = sum(len(s["narration"].split()) for s in scenes)
-    if not 140 <= words <= 250:
-        raise ValueError(f"narration is {words} words, need 140-250")
+    if not 85 <= words <= 250:
+        raise ValueError(f"narration is {words} words, need 85-250")
     d["title"] = str(d.get("title", "")).strip()[:90] or "Did you know this?"
     d["description"] = str(d.get("description", "")).strip()
     d["topic"] = str(d.get("topic", d["title"])).strip()
@@ -205,7 +213,10 @@ def _validate(d):
 
 def generate_script(recent_topics, hint=""):
     recent = "\n".join(f"- {t}" for t in recent_topics[-60:]) or "- (none yet)"
-    prompt = PROMPT.format(recent=recent, hint=(hint + "\n") if hint else "", fmt=random.choice(FORMATS))
+    name, nscenes, nwords, nsecs, _w = random.choices(LENGTHS, weights=[x[4] for x in LENGTHS])[0]
+    print(f"[script] target length: {name} ({nsecs}s, {nscenes} scenes)")
+    prompt = PROMPT.format(recent=recent, hint=(hint + "\n") if hint else "", fmt=random.choice(FORMATS),
+                           scenes=nscenes, words=nwords, secs=nsecs)
     err = None
     for _ in range(3):
         model, text = _chat(

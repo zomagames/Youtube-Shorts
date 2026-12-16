@@ -97,7 +97,7 @@ def make_short(hist):
         if total > MAX_SECONDS or total < MIN_SECONDS:
             print("[length] outside the allowed range, rewriting")
             hint = "The last script was too long." if total > MAX_SECONDS else "The last script was too short."
-            hint += " Aim for about 190 words in total."
+            hint += " Aim for the word count requested."
             topics.append(script["topic"])
             continue
 
@@ -106,8 +106,18 @@ def make_short(hist):
         print("--- images")
         used_photos, credits, used_clips = set(), [], set()
         for i, s in enumerate(script["scenes"]):
+            shots = []
             img = WORK / f"scene{i}.jpg"
-            credit = None
+            if s.get("photo_query"):          # a real picture of the exact thing the narrator names
+                try:
+                    credit = stock.find_photo(s["photo_query"], img, used_photos)
+                except Exception as e:
+                    credit = None
+                    print(f"[photo] skipped: {str(e)[:150]}", flush=True)
+                if credit:
+                    shots.append(("photo", img))
+                    scenes[i]["credit"] = credit
+                    credits.append(credit)
             clip = WORK / f"footage{i}.mp4"
             try:
                 fcredit = footage.find_clip(s.get("footage_query") or s.get("photo_query") or " ".join(script["topic"].split()[:2]), clip, used_clips, alt=s.get("footage_query_2", ""), context=s.get("narration", ""))
@@ -115,29 +125,19 @@ def make_short(hist):
                 fcredit = None
                 print(f"[footage] skipped: {str(e)[:150]}", flush=True)
             if fcredit:
-                scenes[i]["footage"] = clip
+                shots.append(("clip", clip))
                 credits.append(fcredit)
-                print(f"[image {i + 1}/{len(scenes)}] via real footage", flush=True)
-                continue
-            if s.get("photo_query") and os.environ.get("USE_PHOTOS"):   # real photos only when asked: they break the 3D look
+            if not shots:                      # nothing real found: two AI shots
+                images.make_image(s["image_prompt"], img, seed=1000 * attempt + i)
+                shots.append(("ai", img))
+                img2 = WORK / f"scene{i}b.jpg"
                 try:
-                    credit = stock.find_photo(s["photo_query"], img, used_photos)
+                    images.make_image(s.get("image_prompt_2") or s["image_prompt"], img2, seed=1000 * attempt + i + 500)
+                    shots.append(("ai", img2))
                 except Exception as e:
-                    print(f"[photo] skipped: {str(e)[:150]}", flush=True)
-            if credit:
-                provider = "real photo"
-                scenes[i]["credit"] = credit
-                credits.append(credit)
-            else:
-                provider = images.make_image(s["image_prompt"], img, seed=1000 * attempt + i)
-            scenes[i]["image"] = img
-            img2 = WORK / f"scene{i}b.jpg"
-            try:
-                images.make_image(s.get("image_prompt_2") or s["image_prompt"], img2, seed=1000 * attempt + i + 500)
-                scenes[i]["images"] = [img, img2]
-            except Exception as e:
-                print(f"[image {i + 1}b] skipped: {str(e)[:120]}", flush=True)
-            print(f"[image {i + 1}/{len(scenes)}] via {provider}")
+                    print(f"[image {i + 1}b] skipped: {str(e)[:120]}", flush=True)
+            scenes[i]["shots"] = shots
+            print(f"[scene {i + 1}/{len(scenes)}] shots: {[k for k, _ in shots]}", flush=True)
 
         print("--- video")
         dur = video.build_video(scenes, WORK, OUT, MUSIC)
@@ -176,7 +176,7 @@ def prepare():
             total += dur + 0.3
         print(f"[voice] {total:.1f}s of narration")
         if total > MAX_SECONDS or total < MIN_SECONDS:
-            hint = "The last script was too " + ("long." if total > MAX_SECONDS else "short.") + " Aim for about 190 words in total."
+            hint = "The last script was too " + ("long." if total > MAX_SECONDS else "short.") + " Aim for the word count requested."
             topics.append(script["topic"])
             continue
         print("--- images")

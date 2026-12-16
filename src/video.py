@@ -1,5 +1,6 @@
 """Turns scene images + voice + word timings into one 1080x1920 Short with ffmpeg."""
 import math
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -115,7 +116,26 @@ def build_video(scenes, work, out, music=None, bg_video=None):
              "-ar", "44100", "-ac", "2", str(wav)])
         d = duration(wav)
         clip = work / f"clip{i}.mp4"
-        if s.get("footage"):   # real footage: loop/trim to the scene length, fill the 9:16 frame, same grade
+        if s.get("shots"):     # several shots per scene: real photo, stock footage clip, AI image...
+            parts = []
+            n = len(s["shots"])
+            for k, (kind, src) in enumerate(s["shots"]):
+                part = work / f"clip{i}_{k}.mp4"
+                dd = d / n
+                if kind == "clip":
+                    run(["ffmpeg", "-y", "-stream_loop", "-1", "-i", str(src), "-t", f"{dd:.3f}",
+                         "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},{GRADE},format=yuv420p",
+                         "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", str(part)])
+                else:
+                    _clip(src, dd, motions[(i * 2 + k) % len(motions)], part)
+                parts.append(part)
+            if n == 1:
+                shutil.copy(parts[0], clip)
+            else:
+                (work / f"parts{i}.txt").write_text("".join(f"file '{p}'\n" for p in parts))
+                run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(work / f"parts{i}.txt"),
+                     "-c", "copy", str(clip)])
+        elif s.get("footage"):   # real footage: loop/trim to the scene length, fill the 9:16 frame, same grade
             run(["ffmpeg", "-y", "-stream_loop", "-1", "-i", str(s["footage"]), "-t", f"{d:.3f}",
                  "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},{GRADE},format=yuv420p",
                  "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", str(clip)])
