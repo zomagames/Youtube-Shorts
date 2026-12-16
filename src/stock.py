@@ -10,7 +10,7 @@ BAD_WORDS = ("logo", "diagram", "map of", "map-", "chart", "screenshot", "poster
              "coat of arms", "flag", "emblem", "seal of", "banner", "scan", "text", "table", "graph", "infographic", "drawing")
 GENERIC = {"view", "photo", "aerial", "close", "up", "from", "of", "the", "a", "an", "in", "on", "at", "and",
            "satellite", "space", "picture", "image", "old", "vintage", "historic", "closeup"}
-MIN_H = 1100          # tall enough for a sharp 9:16 crop
+MIN_H = 480           # photos are shown whole on a blurred background, so modest sizes are fine
 
 
 def _tags(s):
@@ -32,8 +32,9 @@ def _relevant(query, p, info):
     toks = [t.lower() for t in re.findall(r"[A-Za-z]{3,}", query) if t.lower() not in GENERIC]
     if len(toks) < 2:        # one-word queries are ambiguous ('Muleta' gave a waterfall and a person): skip, use footage instead
         return False
+    need = max(2, -(-len(toks) * 6 // 10))     # at least 60% of the distinctive words (and never fewer than 2)
     hay = " ".join([p.get("title", ""), _meta(info, "ImageDescription"), _meta(info, "Categories")]).lower()
-    return all(t.rstrip("s") in hay for t in toks)
+    return sum(t.rstrip("s") in hay for t in toks) >= need
 
 
 def _search(query):
@@ -72,7 +73,7 @@ def find_photo(query, path, used):
                 continue
             if not _relevant(q, p, info):
                 continue
-            if info.get("height", 0) < MIN_H or info.get("width", 0) < 700:
+            if info.get("height", 0) < MIN_H or info.get("width", 0) < 640:
                 continue
             nonfree = _meta(info, "NonFree").lower() == "true" or "fair use" in _meta(info, "LicenseShortName").lower()
             if nonfree:

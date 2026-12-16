@@ -53,6 +53,14 @@ def _zoompan(kind, n):
 GRADE = "eq=contrast=1.08:saturation=1.18:brightness=0.01,vignette=PI/5,noise=alls=5:allf=t"
 
 
+def _compose_photo(src, out):
+    """Show a real photo whole (never cropped away) over a blurred, enlarged copy of itself, like documentary shorts do."""
+    run(["ffmpeg", "-y", "-i", str(src), "-filter_complex",
+         f"[0:v]split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=40:6,eq=brightness=-0.12[bg];"
+         f"[b]scale={W - 60}:{H - 700}:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2",
+         "-frames:v", "1", "-q:v", "2", str(out)])
+
+
 def _clip(image, dur, kind, out):
     n = max(int(math.ceil(dur * FPS)), 2)
     # zoompan rounds to whole pixels, which makes the picture wobble. Drawing it at 2x size and then
@@ -127,6 +135,10 @@ def build_video(scenes, work, out, music=None, bg_video=None):
                          "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},{GRADE},format=yuv420p",
                          "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", str(part)])
                 else:
+                    if kind == "photo":
+                        comp = work / f"photo{i}_{k}.jpg"
+                        _compose_photo(src, comp)
+                        src = comp
                     _clip(src, dd, motions[(i * 2 + k) % len(motions)], part)
                 parts.append(part)
             if n == 1:
