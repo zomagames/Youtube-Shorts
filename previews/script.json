@@ -1,78 +1,103 @@
 {
-  "topic": "Great Molasses Flood",
-  "title": "Boston Drowned in a Molasses Wave",
-  "description": "In 1919 a massive tank burst, sending a deadly wave of molasses through Boston's streets, killing 21 and reshaping safety laws.",
+  "topic": "Great Wall space visibility myth",
+  "title": "The Great Wall Is Invisible From Space",
+  "description": "Everyone thinks the Great Wall is the only man-made object visible from space. Astronauts and photos prove it's a myth that started decades before spaceflight.",
   "tags": [
+    "Great Wall",
+    "space myth",
+    "astronauts",
+    "China",
     "history",
-    "boston",
-    "molasses",
-    "disaster",
-    "true story",
-    "weird facts"
+    "science",
+    "debunked"
   ],
   "scenes": [
     {
-      "narration": "A massive wave of sticky molasses suddenly drowned a Boston street instantly.",
-      "image_prompt": "A huge dark brown wave of molasses crashing over a cobblestone street in Boston, low angle view",
-      "image_prompt_2": "Close-up of thick molasses swirling around a streetlamp",
-      "footage_query": "molasses spill",
-      "footage_query_2": "sticky liquid wave",
-      "photo_query": "Great Molasses Flood"
+      "narration": "Can you really see the Great Wall from space with your naked eyes?",
+      "image_prompt": "the Great Wall of China winding across mountains, viewed from low Earth orbit, curved Earth horizon visible, photorealistic 3D render",
+      "image_prompt_2": "extreme close-up of the Great Wall bricks and watchtower, rough stone texture, morning light, 3D render",
+      "footage_query": "Great Wall China aerial",
+      "footage_query_2": "Great Wall mountains landscape",
+      "photo_query": "Great Wall of China"
     },
     {
-      "narration": "In 1919, a massive steel storage tank burst in Boston's North End.",
-      "image_prompt": "A towering steel storage tank with riveted seams standing in a snowy Boston harbor, wide shot",
-      "image_prompt_2": "Extreme close-up of tank rivets and rust",
-      "footage_query": "steel tank industrial",
-      "footage_query_2": "large metal container",
-      "photo_query": "Purity Distilling Company tank"
+      "narration": "Astronauts have searched for the Great Wall from orbit since the 1960s.",
+      "image_prompt": "astronaut in white spacesuit looking through round window of space station, Earth below with clouds, 3D render",
+      "image_prompt_2": "close-up of astronaut helmet visor reflecting Earth curvature, space station interior blurred, 3D render",
+      "footage_query": "astronaut space station window",
+      "footage_query_2": "astronaut looking out window",
+      "photo_query": "International Space Station cupola"
     },
     {
-      "narration": "The tank stored two million gallons, warmed by sun, then cracked open violently.",
-      "image_prompt": "Sunlight heating the metal tank, visible heat shimmer, midday sky, side view",
-      "image_prompt_2": "Thermal camera view showing hot spots on tank surface",
-      "footage_query": "tank heating sun",
-      "footage_query_2": "sunlight on metal",
-      "photo_query": "molasses storage tank"
+      "narration": "The myth started in 1932, decades before any human reached space.",
+      "image_prompt": "vintage 1930s newspaper cartoon showing Great Wall from space, retro art style, yellowed paper texture, 3D render",
+      "image_prompt_2": "close-up of vintage cartoon panel showing tiny wall visible from moon, halftone print dots visible, 3D render",
+      "footage_query": "old newspaper cartoon",
+      "footage_query_2": "vintage magazine illustration",
+      "photo_query": "Ripley's Believe It or Not 1932"
     },
     {
-      "narration": "A fifteen-foot wave surged at thirty-five miles per hour, crushing everything in its path.",
-      "image_prompt": "Fifteen-foot molasses wave smashing brick buildings, debris flying, dynamic perspective",
-      "image_prompt_2": "Top-down view of wave spreading across neighborhood",
-      "footage_query": "flood wave destruction",
-      "footage_query_2": "building collapse",
-      "photo_query": "molasses flood damage Boston"
+      "narration": "A Ripley's Believe It or Not cartoon first claimed it was visible.",
+      "image_prompt": "artist drawing cartoon at desk, Great Wall sketch on paper, 1930s office setting, 3D render",
+      "image_prompt_2": "close-up of hand drawing the Great Wall with fountain pen, ink bottle nearby, 3D render",
+      "footage_query": "artist drawing cartoon",
+      "footage_query_2": "vintage illustration process",
+      "photo_query": "Robert Ripley cartoonist"
     },
     {
-      "narration": "Poor rivets and thin steel failed under pressure from sudden temperature rise overnight.",
-      "image_prompt": "Microscopic view of steel rivets snapping under stress, dramatic lighting",
-      "image_prompt_2": "Cross-section of tank wall showing thin steel",
-      "footage_query": "metal rivets closeup",
-      "footage_query_2": "steel failure",
-      "photo_query": "steel tank rivets"
+      "narration": "From low orbit, the wall is too narrow and follows natural terrain.",
+      "image_prompt": "Great Wall from directly above at 400 km altitude, thin brown line following ridges, vast mountainous landscape, 3D render",
+      "image_prompt_2": "side view showing Great Wall width compared to mountain ridge, scale comparison, 3D render",
+      "footage_query": "Great Wall aerial view",
+      "footage_query_2": "mountain ridge aerial",
+      "photo_query": "Great Wall of China satellite view"
     },
     {
-      "narration": "Twenty-one people died, one hundred fifty injured, and cleanup lasted several weeks.",
-      "image_prompt": "Rescue workers in period uniforms pulling survivors from sticky rubble, wide street view",
-      "image_prompt_2": "Close-up of a hand covered in molasses",
-      "footage_query": "emergency rescue",
-      "footage_query_2": "cleanup crew",
-      "photo_query": "Boston molasses flood victims"
+      "narration": "Its materials match the surrounding soil color, making it nearly invisible.",
+      "image_prompt": "close-up of Great Wall bricks and rammed earth, same beige color as surrounding soil, 3D render",
+      "image_prompt_2": "wide shot of wall blending into hillside, camouflaged by matching earth tones, 3D render",
+      "footage_query": "Great Wall bricks texture",
+      "footage_query_2": "mountain soil texture",
+      "photo_query": "Great Wall construction materials"
     },
     {
-      "narration": "The sweet smell lingered for months, reminding residents of the disaster daily.",
-      "image_prompt": "Thick molasses residue coating streets, sunrise light, lingering vapor",
-      "image_prompt_2": "Macro shot of molasses crystals on pavement",
-      "footage_query": "sweet smell air",
-      "footage_query_2": "air sniffing",
-      "photo_query": "molasses residue Boston"
+      "narration": "Even with perfect conditions, astronauts need zoom cameras to spot it.",
+      "image_prompt": "telephoto camera lens pointing at Earth from space station, Great Wall barely visible on screen, 3D render",
+      "image_prompt_2": "close-up of camera sensor showing zoomed-in Great Wall segment, pixelated but detectable, 3D render",
+      "footage_query": "space camera zoom Earth",
+      "footage_query_2": "satellite camera lens",
+      "photo_query": "ISS camera equipment"
     },
     {
-      "narration": "Would you have expected molasses to be that deadly in a city?",
-      "image_prompt": "A glowing question mark floating over a city skyline at dusk",
-      "image_prompt_2": "Silhouette of a person looking up at the question mark",
-      "footage_query": "question mark",
-      "footage_query_2": "thought bubble",
+      "narration": "Chinese astronaut Yang Liwei confirmed he could not see it in 2003.",
+      "image_prompt": "Chinese astronaut in Shenzhou capsule, looking thoughtful, Earth visible through window, 3D render",
+      "image_prompt_2": "close-up of Shenzhou capsule interior, control panels, small window showing Earth curve, 3D render",
+      "footage_query": "astronaut in capsule",
+      "footage_query_2": "spacecraft interior window",
+      "photo_query": "Shenzhou 5 capsule"
+    },
+    {
+      "narration": "NASA photos reveal the wall only with zoom lenses and ideal lighting.",
+      "image_prompt": "NASA satellite image of Great Wall segment, enhanced contrast shows thin line, mountainous terrain, 3D render",
+      "image_prompt_2": "split screen: naked-eye view vs zoomed satellite view of same wall section, 3D render",
+      "footage_query": "satellite image Earth",
+      "footage_query_2": "NASA Earth observation",
+      "photo_query": "Great Wall NASA satellite photo"
+    },
+    {
+      "narration": "The wall is impressive on Earth, but disappears completely from space.",
+      "image_prompt": "tourists walking on Great Wall at Badaling section, massive stone structure, watchtowers, blue sky, 3D render",
+      "image_prompt_2": "low angle view looking up at Great Wall watchtower, imposing scale, ancient bricks, 3D render",
+      "footage_query": "Great Wall tourists walking",
+      "footage_query_2": "Great Wall watchtower",
+      "photo_query": "Great Wall Badaling section"
+    },
+    {
+      "narration": "What other space myths have you believed for years without ever checking them?",
+      "image_prompt": "person scrolling phone at night, space myth graphics floating around head, curious expression, 3D render",
+      "image_prompt_2": "close-up of phone screen showing space fact-check article, thumb hovering, 3D render",
+      "footage_query": "person phone night",
+      "footage_query_2": "scrolling smartphone",
       "photo_query": ""
     }
   ]
