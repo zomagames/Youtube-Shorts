@@ -1,120 +1,128 @@
 {
-  "topic": "Mpemba Effect",
-  "title": "Hot Water Freezes Faster Than Cold",
-  "description": "The Mpemba effect shows hot water can freeze faster than cold, but scientists still debate why.",
+  "topic": "Bulls and red cape myth",
+  "title": "Bulls Don't Hate Red, They Hate Motion",
+  "description": "The common belief that bulls charge because of the red cape is false; they react to movement, not color.",
   "tags": [
-    "science",
-    "physics",
-    "Mpemba effect",
-    "mystery",
-    "thermodynamics",
-    "ice",
-    "experiment"
+    "myth busting",
+    "bullfighting",
+    "animal vision",
+    "science facts",
+    "color blindness",
+    "matador",
+    "tradition"
   ],
   "scenes": [
     {
-      "narration": "Hot water can actually freeze faster than cold water under very specific conditions.",
-      "image_prompt": "Two identical glass cups side by side, one with steaming hot water, one with cold water, both placed in a freezer, frost forming faster on hot cup, macro photography style",
-      "image_prompt_2": "Extreme close-up of ice crystals forming rapidly on the surface of hot water, intricate dendritic patterns, high magnification",
-      "footage_query": "water freezing ice",
-      "footage_query_2": "ice crystals forming",
-      "photo_query": "ice crystals macro"
+      "narration": "Why do bulls charge at a bright red cape today?",
+      "image_prompt": "A muscular brown bull standing in a sunlit sand arena, eyes fixed on a vivid red muleta held by an unseen matador, low angle view",
+      "image_prompt_2": "Extreme close-up of the bull's eye reflecting the red cape, shallow depth of field",
+      "footage_query": "bull arena",
+      "footage_query_2": "bullfight sand",
+      "photo_query": "Muleta"
     },
     {
-      "narration": "Tanzanian student Erasto Mpemba first documented this strange effect back in 1963.",
-      "image_prompt": "Young African student in 1960s school uniform standing beside a vintage refrigerator, holding two metal ice cream containers, curious expression, classroom setting",
-      "image_prompt_2": "Close-up of student's hands placing hot and cold containers into freezer compartment, period-accurate details",
-      "footage_query": "student classroom 1960s",
-      "footage_query_2": "vintage refrigerator",
-      "photo_query": "Erasto Mpemba"
+      "narration": "In Spanish bullfights, matadors wave a bright red cape to provoke the animal.",
+      "image_prompt": "Silhouetted matador in traditional suit, raising a bright red muleta high in a dusty arena, wide shot",
+      "image_prompt_2": "Close-up of the muleta fabric fluttering, texture visible",
+      "footage_query": "matador cape",
+      "footage_query_2": "bullfight performance",
+      "photo_query": "Bullfighting"
     },
     {
-      "narration": "He watched his hot ice cream mixture freeze solid before the cold batch.",
-      "image_prompt": "Two metal ice cream canisters side by side in freezer, one steaming from hot mixture, frost advancing faster on hot canister, dramatic lighting",
-      "image_prompt_2": "Cross-section view showing ice forming from outside inward on hot canister while cold canister remains liquid",
-      "footage_query": "ice cream making",
-      "footage_query_2": "freezing liquid",
-      "photo_query": "ice cream canister vintage"
+      "narration": "The cape's vivid color became linked in the crowd's mind to the animal's rage.",
+      "image_prompt": "Crowd of shadowy spectators in a circular arena, focus on a single red cape swirling, dramatic lighting",
+      "image_prompt_2": "Wide panoramic view of arena with cape a bright spot",
+      "footage_query": "crowd arena",
+      "footage_query_2": "spectators cheering",
+      "photo_query": "Muleta"
     },
     {
-      "narration": "His teachers laughed at him until a visiting physics professor tested it himself.",
-      "image_prompt": "1960s physics classroom, professor in suit examining two containers with thermometer, students watching skeptically, chalkboard equations behind",
-      "image_prompt_2": "Low angle shot of professor's focused face over thermometer reading, containers blurred in foreground",
-      "footage_query": "professor experiment classroom",
-      "footage_query_2": "scientist measuring temperature",
-      "photo_query": "Denis Osborne physicist"
+      "narration": "But scientists discovered bulls cannot see red because they lack the necessary cone cells.",
+      "image_prompt": "Laboratory microscope view showing cattle retina cross-section, missing red-sensitive cone cells, scientific illustration style",
+      "image_prompt_2": "Close-up of cone cell diagram with red channel highlighted as absent",
+      "footage_query": "microscope retina",
+      "footage_query_2": "science lab",
+      "photo_query": "Cone cell"
     },
     {
-      "narration": "Professor Denis Osborne ran careful experiments and proved the phenomenon was genuinely real.",
-      "image_prompt": "Laboratory notebook open with handwritten data tables and graph showing freezing time curves crossing, pen resting on page, scientific equipment background",
-      "image_prompt_2": "Extreme close-up of graph lines crossing, hot water curve dropping below cold water curve, ink details visible",
-      "footage_query": "scientist writing notes",
-      "footage_query_2": "laboratory equipment",
-      "photo_query": "scientific notebook data"
+      "narration": "Bulls are color‑blind to red, perceiving only blues and yellows in their vision every day.",
+      "image_prompt": "First-person view through a bull's eyes, landscape rendered in muted blues and yellows, no red tones",
+      "image_prompt_2": "Split screen comparing human color vision vs bull dichromatic vision",
+      "footage_query": "animal vision simulation",
+      "footage_query_2": "color blindness test",
+      "photo_query": "Cattle"
     },
     {
-      "narration": "Aristotle and Francis Bacon had both noted the same puzzling observation centuries before.",
-      "image_prompt": "Ancient Greek scroll and 17th century manuscript side by side, both showing handwritten notes about hot water freezing, quill and stylus nearby",
-      "image_prompt_2": "Close-up of aged parchment text with Latin and Greek passages highlighted, candlelight illumination",
-      "footage_query": "ancient manuscript writing",
-      "footage_query_2": "old book pages turning",
-      "photo_query": "Aristotle manuscript"
+      "narration": "They react to the cape's swift movement, not its hue, which triggers the charge.",
+      "image_prompt": "Red muleta snapping sharply in the air, bull mid-charge with dust kicking up, dynamic motion blur",
+      "image_prompt_2": "Low angle close-up of bull's hooves pounding sand as cape whips",
+      "footage_query": "bull charging",
+      "footage_query_2": "cape waving",
+      "photo_query": "Muleta"
     },
     {
-      "narration": "Modern laboratories confirm the effect exists but results shift with tiny uncontrolled changes.",
-      "image_prompt": "Modern physics lab with multiple identical freezers, each containing paired cups, digital sensors and data loggers connected, researchers monitoring screens",
-      "image_prompt_2": "Wide shot of lab showing row of freezers with varying frost patterns, some hot cups frozen, some cold cups frozen",
-      "footage_query": "modern laboratory experiment",
-      "footage_query_2": "scientists monitoring data",
-      "photo_query": "physics laboratory freezer"
+      "narration": "Early spectators assumed the red fabric itself provoked the beast, creating a lasting myth.",
+      "image_prompt": "Vintage oil painting style scene of 18th-century bullfight, spectators pointing at red cape, dramatic chiaroscuro",
+      "image_prompt_2": "Close-up of painted cape with exaggerated red glow",
+      "footage_query": "historical painting",
+      "footage_query_2": "old artwork",
+      "photo_query": "Bullfighting"
     },
     {
-      "narration": "Two seemingly identical cups can give opposite results from microscopic differences in the water.",
-      "image_prompt": "Two perfectly matched glass beakers on precision scale, microscopic dust particles visible as glowing motes in hot beaker, clean cold beaker, macro lens",
-      "image_prompt_2": "Split screen showing hot beaker frozen solid while cold beaker still liquid, then reverse in second frame",
-      "footage_query": "identical beakers experiment",
-      "footage_query_2": "macro water droplets",
-      "photo_query": "laboratory glassware"
+      "narration": "Researchers tested gray capes and found bulls charged fiercely as with red in tests.",
+      "image_prompt": "Controlled arena test: a gray muleta waved, bull charging identically, scientific observation cameras around",
+      "image_prompt_2": "Side-by-side split of red vs gray cape trials, identical charge paths",
+      "footage_query": "experiment bull",
+      "footage_query_2": "gray cape test",
+      "photo_query": "Muleta"
     },
     {
-      "narration": "Evaporation carries away mass so there is simply less water that must freeze.",
-      "image_prompt": "Side view of two cups with water level lines marked, hot cup showing significantly lower level from steam loss, condensation on freezer walls, measurement scale",
-      "image_prompt_2": "Close-up of water surface with steam rising, thermal camera color palette showing heat escape",
-      "footage_query": "water evaporating steam",
-      "footage_query_2": "water level dropping",
-      "photo_query": "measuring cup water"
+      "narration": "Matadors kept the red cape for tradition and spectacle, not because it influences the bull.",
+      "image_prompt": "Matador in ornate traje de luces, holding red muleta aloft, spotlight on cape, ceremonial pose",
+      "image_prompt_2": "Close-up of embroidered cape fabric, gold trim glinting",
+      "footage_query": "matador costume",
+      "footage_query_2": "traditional bullfight",
+      "photo_query": "Matador"
     },
     {
-      "narration": "Convection currents and supercooling also change how fast ice crystals begin to form.",
-      "image_prompt": "Cross-section animation style showing convection currents in hot water as colored streams, cold water still, ice nuclei forming at different rates",
-      "image_prompt_2": "Microscopic view of supercooled water with sudden ice crystallization wave propagating through liquid",
-      "footage_query": "convection current water",
-      "footage_query_2": "ice crystallization microscopic",
-      "photo_query": "thermal convection water"
+      "narration": "A bull will charge any moving flag, whether red, blue, or plain white cloth.",
+      "image_prompt": "Bull charging a series of flags—red, blue, white—each fluttering in wind, sequential panels",
+      "image_prompt_2": "Wide shot of arena with multiple flags, bull running past each",
+      "footage_query": "bull flag",
+      "footage_query_2": "flag waving",
+      "photo_query": "Flag"
     },
     {
-      "narration": "This mystery forced physicists to rethink how non-equilibrium systems actually behave in nature.",
-      "image_prompt": "Physicist at whiteboard with complex equations and phase diagrams, arrows showing non-equilibrium paths, students in background, modern institute setting",
-      "image_prompt_2": "Close-up of whiteboard showing free energy landscape diagram with multiple valleys and paths, chalk dust floating",
-      "footage_query": "physicist whiteboard equations",
-      "footage_query_2": "scientist explaining theory",
-      "photo_query": "physics whiteboard"
+      "narration": "The myth persists because red looks dramatic on camera and fits the cultural narrative.",
+      "image_prompt": "Television camera pointed at bright red muleta in arena, screen showing vivid color, cinematic lighting",
+      "image_prompt_2": "Close-up of camera lens reflecting red cape",
+      "footage_query": "camera filming",
+      "footage_query_2": "tv broadcast",
+      "photo_query": "Myth"
     },
     {
-      "narration": "A few microscopic scratches or dust particles can completely reverse which sample freezes first.",
-      "image_prompt": "Extreme macro of glass surface showing microscopic scratches and pits, water molecules arranging differently on each, atomic force microscopy visualization style",
-      "image_prompt_2": "Two nearly identical surfaces side by side, one with single nanoscale defect triggering ice nucleation, the other smooth and supercooled",
-      "footage_query": "microscopic surface defects",
-      "footage_query_2": "ice nucleation site",
-      "photo_query": "atomic force microscopy"
+      "narration": "We often trust vivid stories over simple biology, letting spectacle replace scientific fact.",
+      "image_prompt": "Open storybook with dramatic bullfight illustration beside a biology textbook showing cattle eye anatomy, contrast lighting",
+      "image_prompt_2": "Close-up of textbook page with cone cell diagram",
+      "footage_query": "book pages",
+      "footage_query_2": "science textbook",
+      "photo_query": "Biology"
     },
     {
-      "narration": "Have you ever watched hot water turn to ice before cold water does?",
-      "image_prompt": "Kitchen scene with person pulling two ice trays from freezer, one from hot water tap, one from cold, steam rising, surprised expression, morning light",
-      "image_prompt_2": "Close-up of ice cubes from hot water tray clearer and harder, cold water tray cloudy and cracked, comparison shot",
-      "footage_query": "ice trays freezer",
-      "footage_query_2": "kitchen experiment home",
-      "photo_query": "ice cube tray"
+      "narration": "Next time you watch a bullfight, notice the motion, not the shade of the cape.",
+      "image_prompt": "Viewer's perspective from stands, cape a blur of motion, bull reacting, focus on movement lines",
+      "image_prompt_2": "Slow-motion replay of cape whip, motion trails highlighted",
+      "footage_query": "slow motion cape",
+      "footage_query_2": "bullfight replay",
+      "photo_query": "Bullfighting"
+    },
+    {
+      "narration": "Would you have guessed the cape's color makes no difference to the bull?",
+      "image_prompt": "Red muleta floating in dark space, a large glowing question mark hovering above, minimalist 3D",
+      "image_prompt_2": "Close-up of question mark reflecting cape colors",
+      "footage_query": "question mark animation",
+      "footage_query_2": "3d question mark",
+      "photo_query": ""
     }
   ]
 }
