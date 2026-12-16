@@ -7,7 +7,7 @@ import requests
 API = "https://commons.wikimedia.org/w/api.php"
 HEADERS = {"User-Agent": "nexxocaps-shorts/1.0 (https://github.com/zomagames/Youtube-Shorts; educational shorts bot)"}
 BAD_WORDS = ("logo", "diagram", "map of", "map-", "chart", "screenshot", "poster", "flag of", "icon",
-             "coat of arms", "scan", "text", "table", "graph", "infographic", "drawing")
+             "coat of arms", "flag", "emblem", "seal of", "banner", "scan", "text", "table", "graph", "infographic", "drawing")
 GENERIC = {"view", "photo", "aerial", "close", "up", "from", "of", "the", "a", "an", "in", "on", "at", "and",
            "satellite", "space", "picture", "image", "old", "vintage", "historic", "closeup"}
 MIN_H = 1100          # tall enough for a sharp 9:16 crop
@@ -30,8 +30,8 @@ def _credit(info):
 def _relevant(query, p, info):
     """Every distinctive word of the query must appear in the file's title, description or categories."""
     toks = [t.lower() for t in re.findall(r"[A-Za-z]{3,}", query) if t.lower() not in GENERIC]
-    if not toks:
-        return True
+    if len(toks) < 2:        # one-word queries are ambiguous ('Muleta' gave a waterfall and a person): skip, use footage instead
+        return False
     hay = " ".join([p.get("title", ""), _meta(info, "ImageDescription"), _meta(info, "Categories")]).lower()
     return all(t.rstrip("s") in hay for t in toks)
 
