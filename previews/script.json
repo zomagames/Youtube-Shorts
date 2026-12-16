@@ -1,119 +1,120 @@
 {
-  "topic": "Largest living organism",
-  "title": "A Fungus Bigger Than a Blue Whale",
-  "description": "The Armillaria ostoyae in Oregon spans over 2,300 acres and weighs around 600 tons, making it the largest living organism on Earth.",
+  "topic": "Mpemba Effect",
+  "title": "Hot Water Freezes Faster Than Cold",
+  "description": "The Mpemba effect shows hot water can freeze faster than cold, but scientists still debate why.",
   "tags": [
-    "largest organism",
-    "fungus",
-    "Armillaria ostoyae",
-    "nature record",
-    "science facts",
-    "short documentary"
+    "science",
+    "physics",
+    "Mpemba effect",
+    "mystery",
+    "thermodynamics",
+    "ice",
+    "experiment"
   ],
   "scenes": [
     {
-      "narration": "A single organism covers thousands of acres.",
-      "image_prompt": "A massive underground fungal network, white thread-like mycelium spreading through dark soil, viewed from above",
-      "image_prompt_2": "Close-up of white mycelium threads glowing under subtle blue light",
-      "footage_query": "forest floor",
-      "footage_query_2": "underground roots",
-      "photo_query": "Armillaria ostoyae"
+      "narration": "Hot water can actually freeze faster than cold water under very specific conditions.",
+      "image_prompt": "Two identical glass cups side by side, one with steaming hot water, one with cold water, both placed in a freezer, frost forming faster on hot cup, macro photography style",
+      "image_prompt_2": "Extreme close-up of ice crystals forming rapidly on the surface of hot water, intricate dendritic patterns, high magnification",
+      "footage_query": "water freezing ice",
+      "footage_query_2": "ice crystals forming",
+      "photo_query": "ice crystals macro"
     },
     {
-      "narration": "In Oregon's Malheur National Forest, a hidden fungus thrives unseen beneath the ancient trees.",
-      "image_prompt": "Malheur National Forest, dense coniferous trees with misty atmosphere, aerial view",
-      "image_prompt_2": "Ground-level view of forest floor covered in pine needles",
-      "footage_query": "forest trees",
-      "footage_query_2": "misty forest",
-      "photo_query": "Malheur National Forest"
+      "narration": "Tanzanian student Erasto Mpemba first documented this strange effect back in 1963.",
+      "image_prompt": "Young African student in 1960s school uniform standing beside a vintage refrigerator, holding two metal ice cream containers, curious expression, classroom setting",
+      "image_prompt_2": "Close-up of student's hands placing hot and cold containers into freezer compartment, period-accurate details",
+      "footage_query": "student classroom 1960s",
+      "footage_query_2": "vintage refrigerator",
+      "photo_query": "Erasto Mpemba"
     },
     {
-      "narration": "It began as a tiny microscopic spore centuries ago, invisible to the naked eye.",
-      "image_prompt": "A single microscopic fungal spore, translucent sphere, floating in dark soil",
-      "image_prompt_2": "Extreme close-up of spore surface texture",
-      "footage_query": "spore",
-      "footage_query_2": "microscopic particle",
-      "photo_query": "fungal spore"
+      "narration": "He watched his hot ice cream mixture freeze solid before the cold batch.",
+      "image_prompt": "Two metal ice cream canisters side by side in freezer, one steaming from hot mixture, frost advancing faster on hot canister, dramatic lighting",
+      "image_prompt_2": "Cross-section view showing ice forming from outside inward on hot canister while cold canister remains liquid",
+      "footage_query": "ice cream making",
+      "footage_query_2": "freezing liquid",
+      "photo_query": "ice cream canister vintage"
     },
     {
-      "narration": "The spore germinated, sending countless white threads through the deep dark forest soil.",
-      "image_prompt": "White mycelium threads emerging from a spore, spreading through dark soil",
-      "image_prompt_2": "Side view of threads branching like tiny roots",
-      "footage_query": "mycelium growth",
-      "footage_query_2": "fungal threads",
-      "photo_query": "mycelium"
+      "narration": "His teachers laughed at him until a visiting physics professor tested it himself.",
+      "image_prompt": "1960s physics classroom, professor in suit examining two containers with thermometer, students watching skeptically, chalkboard equations behind",
+      "image_prompt_2": "Low angle shot of professor's focused face over thermometer reading, containers blurred in foreground",
+      "footage_query": "professor experiment classroom",
+      "footage_query_2": "scientist measuring temperature",
+      "photo_query": "Denis Osborne physicist"
     },
     {
-      "narration": "Over millennia those threads merged, forming one vast colossal underground network spanning acres.",
-      "image_prompt": "Vast underground network of fused white mycelium forming a continuous web",
-      "image_prompt_2": "Wide aerial view showing network spanning across soil",
-      "footage_query": "underground network",
-      "footage_query_2": "fungal web",
-      "photo_query": "Armillaria ostoyae network"
+      "narration": "Professor Denis Osborne ran careful experiments and proved the phenomenon was genuinely real.",
+      "image_prompt": "Laboratory notebook open with handwritten data tables and graph showing freezing time curves crossing, pen resting on page, scientific equipment background",
+      "image_prompt_2": "Extreme close-up of graph lines crossing, hot water curve dropping below cold water curve, ink details visible",
+      "footage_query": "scientist writing notes",
+      "footage_query_2": "laboratory equipment",
+      "photo_query": "scientific notebook data"
     },
     {
-      "narration": "Today the network stretches across roughly 2,385 acres beneath the forest floor silently quietly.",
-      "image_prompt": "Map overlay showing 2,385 acres of forest with glowing fungal network beneath",
-      "image_prompt_2": "Zoom out to show forest canopy with hidden network below",
-      "footage_query": "forest map",
-      "footage_query_2": "aerial forest",
-      "photo_query": "Malheur National Forest map"
+      "narration": "Aristotle and Francis Bacon had both noted the same puzzling observation centuries before.",
+      "image_prompt": "Ancient Greek scroll and 17th century manuscript side by side, both showing handwritten notes about hot water freezing, quill and stylus nearby",
+      "image_prompt_2": "Close-up of aged parchment text with Latin and Greek passages highlighted, candlelight illumination",
+      "footage_query": "ancient manuscript writing",
+      "footage_query_2": "old book pages turning",
+      "photo_query": "Aristotle manuscript"
     },
     {
-      "narration": "That size makes it the largest ever known living organism on planet Earth today.",
-      "image_prompt": "Comparison illustration: blue whale next to massive fungal network silhouette",
-      "image_prompt_2": "Silhouette of fungus network dwarfing a whale",
-      "footage_query": "blue whale",
-      "footage_query_2": "whale size comparison",
-      "photo_query": "blue whale"
+      "narration": "Modern laboratories confirm the effect exists but results shift with tiny uncontrolled changes.",
+      "image_prompt": "Modern physics lab with multiple identical freezers, each containing paired cups, digital sensors and data loggers connected, researchers monitoring screens",
+      "image_prompt_2": "Wide shot of lab showing row of freezers with varying frost patterns, some hot cups frozen, some cold cups frozen",
+      "footage_query": "modern laboratory experiment",
+      "footage_query_2": "scientists monitoring data",
+      "photo_query": "physics laboratory freezer"
     },
     {
-      "narration": "Estimates put its weight near 600 tons, heavier than a massive fully grown blue whale.",
-      "image_prompt": "Scale graphic showing 600-ton weight, fungus network and whale side by side",
-      "image_prompt_2": "Close-up of weight numbers ticking up",
-      "footage_query": "weight scale",
-      "footage_query_2": "heavy object",
-      "photo_query": "scale weight"
+      "narration": "Two seemingly identical cups can give opposite results from microscopic differences in the water.",
+      "image_prompt": "Two perfectly matched glass beakers on precision scale, microscopic dust particles visible as glowing motes in hot beaker, clean cold beaker, macro lens",
+      "image_prompt_2": "Split screen showing hot beaker frozen solid while cold beaker still liquid, then reverse in second frame",
+      "footage_query": "identical beakers experiment",
+      "footage_query_2": "macro water droplets",
+      "photo_query": "laboratory glassware"
     },
     {
-      "narration": "Its growth is powered by rich decaying wood and tree roots hidden below ground.",
-      "image_prompt": "Decaying logs on forest floor with white fungal threads penetrating wood",
-      "image_prompt_2": "Close-up of wood fibers being broken down",
-      "footage_query": "decaying wood",
-      "footage_query_2": "rotting log",
-      "photo_query": "decaying log"
+      "narration": "Evaporation carries away mass so there is simply less water that must freeze.",
+      "image_prompt": "Side view of two cups with water level lines marked, hot cup showing significantly lower level from steam loss, condensation on freezer walls, measurement scale",
+      "image_prompt_2": "Close-up of water surface with steam rising, thermal camera color palette showing heat escape",
+      "footage_query": "water evaporating steam",
+      "footage_query_2": "water level dropping",
+      "photo_query": "measuring cup water"
     },
     {
-      "narration": "The fungus releases enzymes that dissolve lignin, absorbing the released nutrients for energy quickly.",
-      "image_prompt": "Enzyme molecules attacking lignin chains, stylized molecular animation",
-      "image_prompt_2": "Zoom into chemical reaction showing breakdown",
-      "footage_query": "enzyme animation",
-      "footage_query_2": "molecular reaction",
-      "photo_query": ""
+      "narration": "Convection currents and supercooling also change how fast ice crystals begin to form.",
+      "image_prompt": "Cross-section animation style showing convection currents in hot water as colored streams, cold water still, ice nuclei forming at different rates",
+      "image_prompt_2": "Microscopic view of supercooled water with sudden ice crystallization wave propagating through liquid",
+      "footage_query": "convection current water",
+      "footage_query_2": "ice crystallization microscopic",
+      "photo_query": "thermal convection water"
     },
     {
-      "narration": "Researchers identified the giant in 1998 using groundbreaking advanced DNA fingerprinting techniques in labs.",
-      "image_prompt": "Scientists in a lab analyzing DNA sequences on screens, petri dishes with fungus",
-      "image_prompt_2": "Close-up of DNA sequencer readout",
-      "footage_query": "laboratory DNA",
-      "footage_query_2": "scientist lab",
-      "photo_query": "DNA sequencer"
+      "narration": "This mystery forced physicists to rethink how non-equilibrium systems actually behave in nature.",
+      "image_prompt": "Physicist at whiteboard with complex equations and phase diagrams, arrows showing non-equilibrium paths, students in background, modern institute setting",
+      "image_prompt_2": "Close-up of whiteboard showing free energy landscape diagram with multiple valleys and paths, chalk dust floating",
+      "footage_query": "physicist whiteboard equations",
+      "footage_query_2": "scientist explaining theory",
+      "photo_query": "physics whiteboard"
     },
     {
-      "narration": "A single genetic individual can survive for thousands of years remarkably continuously without dying.",
-      "image_prompt": "Ancient fungal network glowing faintly, timelapse showing centuries passing",
-      "image_prompt_2": "Cross-section showing growth rings like tree rings",
-      "footage_query": "time lapse forest",
-      "footage_query_2": "fungus growth",
-      "photo_query": "Armillaria ostoyae"
+      "narration": "A few microscopic scratches or dust particles can completely reverse which sample freezes first.",
+      "image_prompt": "Extreme macro of glass surface showing microscopic scratches and pits, water molecules arranging differently on each, atomic force microscopy visualization style",
+      "image_prompt_2": "Two nearly identical surfaces side by side, one with single nanoscale defect triggering ice nucleation, the other smooth and supercooled",
+      "footage_query": "microscopic surface defects",
+      "footage_query_2": "ice nucleation site",
+      "photo_query": "atomic force microscopy"
     },
     {
-      "narration": "Could any other organism ever surpass this astonishing natural record ever in the future?",
-      "image_prompt": "Question mark formed by fungal threads on dark background",
-      "image_prompt_2": "Wide shot of forest with faint glowing network, inviting thought",
-      "footage_query": "question mark",
-      "footage_query_2": "forest mystery",
-      "photo_query": ""
+      "narration": "Have you ever watched hot water turn to ice before cold water does?",
+      "image_prompt": "Kitchen scene with person pulling two ice trays from freezer, one from hot water tap, one from cold, steam rising, surprised expression, morning light",
+      "image_prompt_2": "Close-up of ice cubes from hot water tray clearer and harder, cold water tray cloudy and cracked, comparison shot",
+      "footage_query": "ice trays freezer",
+      "footage_query_2": "kitchen experiment home",
+      "photo_query": "ice cube tray"
     }
   ]
 }
