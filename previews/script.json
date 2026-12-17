@@ -1,127 +1,81 @@
 {
-  "topic": "Post-it Note origin",
-  "title": "A Failed Glue Became the World's Sticky Note",
-  "description": "The ubiquitous Post‑it Note began as a laboratory accident when a 3M chemist created a glue that barely stuck. A colleague turned that weak adhesive into a reusable bookmark, launching a global office staple.",
+  "topic": "Great Molasses Flood 1919",
+  "title": "A Tsunami of Molasses Killed 21 People",
+  "description": "In 1919, a massive storage tank burst in Boston, sending a 25-foot wave of molasses through the streets at 35 mph. The sticky disaster killed 21, injured 150, and left the harbor brown for months.",
   "tags": [
-    "Post-it Note",
-    "invention",
-    "3M",
-    "adhesive",
-    "office supplies",
-    "history"
+    "history",
+    "boston",
+    "disaster",
+    "molasses",
+    "1919",
+    "weirdhistory",
+    "trueStory",
+    "shorts"
   ],
   "scenes": [
     {
-      "narration": "A sticky note was born from a failed glue in 1968 at 3M research project.",
-      "image_prompt": "A single yellow sticky note floating in a dark lab, soft lighting, close-up.",
-      "image_prompt_2": "A spilled glue droplet on a polished metal surface, macro view.",
-      "footage_query": "sticky note",
-      "footage_query_2": "glue spill",
-      "photo_query": "Post-it Note"
+      "narration": "A wave of sticky molasses killed twenty-one people in Boston.",
+      "image_prompt": "A massive dark brown wave of molasses crashing through narrow brick streets of 1919 Boston, wooden buildings splintering, horse-drawn wagons overturned, dramatic low angle showing wave height",
+      "image_prompt_2": "Extreme close-up of thick molasses surging over cobblestones, bubbles and debris trapped in the viscous fluid, sunlight catching the amber-brown surface",
+      "footage_query": "flood water street",
+      "footage_query_2": "tsunami wave destruction",
+      "photo_query": "Great Molasses Flood 1919"
     },
     {
-      "narration": "Chemist Spencer Silver invented a weak adhesive while researching aerospace sealants in the lab.",
-      "image_prompt": "A 3M research laboratory bench with beakers and a glowing adhesive sample, wide angle.",
-      "image_prompt_2": "Close-up of a clear viscous liquid in a glass vial, macro.",
-      "footage_query": "laboratory",
-      "footage_query_2": "chemical experiment",
-      "photo_query": "3M"
+      "narration": "January 1919, Boston's North End, a fifty-foot steel tank loomed.",
+      "image_prompt": "Tall cylindrical steel storage tank painted dull gray, fifty feet high and ninety feet wide, standing among brick tenements and railway tracks in Boston North End, wide establishing shot",
+      "image_prompt_2": "Low angle looking up at the riveted steel plates of the massive tank, showing scale against winter sky, frost on metal seams",
+      "footage_query": "industrial tank storage",
+      "footage_query_2": "large metal silo",
+      "photo_query": "Purity Distilling Company tank Boston"
     },
     {
-      "narration": "The glue stuck paper but peeled off cleanly every single time repeatedly without tearing.",
-      "image_prompt": "A sheet of white paper with a corner lifted, showing adhesive residue free, side view.",
-      "image_prompt_2": "Extreme close-up of paper fibers separating from glue, macro.",
-      "footage_query": "paper peel",
-      "footage_query_2": "adhesive test",
-      "photo_query": "Adhesive"
+      "narration": "It burst without warning, unleashing two million gallons into crowded streets.",
+      "image_prompt": "The steel tank splitting open along riveted seams, a violent explosion of dark molasses blasting outward in all directions, metal fragments flying, aerial view showing the sudden release",
+      "image_prompt_2": "Close-up of rivets popping one by one, steel plate tearing, the first surge of molasses erupting like a geyser from the rupture",
+      "footage_query": "tank explosion industrial",
+      "footage_query_2": "structural collapse debris",
+      "photo_query": "Molasses Flood tank rupture"
     },
     {
-      "narration": "Years later, colleague Art Fry needed bookmarks for his church choir rehearsals Sunday.",
-      "image_prompt": "A church choir folder with paper bookmarks sticking out, shallow depth.",
-      "image_prompt_2": "Hand placing a paper strip into a hymn book, close-up.",
-      "footage_query": "choir rehearsal",
-      "footage_query_2": "bookmark",
-      "photo_query": "Bookmark"
+      "narration": "A twenty-five-foot wave surged thirty-five miles per hour, crushing buildings and trains.",
+      "image_prompt": "Twenty-five foot high wall of molasses moving down Commercial Street, smashing a firehouse and pushing a freight train off its tracks, dynamic side view showing destruction",
+      "image_prompt_2": "Ground level perspective of the wave front approaching, twisted metal girders and wooden beams caught in the brown surge, a horse trapped in the flow",
+      "footage_query": "building destruction wave",
+      "footage_query_2": "train derailment accident",
+      "photo_query": "Molasses Flood damage Boston"
     },
     {
-      "narration": "He realized Silver's adhesive could hold paper temporarily without damage or residue ever.",
-      "image_prompt": "A finger pressing a sticky note onto a notebook, then lifting cleanly, slow motion.",
-      "image_prompt_2": "Microscopic view of adhesive spheres contacting paper fibers.",
-      "footage_query": "sticky note",
-      "footage_query_2": "paper lift",
-      "photo_query": "Microsphere"
+      "narration": "Warm weather fermented the molasses, building pressure the poorly built tank couldn't hold.",
+      "image_prompt": "Cross-section view inside the tank showing bubbles rising through dark molasses, temperature gauge reading forty degrees Fahrenheit, carbon dioxide pockets forming at the top, scientific illustration style",
+      "image_prompt_2": "Close-up of defective rivets and thin steel plates, hairline cracks visible, molasses seeping through a seam before the burst",
+      "footage_query": "fermentation bubbles liquid",
+      "footage_query_2": "metal stress test",
+      "photo_query": "Molasses Flood investigation report"
     },
     {
-      "narration": "Fry coated paper strips with the glue, creating reusable sticky notes prototype in 1974.",
-      "image_prompt": "A roll of prototype sticky notes on a lab table, top-down view.",
-      "image_prompt_2": "Close-up of adhesive coating being applied to paper strip.",
-      "footage_query": "prototype",
-      "footage_query_2": "coating machine",
-      "photo_query": "Paper"
+      "narration": "Cleanup took weeks, the harbor ran brown for months, lawsuits lasted years.",
+      "image_prompt": "Firefighters and sailors spraying salt water from hoses onto molasses-covered streets, horse-drawn carts hauling away debris, Boston Harbor water turned dark brown in background, wide harbor view",
+      "image_prompt_2": "Workers in rubber boots scraping hardened molasses from cellar walls with shovels, steam rising from the warm syrup, detailed texture of the cleanup",
+      "footage_query": "disaster cleanup crew",
+      "footage_query_2": "harbor water pollution",
+      "photo_query": "Molasses Flood cleanup Boston"
     },
     {
-      "narration": "3M launched the product nationwide as Post‑it Notes in 1980, changing offices forever globally.",
-      "image_prompt": "Office desk filled with colorful Post‑it Notes, wide shot.",
-      "image_prompt_2": "Stack of Post‑it Note pads in retail packaging, eye level.",
-      "footage_query": "office desk",
-      "footage_query_2": "product launch",
-      "photo_query": "Post-it Note"
+      "narration": "On hot summer days, the neighborhood still smelled sweet molasses decades later.",
+      "image_prompt": "Modern Boston North End street in summer heat, heat shimmer rising from pavement, faint amber residue visible in sidewalk cracks, residents walking dogs, subtle ghost of the past",
+      "image_prompt_2": "Extreme close-up of a cracked cobblestone showing dark sticky residue in the crevices, sunlight making it glisten, macro photography style",
+      "footage_query": "hot summer city street",
+      "footage_query_2": "old neighborhood buildings",
+      "photo_query": "Boston North End today"
     },
     {
-      "narration": "Today billions of notes stick on desks worldwide every single day in offices millions.",
-      "image_prompt": "Global map with tiny sticky notes popping up on cities, isometric view.",
-      "image_prompt_2": "Close-up of a desk covered in notes, shallow focus.",
-      "footage_query": "office notes",
-      "footage_query_2": "world map",
-      "photo_query": "Desk"
-    },
-    {
-      "narration": "The adhesive uses tiny microscopic microspheres that only bond under pressure when pressed firmly.",
-      "image_prompt": "3D animation of microspheres embedding into paper surface under pressure, cross-section.",
-      "image_prompt_2": "Microspheres glowing, separating when pressure released, macro.",
-      "footage_query": "microspheres",
-      "footage_query_2": "pressure test",
-      "photo_query": "Microsphere"
-    },
-    {
-      "narration": "No residue remains because the spheres separate easily after removal, leaving surfaces clean completely.",
-      "image_prompt": "Clean glass surface after sticky note removed, no marks, bright lighting.",
-      "image_prompt_2": "Microscopic view of spheres detaching from surface.",
-      "footage_query": "clean surface",
-      "footage_query_2": "residue test",
-      "photo_query": "Surface"
-    },
-    {
-      "narration": "Initially called Press‑n‑Peel, the name changed to Post‑it for better marketing appeal successful.",
-      "image_prompt": "Vintage Press‑n‑Peel packaging box next to modern Post‑it pad, side by side.",
-      "image_prompt_2": "Close-up of logo transition animation.",
-      "footage_query": "vintage packaging",
-      "footage_query_2": "branding",
-      "photo_query": "Post-it Note"
-    },
-    {
-      "narration": "Office workers adopted them instantly for quick reminders and colorful organization across the world.",
-      "image_prompt": "Busy open-plan office with walls covered in notes, panoramic.",
-      "image_prompt_2": "Hand writing on a sticky note, close-up.",
-      "footage_query": "office workers",
-      "footage_query_2": "sticky note writing",
-      "photo_query": "Office"
-    },
-    {
-      "narration": "Silver and Fry received the National Inventors Hall honor in 2000 for their invention together.",
-      "image_prompt": "Medal of National Inventors Hall of Fame on velvet cushion, dramatic lighting.",
-      "image_prompt_2": "Certificate with names blurred, close-up.",
-      "footage_query": "award ceremony",
-      "footage_query_2": "medal",
-      "photo_query": "National Inventors Hall of Fame"
-    },
-    {
-      "narration": "Would you have guessed a failed glue created this everyday item we rely on today?",
-      "image_prompt": "A single sticky note with a question mark drawn, floating in space, soft glow.",
-      "image_prompt_2": "Extreme close-up of the question mark ink texture.",
-      "footage_query": "question mark",
-      "footage_query_2": "sticky note",
-      "photo_query": "Post-it Note"
+      "narration": "Could a simple storage tank destroy your entire neighborhood?",
+      "image_prompt": "Modern residential street with a large industrial storage tank looming over nearby houses, dramatic scale contrast, evening lighting, ominous silhouette",
+      "image_prompt_2": "Wide aerial view showing multiple tanks near neighborhoods, residential areas directly adjacent to industrial zones, pattern repeating across the city",
+      "footage_query": "industrial tank residential area",
+      "footage_query_2": "neighborhood near factory",
+      "photo_query": ""
     }
   ]
 }
