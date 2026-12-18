@@ -1,80 +1,79 @@
 {
-  "topic": "Great Molasses Flood 1919",
-  "title": "A Tsunami of Molasses Killed 21 People",
-  "description": "In 1919, a massive storage tank burst in Boston, sending a 25-foot wave of molasses through the streets at 35 mph. The sticky disaster killed 21, injured 150, and left the harbor brown for months.",
+  "topic": "Apollo 15 feather hammer experiment",
+  "title": "Feather and Hammer Fall Together on the Moon",
+  "description": "In 1971 Apollo 15 astronauts dropped a feather and a hammer on the Moon, proving they hit the ground at the same time because there is no air resistance.",
   "tags": [
-    "history",
-    "boston",
-    "disaster",
-    "molasses",
-    "1919",
-    "weirdhistory",
-    "trueStory",
-    "shorts"
+    "Moon",
+    "Apollo 15",
+    "Gravity",
+    "Feather Hammer",
+    "Science Experiment",
+    "History",
+    "Space"
   ],
   "scenes": [
     {
-      "narration": "A wave of sticky molasses killed twenty-one people in Boston.",
-      "image_prompt": "A massive dark brown wave of molasses crashing through narrow brick streets of 1919 Boston, wooden buildings splintering, horse-drawn wagons overturned, dramatic low angle showing wave height",
-      "image_prompt_2": "Extreme close-up of thick molasses surging over cobblestones, bubbles and debris trapped in the viscous fluid, sunlight catching the amber-brown surface",
-      "footage_query": "flood water street",
-      "footage_query_2": "tsunami wave destruction",
-      "photo_query": "Great Molasses Flood 1919"
+      "narration": "What happens dropping a feather on the Moon?",
+      "image_prompt": "A single white feather and a metal hammer resting side by side on the gray lunar regolith, low-angle view showing the curvature of the Moon.",
+      "image_prompt_2": "Extreme close-up of the feather's barbs and hammer's head against the fine moondust, top-down perspective.",
+      "footage_query": "feather hammer moon",
+      "footage_query_2": "moon surface rocks",
+      "photo_query": ""
     },
     {
-      "narration": "January 1919, Boston's North End, a fifty-foot steel tank loomed.",
-      "image_prompt": "Tall cylindrical steel storage tank painted dull gray, fifty feet high and ninety feet wide, standing among brick tenements and railway tracks in Boston North End, wide establishing shot",
-      "image_prompt_2": "Low angle looking up at the riveted steel plates of the massive tank, showing scale against winter sky, frost on metal seams",
-      "footage_query": "industrial tank storage",
-      "footage_query_2": "large metal silo",
-      "photo_query": "Purity Distilling Company tank Boston"
+      "narration": "In 1971 Apollo 15 astronauts tested gravity on the lunar surface during their mission.",
+      "image_prompt": "The Apollo 15 lunar module 'Falcon' sitting on the Moon's surface with the Lunar Roving Vehicle nearby, wide panoramic view.",
+      "image_prompt_2": "Close-up of the lunar module's descent stage footpads sinking slightly into the regolith, side angle.",
+      "footage_query": "Apollo 15 moon",
+      "footage_query_2": "lunar rover",
+      "photo_query": "Apollo 15 lunar module Falcon"
     },
     {
-      "narration": "It burst without warning, unleashing two million gallons into crowded streets.",
-      "image_prompt": "The steel tank splitting open along riveted seams, a violent explosion of dark molasses blasting outward in all directions, metal fragments flying, aerial view showing the sudden release",
-      "image_prompt_2": "Close-up of rivets popping one by one, steel plate tearing, the first surge of molasses erupting like a geyser from the rupture",
-      "footage_query": "tank explosion industrial",
-      "footage_query_2": "structural collapse debris",
-      "photo_query": "Molasses Flood tank rupture"
+      "narration": "Commander David Scott held a feather and a hammer for the test.",
+      "image_prompt": "An astronaut's gloved hand in a white EVA suit holding a feather and a hammer, mid-shot with the lunar horizon behind.",
+      "image_prompt_2": "Extreme close-up of the glove's fingertips gripping the feather's shaft and hammer's handle, shallow depth of field.",
+      "footage_query": "astronaut glove feather",
+      "footage_query_2": "space suit hand",
+      "photo_query": "Apollo 15 feather hammer experiment"
     },
     {
-      "narration": "A twenty-five-foot wave surged thirty-five miles per hour, crushing buildings and trains.",
-      "image_prompt": "Twenty-five foot high wall of molasses moving down Commercial Street, smashing a firehouse and pushing a freight train off its tracks, dynamic side view showing destruction",
-      "image_prompt_2": "Ground level perspective of the wave front approaching, twisted metal girders and wooden beams caught in the brown surge, a horse trapped in the flow",
-      "footage_query": "building destruction wave",
-      "footage_query_2": "train derailment accident",
-      "photo_query": "Molasses Flood damage Boston"
+      "narration": "He released both from the same height simultaneously in front of the camera.",
+      "image_prompt": "The feather and hammer released from the gloved hand, captured in slow motion as they begin to fall, side view with lunar landscape.",
+      "image_prompt_2": "Low-angle shot looking up at the falling objects against the black sky, showing equal spacing.",
+      "footage_query": "feather hammer drop",
+      "footage_query_2": "slow motion drop",
+      "photo_query": ""
     },
     {
-      "narration": "Warm weather fermented the molasses, building pressure the poorly built tank couldn't hold.",
-      "image_prompt": "Cross-section view inside the tank showing bubbles rising through dark molasses, temperature gauge reading forty degrees Fahrenheit, carbon dioxide pockets forming at the top, scientific illustration style",
-      "image_prompt_2": "Close-up of defective rivets and thin steel plates, hairline cracks visible, molasses seeping through a seam before the burst",
-      "footage_query": "fermentation bubbles liquid",
-      "footage_query_2": "metal stress test",
-      "photo_query": "Molasses Flood investigation report"
+      "narration": "Without air resistance both objects accelerate equally toward the lunar ground at the same rate.",
+      "image_prompt": "A laboratory vacuum chamber on Earth containing a feather and a hammer falling side by side, bright lighting, front view.",
+      "image_prompt_2": "Close-up inside the chamber showing the feather's barbs and hammer's surface as they descend together.",
+      "footage_query": "vacuum chamber feather",
+      "footage_query_2": "vacuum tube",
+      "photo_query": ""
     },
     {
-      "narration": "Cleanup took weeks, the harbor ran brown for months, lawsuits lasted years.",
-      "image_prompt": "Firefighters and sailors spraying salt water from hoses onto molasses-covered streets, horse-drawn carts hauling away debris, Boston Harbor water turned dark brown in background, wide harbor view",
-      "image_prompt_2": "Workers in rubber boots scraping hardened molasses from cellar walls with shovels, steam rising from the warm syrup, detailed texture of the cleanup",
-      "footage_query": "disaster cleanup crew",
-      "footage_query_2": "harbor water pollution",
-      "photo_query": "Molasses Flood cleanup Boston"
+      "narration": "The feather and hammer hit the ground at the exact same moment.",
+      "image_prompt": "Both objects striking the fine lunar dust simultaneously, creating twin puffs, low-angle close-up.",
+      "image_prompt_2": "Wide shot of the landing site showing the two impact marks side by side on the regolith.",
+      "footage_query": "moon dust impact",
+      "footage_query_2": "lunar landing dust",
+      "photo_query": "Apollo 15 feather hammer landing"
     },
     {
-      "narration": "On hot summer days, the neighborhood still smelled sweet molasses decades later.",
-      "image_prompt": "Modern Boston North End street in summer heat, heat shimmer rising from pavement, faint amber residue visible in sidewalk cracks, residents walking dogs, subtle ghost of the past",
-      "image_prompt_2": "Extreme close-up of a cracked cobblestone showing dark sticky residue in the crevices, sunlight making it glisten, macro photography style",
-      "footage_query": "hot summer city street",
-      "footage_query_2": "old neighborhood buildings",
-      "photo_query": "Boston North End today"
+      "narration": "The experiment confirmed Galileo’s prediction from centuries earlier about falling bodies in a vacuum.",
+      "image_prompt": "A historic ink drawing of Galileo dropping two spheres from the Leaning Tower of Pisa, aged paper texture, centered composition.",
+      "image_prompt_2": "Detail view of the drawing showing the two spheres at different heights, high contrast.",
+      "footage_query": "Galileo experiment illustration",
+      "footage_query_2": "old scientific drawing",
+      "photo_query": "Galileo Leaning Tower of Pisa experiment painting"
     },
     {
-      "narration": "Could a simple storage tank destroy your entire neighborhood?",
-      "image_prompt": "Modern residential street with a large industrial storage tank looming over nearby houses, dramatic scale contrast, evening lighting, ominous silhouette",
-      "image_prompt_2": "Wide aerial view showing multiple tanks near neighborhoods, residential areas directly adjacent to industrial zones, pattern repeating across the city",
-      "footage_query": "industrial tank residential area",
-      "footage_query_2": "neighborhood near factory",
+      "narration": "Would you have guessed they land together if you tried it yourself?",
+      "image_prompt": "A modern optical telescope pointed at a bright full Moon, night observatory dome visible, wide angle.",
+      "image_prompt_2": "Close-up of the telescope's eyepiece reflecting the Moon's cratered surface.",
+      "footage_query": "telescope moon",
+      "footage_query_2": "night sky stars",
       "photo_query": ""
     }
   ]
