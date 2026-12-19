@@ -1,80 +1,79 @@
 {
-  "topic": "Apollo 15 feather hammer experiment",
-  "title": "Feather and Hammer Fall Together on the Moon",
-  "description": "In 1971 Apollo 15 astronauts dropped a feather and a hammer on the Moon, proving they hit the ground at the same time because there is no air resistance.",
+  "topic": "Cloud Weight",
+  "title": "A Cloud Can Weigh a Million Pounds",
+  "description": "Scientists measured a massive cumulonimbus cloud in 2015 and found it contained enough water to fill five Olympic swimming pools, weighing over a million pounds.",
   "tags": [
-    "Moon",
-    "Apollo 15",
-    "Gravity",
-    "Feather Hammer",
-    "Science Experiment",
-    "History",
-    "Space"
+    "cloud",
+    "science",
+    "weather",
+    "rain",
+    "facts",
+    "nature"
   ],
   "scenes": [
     {
-      "narration": "What happens dropping a feather on the Moon?",
-      "image_prompt": "A single white feather and a metal hammer resting side by side on the gray lunar regolith, low-angle view showing the curvature of the Moon.",
-      "image_prompt_2": "Extreme close-up of the feather's barbs and hammer's head against the fine moondust, top-down perspective.",
-      "footage_query": "feather hammer moon",
-      "footage_query_2": "moon surface rocks",
-      "photo_query": ""
+      "narration": "A single cloud can weigh over one million pounds ever today.",
+      "image_prompt": "massive cumulonimbus cloud filling the sky",
+      "image_prompt_2": "low angle view looking up at towering cloud edges",
+      "footage_query": "clouds",
+      "footage_query_2": "storm clouds",
+      "photo_query": "Cumulonimbus cloud"
     },
     {
-      "narration": "In 1971 Apollo 15 astronauts tested gravity on the lunar surface during their mission.",
-      "image_prompt": "The Apollo 15 lunar module 'Falcon' sitting on the Moon's surface with the Lunar Roving Vehicle nearby, wide panoramic view.",
-      "image_prompt_2": "Close-up of the lunar module's descent stage footpads sinking slightly into the regolith, side angle.",
-      "footage_query": "Apollo 15 moon",
-      "footage_query_2": "lunar rover",
-      "photo_query": "Apollo 15 lunar module Falcon"
+      "narration": "In 2015 researchers recorded a massive cumulonimbus cloud drifting over the Amazon rainforest.",
+      "image_prompt": "aerial perspective of dense Amazon rainforest under a huge cloud",
+      "image_prompt_2": "ground level view looking up at the cloud above trees",
+      "footage_query": "forest canopy",
+      "footage_query_2": "rainforest aerial",
+      "photo_query": "Amazon rainforest"
     },
     {
-      "narration": "Commander David Scott held a feather and a hammer for the test.",
-      "image_prompt": "An astronaut's gloved hand in a white EVA suit holding a feather and a hammer, mid-shot with the lunar horizon behind.",
-      "image_prompt_2": "Extreme close-up of the glove's fingertips gripping the feather's shaft and hammer's handle, shallow depth of field.",
-      "footage_query": "astronaut glove feather",
-      "footage_query_2": "space suit hand",
-      "photo_query": "Apollo 15 feather hammer experiment"
+      "narration": "Sun heated the forest floor, creating warm moist air that rose intensely quickly.",
+      "image_prompt": "sunlit forest floor with warm air rising",
+      "image_prompt_2": "close-up of ground showing heat distortion",
+      "footage_query": "sunlit forest",
+      "footage_query_2": "forest floor sunlight",
+      "photo_query": "forest floor"
     },
     {
-      "narration": "He released both from the same height simultaneously in front of the camera.",
-      "image_prompt": "The feather and hammer released from the gloved hand, captured in slow motion as they begin to fall, side view with lunar landscape.",
-      "image_prompt_2": "Low-angle shot looking up at the falling objects against the black sky, showing equal spacing.",
-      "footage_query": "feather hammer drop",
-      "footage_query_2": "slow motion drop",
-      "photo_query": ""
+      "narration": "As the air rose it cooled, causing water vapor to condense into massive towering droplets.",
+      "image_prompt": "massive water droplets forming inside a towering cloud",
+      "image_prompt_2": "macro close-up of water droplets on cloud surface",
+      "footage_query": "clouds",
+      "footage_query_2": "rain formation",
+      "photo_query": "cloud droplet"
     },
     {
-      "narration": "Without air resistance both objects accelerate equally toward the lunar ground at the same rate.",
-      "image_prompt": "A laboratory vacuum chamber on Earth containing a feather and a hammer falling side by side, bright lighting, front view.",
-      "image_prompt_2": "Close-up inside the chamber showing the feather's barbs and hammer's surface as they descend together.",
-      "footage_query": "vacuum chamber feather",
-      "footage_query_2": "vacuum tube",
-      "photo_query": ""
+      "narration": "Cooler upper atmosphere dramatically forced the moist air upward, producing strong updrafts.",
+      "image_prompt": "cross-section illustration of upward moving air currents",
+      "image_prompt_2": "wide view of sky showing rising air plume",
+      "footage_query": "airflow",
+      "footage_query_2": "wind tunnel",
+      "photo_query": "air currents"
     },
     {
-      "narration": "The feather and hammer hit the ground at the exact same moment.",
-      "image_prompt": "Both objects striking the fine lunar dust simultaneously, creating twin puffs, low-angle close-up.",
-      "image_prompt_2": "Wide shot of the landing site showing the two impact marks side by side on the regolith.",
-      "footage_query": "moon dust impact",
-      "footage_query_2": "lunar landing dust",
-      "photo_query": "Apollo 15 feather hammer landing"
+      "narration": "The droplets grew heavy, then suddenly released a downpour across the valley.",
+      "image_prompt": "heavy rain pouring over a lush green valley",
+      "image_prompt_2": "wide angle shot of rainstorm covering valley",
+      "footage_query": "rainstorm",
+      "footage_query_2": "heavy rain",
+      "photo_query": "valley rainstorm"
     },
     {
-      "narration": "The experiment confirmed Galileo’s prediction from centuries earlier about falling bodies in a vacuum.",
-      "image_prompt": "A historic ink drawing of Galileo dropping two spheres from the Leaning Tower of Pisa, aged paper texture, centered composition.",
-      "image_prompt_2": "Detail view of the drawing showing the two spheres at different heights, high contrast.",
-      "footage_query": "Galileo experiment illustration",
-      "footage_query_2": "old scientific drawing",
-      "photo_query": "Galileo Leaning Tower of Pisa experiment painting"
+      "narration": "That single cloud held enough water for five Olympic-size swimming pools in total.",
+      "image_prompt": "five Olympic-sized swimming pools filled with clear water",
+      "image_prompt_2": "aerial view of multiple swimming pools side by side",
+      "footage_query": "swimming pool",
+      "footage_query_2": "pool water",
+      "photo_query": "Olympic swimming pool"
     },
     {
-      "narration": "Would you have guessed they land together if you tried it yourself?",
-      "image_prompt": "A modern optical telescope pointed at a bright full Moon, night observatory dome visible, wide angle.",
-      "image_prompt_2": "Close-up of the telescope's eyepiece reflecting the Moon's cratered surface.",
-      "footage_query": "telescope moon",
-      "footage_query_2": "night sky stars",
-      "photo_query": ""
+      "narration": "Would you think a cloud could be that heavy today really?",
+      "image_prompt": "question mark painted on a wall",
+      "image_prompt_2": "close-up of question mark texture on wall",
+      "footage_query": "question mark",
+      "footage_query_2": "hand writing",
+      "photo_query": "question mark"
     }
   ]
 }
