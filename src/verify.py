@@ -1,10 +1,11 @@
 """Checks with a free vision model (Cloudflare Workers AI) that a picture really shows what the narrator is talking about."""
+import base64
 import os
 import subprocess
 
 import requests
 
-MODEL = "@cf/llava-hf/llava-1.5-7b-hf"
+MODEL = "@cf/meta/llama-3.2-11b-vision-instruct"
 _BROKEN = [0]
 
 
@@ -32,12 +33,16 @@ def matches(path, subject, narration=""):
                   "Answer with exactly one word, yes or no.")
         r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{MODEL}",
                           headers={"Authorization": "Bearer " + tok},
-                          json={"image": list(img), "prompt": prompt, "max_tokens": 5}, timeout=90)
+                          json={"messages": [{"role": "user", "content": [
+                              {"type": "text", "text": prompt},
+                              {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(img).decode()}}]}],
+                              "max_tokens": 8}, timeout=90)
         if r.status_code != 200:
             _BROKEN[0] += 1
             print(f"[verify] unavailable (HTTP {r.status_code}): {r.text[:120]}", flush=True)
             return None
-        ans = ((r.json().get("result") or {}).get("description") or "").strip().lower()
+        res = r.json().get("result") or {}
+        ans = (((res.get("choices") or [{}])[0].get("message") or {}).get("content") or res.get("response") or "").strip().lower()
         print(f"[verify] '{subject}' -> {ans[:20]}", flush=True)
         if ans.startswith("yes"):
             return True
