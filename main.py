@@ -157,7 +157,7 @@ def make_short(hist):
                     credits.append(fcredit)
             if not shots:                      # nothing matched: still use REAL pictures (no AI images)
                 tw = script["topic"].split()
-                for k, q in enumerate([s.get("footage_query", ""), s.get("footage_query_2", ""), script["topic"], " ".join(script.get("title", "").split()[:4])]):
+                for k, q in enumerate([script["topic"], " ".join(script.get("title", "").split()[:4])]):
                     if shots or not q.strip():
                         continue
                     try:

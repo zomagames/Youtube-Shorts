@@ -4,11 +4,11 @@ import subprocess
 
 import edge_tts
 
-from .config import VOICE, VOICE_RATE
+from .config import VOICE, VOICE_PITCH, VOICE_RATE
 
 
 async def _synth(text, path):
-    comm = edge_tts.Communicate(text, VOICE, rate=VOICE_RATE, boundary="WordBoundary")
+    comm = edge_tts.Communicate(text, VOICE, rate=VOICE_RATE, pitch=VOICE_PITCH, boundary="WordBoundary")
     words = []
     with open(path, "wb") as f:
         async for chunk in comm.stream():

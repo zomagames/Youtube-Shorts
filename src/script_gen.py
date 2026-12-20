@@ -53,6 +53,8 @@ Do NOT reuse these recent topics:
 {recent}
 
 Rules:
+- Narration style: a calm, authoritative BBC / Discovery Channel nature-documentary narrator. Measured, vivid,
+  dramatic but never shouting; concrete scene-setting ('In 1932, on the plains of Western Australia...').
 - Pick a NARROW, specific story (one named event, object, person-free mystery or experiment), not a broad subject:
   'The 1969 Great Molasses-style flood of one town' beats 'History of floods'.
 - Only use facts you are highly confident are true and widely documented. Do not invent

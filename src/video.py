@@ -24,26 +24,26 @@ def duration(path):
 
 
 def _zoompan(kind, n):
-    """Stronger Ken Burns movements."""
+    """Gentle Ken Burns movements: the picture must always stay on screen."""
     cx = "iw/2-(iw/zoom/2)"
     cy = "ih/2-(ih/zoom/2)"
 
     if kind == 0:  # strong zoom in
-        z = f"1+0.45*on/{n}"
+        z = f"1+0.08*on/{n}"
         x, y = cx, cy
     elif kind == 1:  # strong zoom out
-        z = f"1.45-0.45*on/{n}"
+        z = f"1.08-0.08*on/{n}"
         x, y = cx, cy
     elif kind == 2:  # pan left → right
-        z = "1.35"
+        z = "1.10"
         x = f"(iw-iw/zoom)*on/{n}"
         y = cy
     elif kind == 3:  # pan right → left
-        z = "1.35"
+        z = "1.10"
         x = f"(iw-iw/zoom)*(1-on/{n})"
         y = cy
     else:  # tilt up + slight zoom
-        z = f"1.25+0.15*on/{n}"
+        z = f"1.08+0.04*on/{n}"
         x = cx
         y = f"(ih-ih/zoom)*(1-on/{n})"
 
