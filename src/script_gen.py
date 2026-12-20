@@ -193,7 +193,7 @@ def _cloudflare_chat(messages, temperature=0.9):
     for model in ("@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct"):
         r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}",
                           headers={"Authorization": f"Bearer {tok}"},
-                          json={"messages": messages, "temperature": temperature, "max_tokens": 4096}, timeout=120)
+                          json={"messages": messages, "temperature": min(temperature, 0.7), "max_tokens": 4096, "response_format": {"type": "json_object"}}, timeout=120)
         if r.status_code == 200:
             res = (r.json().get("result") or {}).get("response") or ""
             if not isinstance(res, str):
