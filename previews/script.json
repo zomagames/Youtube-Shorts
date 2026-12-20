@@ -1,0 +1,126 @@
+{
+  "topic": "Tooth Decay Bacteria",
+  "title": "Bacteria Turn Sugar into Drill",
+  "description": "A surprising fact about tooth decay, bacteria can turn sugar into a powerful acid that eats away teeth. Learn how this process works and its effects on our oral health.",
+  "tags": [
+    "tooth decay",
+    "bacteria",
+    "sugar",
+    "acid",
+    "oral health",
+    "dental care",
+    "cavities"
+  ],
+  "scenes": [
+    {
+      "narration": "Bacteria drill into teeth.",
+      "image_prompt": "a tooth, a white molar with a small hole",
+      "image_prompt_2": "an extreme close-up of the tooth hole",
+      "footage_query": "tooth decay",
+      "footage_query_2": "cavity formation",
+      "archive_query": "",
+      "overlay": "",
+      "photo_query": "Streptococcus mutans bacteria"
+    },
+    {
+      "narration": "In our mouths, every day.",
+      "image_prompt": "the human mouth, open with teeth visible",
+      "image_prompt_2": "a wide view of the mouth and teeth",
+      "footage_query": "mouth teeth",
+      "footage_query_2": "tongue and teeth",
+      "archive_query": "",
+      "overlay": "",
+      "photo_query": "Human mouth"
+    },
+    {
+      "narration": "They feed on sugar and carbs.",
+      "image_prompt": "a spoonful of sugar, white granules",
+      "image_prompt_2": "a bag of sugar, tied with a ribbon",
+      "footage_query": "sugar spoon",
+      "footage_query_2": "carb foods",
+      "archive_query": "",
+      "overlay": "sugar",
+      "photo_query": "Sucrose molecule"
+    },
+    {
+      "narration": "Then they produce acid.",
+      "image_prompt": "a beaker of acid, clear liquid with bubbles",
+      "image_prompt_2": "a close-up of acid bubbles",
+      "footage_query": "acid beaker",
+      "footage_query_2": "chemical reaction",
+      "archive_query": "",
+      "overlay": "acid",
+      "photo_query": "Acetic acid molecule"
+    },
+    {
+      "narration": "Which eats away enamel.",
+      "image_prompt": "tooth enamel, a hard white layer",
+      "image_prompt_2": "a cracked tooth enamel",
+      "footage_query": "tooth enamel",
+      "footage_query_2": "enamel crack",
+      "archive_query": "",
+      "overlay": "enamel",
+      "photo_query": "Tooth enamel"
+    },
+    {
+      "narration": "Because acid dissolves minerals.",
+      "image_prompt": "a mineral rock, grey and rough",
+      "image_prompt_2": "a mineral rock being dissolved",
+      "footage_query": "mineral rock",
+      "footage_query_2": "acid erosion",
+      "archive_query": "",
+      "overlay": "",
+      "photo_query": "Calcium phosphate"
+    },
+    {
+      "narration": "Leaving teeth weak and brittle.",
+      "image_prompt": "a brittle tooth, cracked and broken",
+      "image_prompt_2": "a tooth breaking apart",
+      "footage_query": "tooth break",
+      "footage_query_2": "brittle tooth",
+      "archive_query": "",
+      "overlay": "",
+      "photo_query": "Tooth fracture"
+    },
+    {
+      "narration": "This process happens quickly.",
+      "image_prompt": "a timer, counting down seconds",
+      "image_prompt_2": "a fast-paced timer",
+      "footage_query": "timer counting",
+      "footage_query_2": "fast pace",
+      "archive_query": "",
+      "overlay": "20 minutes",
+      "photo_query": "Timer"
+    },
+    {
+      "narration": "Within 20 minutes of eating.",
+      "image_prompt": "a plate of food, with a clock nearby",
+      "image_prompt_2": "a person eating, with a clock in the background",
+      "footage_query": "eating food",
+      "footage_query_2": "meal time",
+      "archive_query": "",
+      "overlay": "20 minutes",
+      "photo_query": "Meal"
+    },
+    {
+      "narration": "So limit sugary snacks and drinks.",
+      "image_prompt": "a sugary snack, colorful and sweet",
+      "image_prompt_2": "a person avoiding sugary snacks",
+      "footage_query": "sugary snack",
+      "footage_query_2": "healthy eating",
+      "archive_query": "",
+      "overlay": "",
+      "photo_query": "Sugary snack"
+    },
+    {
+      "narration": "Can you believe bacteria drill teeth?",
+      "image_prompt": "a tooth, with a small drill bit",
+      "image_prompt_2": "a bacteria cell, with a drill bit",
+      "footage_query": "tooth drill",
+      "footage_query_2": "bacteria cell",
+      "archive_query": "",
+      "overlay": "",
+      "photo_query": "Dental drill"
+    }
+  ]
+}
