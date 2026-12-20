@@ -1,0 +1,72 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Anton,170,&H00FFFFFF,&H00FFFFFF,&H00101010,&H90000000,0,0,0,0,100,100,2,0,1,11,5,5,60,60,60,1
+Style: Credit,Anton,34,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0.5,0,1,3,0,1,40,40,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:00.55,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}TILES {\c&HFFFFFF&}IN
+Dialogue: 0,0:00:00.55,0:00:00.66,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}TILES {\c&H00E5FF&}IN
+Dialogue: 0,0:00:00.66,0:00:00.75,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}THE {\c&HFFFFFF&}ROAD
+Dialogue: 0,0:00:00.75,0:00:01.37,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}THE {\c&H00E5FF&}ROAD
+Dialogue: 0,0:00:02.56,0:00:02.77,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}IN {\c&HFFFFFF&}1980S
+Dialogue: 0,0:00:02.77,0:00:03.75,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}IN {\c&H00E5FF&}1980S
+Dialogue: 0,0:00:03.80,0:00:04.70,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}PHILADELPHIA
+Dialogue: 0,0:00:04.84,0:00:04.98,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}THEY {\c&HFFFFFF&}STARTED
+Dialogue: 0,0:00:04.98,0:00:05.44,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}THEY {\c&H00E5FF&}STARTED
+Dialogue: 0,0:00:05.44,0:00:07.33,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}APPEARING {\c&HFFFFFF&}WITH
+Dialogue: 0,0:00:07.33,0:00:07.52,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}APPEARING {\c&H00E5FF&}WITH
+Dialogue: 0,0:00:07.52,0:00:07.96,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}CRYPTIC
+Dialogue: 0,0:00:07.96,0:00:08.66,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}MESSAGES {\c&HFFFFFF&}LIKE
+Dialogue: 0,0:00:08.66,0:00:08.98,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}MESSAGES {\c&H00E5FF&}LIKE
+Dialogue: 0,0:00:08.98,0:00:09.46,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}TOYNBEE {\c&HFFFFFF&}IDEA
+Dialogue: 0,0:00:09.46,0:00:10.17,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}TOYNBEE {\c&H00E5FF&}IDEA
+Dialogue: 0,0:00:11.39,0:00:11.58,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}THEIR {\c&HFFFFFF&}PURPOSE
+Dialogue: 0,0:00:11.58,0:00:12.26,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}THEIR {\c&H00E5FF&}PURPOSE
+Dialogue: 0,0:00:12.33,0:00:12.39,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}A {\c&HFFFFFF&}MYSTERY
+Dialogue: 0,0:00:12.39,0:00:12.99,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}A {\c&H00E5FF&}MYSTERY
+Dialogue: 0,0:00:13.05,0:00:13.47,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}SPARKED
+Dialogue: 0,0:00:13.47,0:00:14.67,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}INVESTIGATIONS
+Dialogue: 0,0:00:15.89,0:00:16.18,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}BECAUSE {\c&HFFFFFF&}THEY
+Dialogue: 0,0:00:16.18,0:00:16.32,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}BECAUSE {\c&H00E5FF&}THEY
+Dialogue: 0,0:00:16.32,0:00:16.63,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}SEEMED {\c&HFFFFFF&}TO
+Dialogue: 0,0:00:16.63,0:00:16.70,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}SEEMED {\c&H00E5FF&}TO
+Dialogue: 0,0:00:16.70,0:00:16.84,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}BE {\c&HFFFFFF&}LINKED
+Dialogue: 0,0:00:16.84,0:00:17.17,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}BE {\c&H00E5FF&}LINKED
+Dialogue: 0,0:00:17.17,0:00:17.30,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}TO {\c&HFFFFFF&}A
+Dialogue: 0,0:00:17.30,0:00:17.36,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}TO {\c&H00E5FF&}A
+Dialogue: 0,0:00:17.36,0:00:19.15,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}MOVIE {\c&HFFFFFF&}BUT
+Dialogue: 0,0:00:19.15,0:00:19.29,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}MOVIE {\c&H00E5FF&}BUT
+Dialogue: 0,0:00:19.29,0:00:19.40,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}THE {\c&HFFFFFF&}TRUTH
+Dialogue: 0,0:00:19.40,0:00:19.74,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}THE {\c&H00E5FF&}TRUTH
+Dialogue: 0,0:00:19.74,0:00:20.16,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}BEHIND {\c&HFFFFFF&}THEM
+Dialogue: 0,0:00:20.16,0:00:20.29,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}BEHIND {\c&H00E5FF&}THEM
+Dialogue: 0,0:00:20.29,0:00:20.78,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}REMAINS
+Dialogue: 0,0:00:20.78,0:00:22.69,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}UNKNOWN {\c&HFFFFFF&}WITH
+Dialogue: 0,0:00:22.69,0:00:22.87,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}UNKNOWN {\c&H00E5FF&}WITH
+Dialogue: 0,0:00:22.87,0:00:23.12,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}OVER {\c&HFFFFFF&}600
+Dialogue: 0,0:00:23.12,0:00:23.79,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}OVER {\c&H00E5FF&}600
+Dialogue: 0,0:00:23.79,0:00:24.17,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}TILES {\c&HFFFFFF&}FOUND
+Dialogue: 0,0:00:24.17,0:00:24.68,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}TILES {\c&H00E5FF&}FOUND
+Dialogue: 0,0:00:24.71,0:00:24.86,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}IN {\c&HFFFFFF&}TWO
+Dialogue: 0,0:00:24.86,0:00:25.09,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}IN {\c&H00E5FF&}TWO
+Dialogue: 0,0:00:25.09,0:00:25.94,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}CONTINENTS
+Dialogue: 0,0:00:27.14,0:00:27.34,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}WOULD {\c&HFFFFFF&}YOU
+Dialogue: 0,0:00:27.34,0:00:27.48,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}WOULD {\c&H00E5FF&}YOU
+Dialogue: 0,0:00:27.48,0:00:27.65,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}HAVE {\c&HFFFFFF&}GUESSED
+Dialogue: 0,0:00:27.65,0:00:27.97,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\c&HFFFFFF&}HAVE {\c&H00E5FF&}GUESSED
+Dialogue: 0,0:00:27.97,0:00:28.43,Cap,,0,0,0,,{\an5\pos(540,1228)\fs170}{\fscx82\fscy82\t(0,110,\fscx100\fscy100)}{\c&H00E5FF&}THAT
+Dialogue: 1,0:00:00.20,0:00:02.36,Credit,,0,0,0,,{\an1\pos(40,1600)\alpha&H40&}Photo: Freak of Wheat / Wikimedia Commons, CC BY-SA 4.0
+Dialogue: 1,0:00:02.66,0:00:07.12,Credit,,0,0,0,,{\an1\pos(40,1600)\alpha&H40&}Photo: Qtaa / Wikimedia Commons, CC BY 4.0
+Dialogue: 1,0:00:07.42,0:00:11.19,Credit,,0,0,0,,{\an1\pos(40,1600)\alpha&H40&}Photo: Paul Sableman / Wikimedia Commons, CC BY 2.0
+Dialogue: 1,0:00:11.49,0:00:15.69,Credit,,0,0,0,,{\an1\pos(40,1600)\alpha&H40&}Photo: Paul Sableman / Wikimedia Commons, CC BY 2.0
+Dialogue: 1,0:00:15.99,0:00:18.94,Credit,,0,0,0,,{\an1\pos(40,1600)\alpha&H40&}Photo: Mirvana / Wikimedia Commons, CC BY-SA 4.0
+Dialogue: 1,0:00:19.24,0:00:22.48,Credit,,0,0,0,,{\an1\pos(40,1600)\alpha&H40&}Photo: Paul Sableman / Wikimedia Commons, CC BY 2.0
+Dialogue: 1,0:00:27.24,0:00:29.42,Credit,,0,0,0,,{\an1\pos(40,1600)\alpha&H40&}Photo: Zuzu / Wikimedia Commons, CC BY-SA 3.0

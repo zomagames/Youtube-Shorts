@@ -1,0 +1,96 @@
+{
+  "topic": "Toynbee Tiles",
+  "title": "Mysterious Tiles Appearing",
+  "description": "Toynbee Tiles are a series of mysterious tiles found embedded in roads across the United States and parts of South America, bearing a cryptic message. Their origin and purpose remain unknown.",
+  "tags": [
+    "Toynbee Tiles",
+    "mystery",
+    "tiles",
+    "roads",
+    "cryptic message",
+    "unknown origin",
+    "unsolved"
+  ],
+  "scenes": [
+    {
+      "narration": "Tiles in the road.",
+      "image_prompt": "a grey asphalt road with a strange tile, close-up",
+      "image_prompt_2": "the same road, wide shot with cars",
+      "footage_query": "road tiles",
+      "footage_query_2": "asphalt closeup",
+      "archive_query": "",
+      "overlay": "",
+      "photo_query": "Toynbee Tiles"
+    },
+    {
+      "narration": "In 1980s, Philadelphia, they started appearing.",
+      "image_prompt": "the city of Philadelphia, aerial view",
+      "image_prompt_2": "a map of Philadelphia, zoomed in",
+      "footage_query": "Philadelphia city",
+      "footage_query_2": "city map",
+      "archive_query": "",
+      "overlay": "1980s",
+      "photo_query": "Philadelphia streets"
+    },
+    {
+      "narration": "With cryptic messages, like 'Toynbee Idea'.",
+      "image_prompt": "a close-up of a Toynbee Tile, with the message visible",
+      "image_prompt_2": "the same tile, from a different angle",
+      "footage_query": "tile message",
+      "footage_query_2": "cryptic signs",
+      "archive_query": "",
+      "overlay": "'Toynbee Idea'",
+      "photo_query": "Toynbee Tile message"
+    },
+    {
+      "narration": "Their purpose, a mystery, sparked investigations.",
+      "image_prompt": "a detective, or a person investigating, in a library",
+      "image_prompt_2": "the same person, looking at a tile",
+      "footage_query": "detective work",
+      "footage_query_2": "investigation",
+      "archive_query": "",
+      "overlay": "",
+      "photo_query": "detective investigating"
+    },
+    {
+      "narration": "Because they seemed to be linked to a movie.",
+      "image_prompt": "a film reel, or a movie camera",
+      "image_prompt_2": "a movie theater, empty",
+      "footage_query": "movie camera",
+      "footage_query_2": "film reel",
+      "archive_query": "",
+      "overlay": "",
+      "photo_query": "movie film reel"
+    },
+    {
+      "narration": "But the truth behind them remains unknown.",
+      "image_prompt": "a question mark, or a puzzle piece",
+      "image_prompt_2": "the same puzzle piece, with other pieces around it",
+      "footage_query": "question mark",
+      "footage_query_2": "puzzle pieces",
+      "archive_query": "",
+      "overlay": "",
+      "photo_query": ""
+    },
+    {
+      "narration": "With over 600 tiles found, in two continents.",
+      "image_prompt": "a map of the United States and South America, with markers",
+      "image_prompt_2": "the same map, zoomed out",
+      "footage_query": "map markers",
+      "footage_query_2": "continent map",
+      "archive_query": "",
+      "overlay": "600 tiles",
+      "photo_query": "map of United States and South America"
+    },
+    {
+      "narration": "Would you have guessed that?",
+      "image_prompt": "the same road, with a tile, at sunset",
+      "image_prompt_2": "the same road, at night",
+      "footage_query": "road at sunset",
+      "footage_query_2": "road at night",
+      "archive_query": "",
+      "overlay": "",
+      "photo_query": "Toynbee Tiles at sunset"
+    }
+  ]
+}
