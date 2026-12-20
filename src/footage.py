@@ -75,7 +75,7 @@ STOP = GENERIC | {"was", "were", "that", "this", "with", "from", "into", "have",
                   "before", "about", "over", "under", "more", "most", "only", "even", "just", "yet", "still", "never", "ever"}
 
 
-def _pixabay(query, path, used, min_s=4, alt="", context=""):
+def _pixabay(query, path, used, min_s=4, alt="", context="", topic=""):
     """Search Pixabay with both queries, score every hit by how many scene words appear in its tags, take the best."""
     key = os.environ.get("PIXABAY_API_KEY")
     query, alt = _clean(query), _clean(alt)
@@ -100,6 +100,9 @@ def _pixabay(query, path, used, min_s=4, alt="", context=""):
         if vid in used or h.get("duration", 0) < min_s:
             continue
         score = 3 * sum(t in text for t in q1) + 2 * sum(t in text for t in q2) + sum(t in text for t in ctx)
+        tt = {w for w in _tokens(topic) if len(w) >= 4}
+        if tt and not any(w in text for w in tt):          # generic stock must still be about the video's subject
+            continue
         if ctx and not any(t in text for t in ctx):      # must share a word with what the narrator actually says
             continue
         best.append((score, h))
@@ -279,12 +282,12 @@ def _find_archive(query, path, used, t0):
     return None
 
 
-def find_clip(query, path, used, alt="", context=""):
+def find_clip(query, path, used, alt="", context="", topic=""):
     """Returns a credit string, or None when no matching clip was found."""
     sources = [_pexels, _pixabay, _nasa, _commons]
     for fn in sources:
         try:
-            c = fn(query, path, used, alt=alt, context=context) if fn is _pixabay else fn(query, path, used)
+            c = fn(query, path, used, alt=alt, context=context, topic=topic) if fn is _pixabay else fn(query, path, used)
         except Exception as e:
             print(f"[footage] {fn.__name__} failed: {str(e)[:120]}", flush=True)
             c = None

@@ -144,7 +144,7 @@ def make_short(hist):
             try:
                 if fcredit:
                     raise StopIteration
-                fcredit = footage.find_clip(s.get("footage_query") or s.get("photo_query") or " ".join(script["topic"].split()[:2]), clip, used_clips, alt=s.get("footage_query_2", ""), context=s.get("narration", ""))
+                fcredit = footage.find_clip(s.get("footage_query") or s.get("photo_query") or " ".join(script["topic"].split()[:2]), clip, used_clips, alt=s.get("footage_query_2", ""), context=s.get("narration", ""), topic=script["topic"] + " " + script.get("title", ""))
             except StopIteration:
                 pass
             except Exception as e:
