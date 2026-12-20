@@ -10,7 +10,7 @@ on:
         description: "What to do"
         type: choice
         default: dry-run
-        options: [post, dry-run, repost, delete-last, delete-old]
+        options: [post, dry-run, repost, delete-last, delete-old, branding]
       topic:
         description: "Optional: force this topic (test runs)"
         type: string

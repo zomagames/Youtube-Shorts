@@ -307,7 +307,7 @@ def delete_old(before="2026-12-11"):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("action", nargs="?", default="post",
-                    choices=["post", "dry-run", "delete-last", "repost", "prepare", "finish", "finish-dry", "stats", "delete-old"])
+                    choices=["post", "dry-run", "delete-last", "repost", "prepare", "finish", "finish-dry", "stats", "delete-old", "branding"])
     a = ap.parse_args()
     if a.action == "post":
         post(dry=False)
@@ -315,6 +315,15 @@ if __name__ == "__main__":
         post(dry=True)
     elif a.action == "delete-last":
         delete_last()
+    elif a.action == "branding":
+        from src import upload
+
+        upload.branding(str(ROOT / "assets" / "banner.png"),
+                        "One surprising true story from history, science and space, every day.\n\n"
+                        "Real stories. Real footage. New Short daily.\n\n"
+                        "Some visuals and the voice are AI-generated; facts are checked before posting.",
+                        '"untold moments" "history facts" "space" "true stories" "science facts" shorts')
+        print("Branding updated")
     elif a.action == "delete-old":
         delete_old()
     elif a.action == "stats":

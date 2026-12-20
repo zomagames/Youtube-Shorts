@@ -66,3 +66,18 @@ def stats(video_ids):
                             "privacy": v["status"]["privacyStatus"], "views": int(st.get("viewCount", 0)),
                             "likes": int(st.get("likeCount", 0)), "comments": int(st.get("commentCount", 0))}
     return out
+
+
+def branding(banner_path, description, keywords):
+    """Sets the channel banner, description and keywords (YouTube does not allow name or avatar changes via the API)."""
+    from googleapiclient.http import MediaFileUpload
+
+    yt = _service()
+    url = yt.channelBanners().insert(media_body=MediaFileUpload(banner_path, mimetype="image/png")).execute()["url"]
+    ch = yt.channels().list(part="brandingSettings", mine=True).execute()["items"][0]
+    bs = ch["brandingSettings"]
+    bs.setdefault("channel", {})
+    bs["channel"]["description"] = description
+    bs["channel"]["keywords"] = keywords
+    bs.setdefault("image", {})["bannerExternalUrl"] = url
+    yt.channels().update(part="brandingSettings", body={"id": ch["id"], "brandingSettings": bs}).execute()
