@@ -35,9 +35,10 @@ SYSTEM = "You write accurate, punchy scripts for faceless YouTube Shorts. You re
 
 LENGTHS = [
     # (name, scenes, words, seconds, weight)
-    ("short", 8, "100-120", "35-45", 3),
-    ("medium", 11, "140-165", "55-65", 4),
-    ("long", 14, "190-220", "80-95", 3),
+    ("quick", 5, "55-70", "22-30", 4),
+    ("short", 8, "100-120", "35-45", 4),
+    ("medium", 11, "140-165", "55-65", 2),
+    ("long", 14, "190-220", "80-95", 1),
 ]
 
 PROMPT = """Write a script for a YouTube Short that EXPLAINS a story properly (about {secs} seconds when spoken).
@@ -55,8 +56,12 @@ Rules:
 - Scene 1 is a HOOK of at most 10 words that opens a curiosity gap: a bold true claim or a question the
   viewer needs answered. Do NOT give the answer yet; reveal it from scene 3 onward and keep building tension.
   No greetings, no \"did you know\", no \"in this video\".
+  Use a pattern interrupt: start with the most shocking, specific moment or a contradiction of common belief
+  (e.g. 'Everything you were taught about X is wrong'), delivered in under 3 seconds. The hook must be honest
+  and the video must answer it.
 - The last scene ends with a punchy line OR a short question that invites an opinion in the comments
-  (for example \"Would you have guessed that?\"). No \"subscribe\", no \"like\".
+  (for example \"Would you have guessed that?\"). Make the last line flow back into the first line so the
+  Short feels like a loop when it restarts. No \"subscribe\", no \"like\".
 - Exactly {scenes} scenes. Each narration is 10-18 words (one or two short sentences). Total {words} words.
 - Structure it like a mini documentary, not a list of facts: hook; who/where/when in one clear sentence;
   how it started with concrete details; the escalation or surprising turn; WHY it happened (the real cause or
@@ -196,7 +201,7 @@ def _json_from(text):
 
 def _validate(d):
     scenes = d.get("scenes")
-    if not isinstance(scenes, list) or not 7 <= len(scenes) <= 16:
+    if not isinstance(scenes, list) or not 5 <= len(scenes) <= 16:
         raise ValueError("need 7-16 scenes")
     for s in scenes:
         if not str(s.get("narration", "")).strip() or not str(s.get("image_prompt", "")).strip():
@@ -210,8 +215,8 @@ def _validate(d):
             s["archive_query"] = ""
         s["image_prompt_2"] = str(s.get("image_prompt_2") or "").strip() or s["image_prompt"] + ", extreme close-up detail"
     words = sum(len(s["narration"].split()) for s in scenes)
-    if not 85 <= words <= 250:
-        raise ValueError(f"narration is {words} words, need 85-250")
+    if not 50 <= words <= 250:
+        raise ValueError(f"narration is {words} words, need 50-250")
     d["title"] = str(d.get("title", "")).strip()[:90] or "Did you know this?"
     d["description"] = str(d.get("description", "")).strip()
     d["topic"] = str(d.get("topic", d["title"])).strip()
