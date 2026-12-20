@@ -88,7 +88,7 @@ def _size_for(n_chars):
     return min(FONT_SIZE, max(60, fit))
 
 
-def build_ass(words, path, credits=()):
+def build_ass(words, path, credits=(), overlays=()):
     """words: [{'text','start','end'}] in absolute video time. credits: [(start, end, text)] small photo credits."""
     lines = [HEADER]
     last_chunk = None
@@ -103,5 +103,8 @@ def build_ass(words, path, credits=()):
     for cs, ce, ctext in credits:
         ctext = ctext.replace("{", "(").replace("}", ")").replace("\n", " ")
         lines.append(f"Dialogue: 1,{_ts(cs)},{_ts(ce)},Credit,,0,0,0,,{{\\an1\\pos(40,1600)\\alpha&H40&}}{ctext}\n")
+    for os_, oe, otext in overlays:
+        otext = otext.replace("{", "(").replace("}", ")").replace("\n", " ").upper()
+        lines.append(f"Dialogue: 2,{_ts(os_)},{_ts(oe)},Credit,,0,0,0,,{{\\an8\\pos(540,300)\\fs140\\bord10\\3c&H101010&\\c&H0000E5FF&\\fscx85\\fscy85\\t(0,140,\\fscx100\\fscy100)}}{otext}\n")
     with open(path, "w", encoding="utf-8") as f:
         f.write("".join(lines))
