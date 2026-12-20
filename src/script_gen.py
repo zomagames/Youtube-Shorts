@@ -28,6 +28,8 @@ FORMATS = [
     "an ABSURD TRUE STORY where an unlikely loser or winner is the surprise, in the style of 'Australia Lost a War Against Birds'",
     "an ABSURD TRUE STORY where an unlikely loser or winner is the surprise, in the style of 'Australia Lost a War Against Birds'",
     "a bizarre but fully documented HISTORICAL event that sounds fake (a famous, funny, well-documented one)",
+    "a FAMOUS HISTORIC MOMENT with real archive footage or photos (space missions, disasters, inventions, record-breaking feats) told from a surprising angle",
+    "a FAMOUS HISTORIC MOMENT with real archive footage or photos (space missions, disasters, inventions, record-breaking feats) told from a surprising angle",
     "a MYSTERY that scientists still cannot fully explain (only documented facts, no speculation)",
 ]
 
@@ -230,7 +232,20 @@ def _validate(d):
     return d
 
 
+def _winners():
+    """Titles of our best performing videos so far (from data/stats.json), as a style hint."""
+    try:
+        import pathlib
+        d = json.loads((pathlib.Path(__file__).resolve().parent.parent / "data" / "stats.json").read_text())
+        top = sorted(d.values(), key=lambda v: -v.get("views", 0))[:3]
+        top = [v["title"] for v in top if v.get("views", 0) >= 30]
+        return ("Our best performing Shorts so far: " + "; ".join(top) + ". Aim for similar appeal (famous moment, strong visuals) but a DIFFERENT topic.") if top else ""
+    except Exception:
+        return ""
+
+
 def generate_script(recent_topics, hint=""):
+    hint = (hint + " " + _winners()).strip()
     recent = "\n".join(f"- {t}" for t in recent_topics[-60:]) or "- (none yet)"
     name, nscenes, nwords, nsecs, _w = random.choices(LENGTHS, weights=[x[4] for x in LENGTHS])[0]
     print(f"[script] target length: {name} ({nsecs}s, {nscenes} scenes)")
