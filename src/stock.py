@@ -32,8 +32,8 @@ def _relevant(query, p, info):
     toks = [t.lower() for t in re.findall(r"[A-Za-z]{3,}", query) if t.lower() not in GENERIC]
     if len(toks) < 2:        # one-word queries are ambiguous ('Muleta' gave a waterfall and a person): skip, use footage instead
         return False
-    need = max(2, -(-len(toks) * 6 // 10))     # at least 60% of the distinctive words (and never fewer than 2)
-    hay = " ".join([p.get("title", ""), _meta(info, "ImageDescription"), _meta(info, "Categories")]).lower()
+    need = max(2, -(-len(toks) * 8 // 10))     # at least 80% of the distinctive words (and never fewer than 2)
+    hay = " ".join([p.get("title", ""), _meta(info, "ImageDescription")]).lower()   # categories are too loose (a saw "tooth" matched teeth)
     return sum(t.rstrip("s") in hay for t in toks) >= need
 
 

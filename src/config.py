@@ -25,4 +25,8 @@ def env(name, default=None, required=False):
         raise RuntimeError(f"Missing required environment variable: {name}")
     return val
 
-AURA_SPEAKER = os.environ.get("AURA_SPEAKER", "helios")   # "" = use the Edge voice above instead
+import random as _r
+
+# a different narrator for each video (one per video, never mixed inside a video); AURA_SPEAKER="" forces the Edge voice
+AURA_SPEAKER = os.environ.get("AURA_SPEAKER", _r.choice(["helios", "orpheus", "orion"]))
+print(f"[voice] narrator: {AURA_SPEAKER or VOICE}", flush=True)
