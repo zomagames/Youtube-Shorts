@@ -1,0 +1,50 @@
+"""Checks with a free vision model (Cloudflare Workers AI) that a picture really shows what the narrator is talking about."""
+import os
+import subprocess
+
+import requests
+
+MODEL = "@cf/llava-hf/llava-1.5-7b-hf"
+_BROKEN = [0]
+
+
+def _frame(path):
+    """A still image for a photo, or the middle frame for a video clip."""
+    p = str(path)
+    if p.lower().endswith((".mp4", ".webm", ".mov")):
+        out = p + ".frame.jpg"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "1.5", "-i", p, "-frames:v", "1", "-vf", "scale=512:-2", out],
+                       timeout=60)
+        return out
+    out = p + ".small.jpg"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", p, "-vf", "scale=512:-2", "-frames:v", "1", out], timeout=60)
+    return out
+
+
+def matches(path, subject, narration=""):
+    """True / False, or None when the checker is unavailable (then the picture is accepted)."""
+    acc, tok = os.environ.get("CF_ACCOUNT_ID"), os.environ.get("CF_API_TOKEN")
+    if not acc or not tok or _BROKEN[0] >= 3:
+        return None
+    try:
+        img = open(_frame(path), "rb").read()
+        prompt = (f"Question: does this picture show or clearly relate to: {subject}? "
+                  "Answer with exactly one word, yes or no.")
+        r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{MODEL}",
+                          headers={"Authorization": "Bearer " + tok},
+                          json={"image": list(img), "prompt": prompt, "max_tokens": 5}, timeout=90)
+        if r.status_code != 200:
+            _BROKEN[0] += 1
+            print(f"[verify] unavailable (HTTP {r.status_code}): {r.text[:120]}", flush=True)
+            return None
+        ans = ((r.json().get("result") or {}).get("description") or "").strip().lower()
+        print(f"[verify] '{subject}' -> {ans[:20]}", flush=True)
+        if ans.startswith("yes"):
+            return True
+        if ans.startswith("no"):
+            return False
+        return None
+    except Exception as e:
+        _BROKEN[0] += 1
+        print(f"[verify] error: {str(e)[:120]}", flush=True)
+        return None

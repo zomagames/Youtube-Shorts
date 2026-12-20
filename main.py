@@ -13,7 +13,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from src import footage, images, scale3d, script_gen, stock, video, voice
+from src import verify, footage, images, scale3d, script_gen, stock, video, voice
 from src.config import MAX_SECONDS, MIN_SECONDS
 
 ROOT = Path(__file__).parent
@@ -128,6 +128,9 @@ def make_short(hist):
                 except Exception as e:
                     credit = None
                     print(f"[photo] skipped: {str(e)[:150]}", flush=True)
+                if credit and verify.matches(img, s["photo_query"] + " (" + s.get("narration", "")[:120] + ")") is False:
+                    print(f"[verify] photo rejected for scene {i + 1}", flush=True)
+                    credit = None
                 if credit:
                     shots.append(("photo", img))
                     if _needs_credit(credit):
@@ -151,6 +154,9 @@ def make_short(hist):
             except Exception as e:
                 fcredit = None
                 print(f"[footage] skipped: {str(e)[:150]}", flush=True)
+            if fcredit and verify.matches(clip, (s.get("archive_query") or s.get("footage_query") or "") + " (" + s.get("narration", "")[:120] + ")") is False:
+                print(f"[verify] clip rejected for scene {i + 1}", flush=True)
+                fcredit = None
             if fcredit:
                 shots.append(("clip", clip))
                 if _needs_credit(fcredit):
@@ -163,6 +169,8 @@ def make_short(hist):
                     try:
                         c = stock.find_photo(q, img, used_photos)
                     except Exception:
+                        c = None
+                    if c and verify.matches(img, script["topic"]) is False:
                         c = None
                     if c:
                         shots.append(("photo", img))
