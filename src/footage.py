@@ -228,7 +228,10 @@ def _archive_org(query, path, used, min_s=4):
             break
         if not free or "ia" + ident in used:
             continue
-        if toks and not all(t in (title + " " + ident).lower() for t in toks[:2]):
+        low = (title + " " + ident).lower()
+        if any(b in low for b in ("hoax", "fake", "conspiracy", "debunk", "reaction", "exposed", "truth", "mystery", "disney", "podcast", "lecture", "?")):
+            continue
+        if toks and not all(t in low for t in toks[:3]):
             continue
         try:
             files = requests.get(f"https://archive.org/metadata/{ident}", headers=HEADERS, timeout=30).json().get("files", [])
