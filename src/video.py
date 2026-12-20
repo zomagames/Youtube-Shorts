@@ -197,7 +197,7 @@ def build_video(scenes, work, out, music=None, bg_video=None):
                 "-map", "0:v", "-map", "[a]"]
     else:
         cmd += ["-map", "0:v", "-map", "1:a"]
-    cmd += ["-vf", f"ass=captions.ass:fontsdir={FONTS_DIR}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+    cmd += ["-vf", f"ass=captions.ass:fontsdir={FONTS_DIR}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
             "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "160k",
             "-movflags", "+faststart", "-shortest", str(out.resolve())]
     run(cmd, cwd=str(work))  # cwd = work dir so the ass path stays simple

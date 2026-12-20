@@ -62,6 +62,12 @@ def make_3d_short(hist):
     return script, dur
 
 
+def _needs_credit(c):
+    """Only attribution licences (CC BY / CC BY-SA) require a credit; public domain, CC0, NASA, Pixabay and Pexels do not."""
+    c = (c or "").lower()
+    return "cc by" in c or "cc-by" in c or "attribution" in c
+
+
 def make_short(hist):
     """Returns (script, final_duration). Retries with a new script if facts or length are off."""
     topics = [v["topic"] for v in hist["videos"]]
@@ -118,8 +124,9 @@ def make_short(hist):
                     print(f"[photo] skipped: {str(e)[:150]}", flush=True)
                 if credit:
                     shots.append(("photo", img))
-                    scenes[i]["credit"] = credit
-                    credits.append(credit)
+                    if _needs_credit(credit):
+                        scenes[i]["credit"] = credit
+                        credits.append(credit)
             clip = WORK / f"footage{i}.mp4"
             fcredit = None
             if s.get("archive_query"):        # real archive video of the exact event comes first
@@ -140,7 +147,8 @@ def make_short(hist):
                 print(f"[footage] skipped: {str(e)[:150]}", flush=True)
             if fcredit:
                 shots.append(("clip", clip))
-                credits.append(fcredit)
+                if _needs_credit(fcredit):
+                    credits.append(fcredit)
             if not shots:                      # nothing real found: two AI shots
                 images.make_image(s["image_prompt"], img, seed=1000 * attempt + i)
                 shots.append(("ai", img))

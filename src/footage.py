@@ -17,12 +17,21 @@ def _clean(q):
 
 
 def _save(url, path, headers=None, timeout=150):
-    d = requests.get(url, headers=headers, timeout=timeout)
-    d.raise_for_status()
-    if len(d.content) < 100000:
+    """Streams the file with a hard total deadline so one slow server can never stall the whole run."""
+    import time
+    end = time.time() + min(timeout, 90)
+    buf = bytearray()
+    with requests.get(url, headers=headers, timeout=20, stream=True) as d:
+        d.raise_for_status()
+        for chunk in d.iter_content(262144):
+            buf += chunk
+            if time.time() > end or len(buf) > 80_000_000:
+                print("[footage] download too slow/large, skipped", flush=True)
+                return False
+    if len(buf) < 100000:
         return False
     with open(path, "wb") as f:
-        f.write(d.content)
+        f.write(buf)
     return True
 
 
@@ -89,7 +98,7 @@ def _pixabay(query, path, used, min_s=4, alt="", context=""):
         if score < 3:                          # needs at least one primary word, or two weaker matches
             break
         v = h.get("videos") or {}
-        f = v.get("medium") or v.get("large") or v.get("small") or {}
+        f = v.get("large") or v.get("medium") or v.get("small") or {}
         if f.get("url") and _save(f["url"], path):
             used.add("pb" + str(h.get("id")))
             print(f"[footage] pixabay chose (score {score}): {(h.get('tags') or '')[:70]}", flush=True)
@@ -154,7 +163,7 @@ def _nasa(query, path, used, min_s=4):
         except Exception:
             continue
         mp4 = [u for u in lst if u.lower().endswith(".mp4")]
-        pick = next((u for u in mp4 if "~medium" in u), None) or next((u for u in mp4 if "~large" in u), None) \
+        pick = next((u for u in mp4 if "~large" in u), None) or next((u for u in mp4 if "~medium" in u), None) \
             or next((u for u in mp4 if "~orig" not in u), None)
         if pick and _save(pick.replace("http://", "https://"), path, HEADERS, 180):
             used.add(nid)
@@ -169,7 +178,7 @@ def _limit(path, max_s=40):
 
     try:
         d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
-                                 capture_output=True, text=True).stdout.strip() or 0)
+                                 capture_output=True, text=True, timeout=30).stdout.strip() or 0)
     except Exception:
         return True
     if d > 600:
@@ -178,7 +187,7 @@ def _limit(path, max_s=40):
         tmp = path + ".cut.mp4"
         start = min(d * 0.1, 30)
         r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{start:.1f}", "-i", path, "-t", str(max_s),
-                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-an", tmp])
+                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-an", tmp], timeout=120)
         if r.returncode == 0:
             os.replace(tmp, path)
     return True

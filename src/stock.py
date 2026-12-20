@@ -10,7 +10,7 @@ BAD_WORDS = ("logo", "diagram", "map of", "map-", "chart", "screenshot", "poster
              "coat of arms", "flag", "emblem", "seal of", "banner", "scan", "text", "table", "graph", "infographic", "drawing")
 GENERIC = {"view", "photo", "aerial", "close", "up", "from", "of", "the", "a", "an", "in", "on", "at", "and",
            "satellite", "space", "picture", "image", "old", "vintage", "historic", "closeup"}
-MIN_H = 480           # photos are shown whole on a blurred background, so modest sizes are fine
+MIN_H = 900           # photos are shown whole on a blurred background, so modest sizes are fine
 
 
 def _tags(s):
@@ -41,7 +41,7 @@ def _search(query):
     params = {
         "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
         "gsrsearch": f"{query} filetype:bitmap", "gsrlimit": 20,
-        "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1600,
+        "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 2400,
     }
     r = requests.get(API, params=params, headers=HEADERS, timeout=30)
     r.raise_for_status()
@@ -73,7 +73,7 @@ def find_photo(query, path, used):
                 continue
             if not _relevant(q, p, info):
                 continue
-            if info.get("height", 0) < MIN_H or info.get("width", 0) < 640:
+            if info.get("height", 0) < MIN_H or info.get("width", 0) < 900:
                 continue
             nonfree = _meta(info, "NonFree").lower() == "true" or "fair use" in _meta(info, "LicenseShortName").lower()
             if nonfree:
