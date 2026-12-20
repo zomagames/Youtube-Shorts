@@ -103,7 +103,8 @@ def _pixabay(query, path, used, min_s=4, alt="", context="", topic=""):
         tt = {w for w in _tokens(topic) if len(w) >= 4}
         if tt and not any(w in text for w in tt):          # generic stock must still be about the video's subject
             continue
-        if ctx and not any(t in text for t in ctx):      # must share a word with what the narrator actually says
+        need = 2 if len(ctx) >= 4 else 1                  # must share words with what the narrator actually says
+        if ctx and sum(t in text for t in ctx) < need:
             continue
         best.append((score, h))
     best.sort(key=lambda x: -x[0])
