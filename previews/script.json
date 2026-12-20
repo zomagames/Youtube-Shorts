@@ -1,0 +1,87 @@
+{
+  "topic": "Apollo 15 hammer and feather",
+  "title": "Hammer and Feather Fell Together on the Moon",
+  "description": "In 1971 astronaut David Scott dropped a hammer and a feather on the Moon. The experiment showed they fell at the same speed with no air resistance.",
+  "tags": [
+    "Apollo 15",
+    "Moon",
+    "Gravity",
+    "Science",
+    "Space Exploration",
+    "Experiment"
+  ],
+  "scenes": [
+    {
+      "narration": "What fell faster, a hammer or a feather on the Moon?",
+      "image_prompt": "astronaut on lunar surface holding hammer and feather, wide shot",
+      "image_prompt_2": "close-up of hammer and feather in astronaut gloved hand, shallow depth",
+      "footage_query": "astronaut moon",
+      "footage_query_2": "lunar surface",
+      "archive_query": "Apollo 15 hammer feather",
+      "photo_query": "Apollo 15 hammer feather"
+    },
+    {
+      "narration": "Astronaut dropped them during Apollo 15 on the Moon in 1971.",
+      "image_prompt": "astronaut on Moon in spacesuit, holding hammer and feather, low angle",
+      "image_prompt_2": "dramatic close-up of gloved hand releasing hammer and feather, side view",
+      "footage_query": "astronaut moon",
+      "footage_query_2": "spacecraft interior",
+      "archive_query": "Apollo 15 astronaut",
+      "photo_query": "Apollo 15 astronaut"
+    },
+    {
+      "narration": "He held a hammer in one hand and a feather in the other, ready to test gravity.",
+      "image_prompt": "astronaut standing on Moon, hammer raised in right hand, feather in left, medium shot",
+      "image_prompt_2": "extreme close-up of hammer and feather silhouettes against lunar backdrop",
+      "footage_query": "astronaut moon",
+      "footage_query_2": "studio experiment",
+      "archive_query": "Apollo 15 video",
+      "photo_query": "Apollo 15 hammer feather"
+    },
+    {
+      "narration": "He released both, watching them drift side by side as they fell.",
+      "image_prompt": "hammer and feather floating apart, mid-air, against dark Moon background, wide view",
+      "image_prompt_2": "slow motion close-up of hammer and feather descending, dust particles visible",
+      "footage_query": "lunar surface",
+      "footage_query_2": "slow motion drop",
+      "archive_query": "Apollo 15 video",
+      "photo_query": "Moon surface drop"
+    },
+    {
+      "narration": "Because the Moon has no air, there is no resistance, so objects fall equally.",
+      "image_prompt": "empty vacuum around astronaut, hammer and feather falling together, wide shot",
+      "image_prompt_2": "macro view of dust particles swirling as objects fall, side view",
+      "footage_query": "lunar vacuum",
+      "footage_query_2": "space background",
+      "archive_query": "NASA footage",
+      "photo_query": "Apollo 15 hammer feather"
+    },
+    {
+      "narration": "The video proved gravity works the same everywhere, reshaping physics teaching.",
+      "image_prompt": "NASA documentary screen showing hammer and feather falling, audience watching",
+      "image_prompt_2": "close-up of screen with falling objects, dramatic lighting",
+      "footage_query": "NASA documentary",
+      "footage_query_2": "science classroom",
+      "archive_query": "NASA documentary",
+      "photo_query": "Apollo 15 screen capture"
+    },
+    {
+      "narration": "Even the heavy hammer and light feather landed together, silent on lunar dust.",
+      "image_prompt": "hammer and feather resting side by side on Moon surface, close-up",
+      "image_prompt_2": "wide shot of lunar landscape with dust clouds, objects tiny in frame",
+      "footage_query": "lunar surface",
+      "footage_query_2": "dust clouds",
+      "archive_query": "",
+      "photo_query": "Moon surface dust"
+    },
+    {
+      "narration": "Would you have guessed they fell at the same speed?",
+      "image_prompt": "astronaut looking at hammer and feather on Moon, contemplative pose, medium shot",
+      "image_prompt_2": "abstract speedometer graphic comparing hammer and feather",
+      "footage_query": "astronaut moon",
+      "footage_query_2": "space education graphic",
+      "archive_query": "",
+      "photo_query": ""
+    }
+  ]
+}
