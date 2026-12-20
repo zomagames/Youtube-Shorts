@@ -1,0 +1,60 @@
+{
+  "topic": "Eiffel Tower Summer Stretch",
+  "title": "Eiffel Tower Grows Taller in Summer",
+  "description": "The iron tower in Paris expands up to 15 cm each summer as the metal warms. This thermal expansion is a well‑documented phenomenon.",
+  "tags": [
+    "Eiffel Tower",
+    "Science",
+    "Paris",
+    "Weather",
+    "Fun facts",
+    "Tower expansion"
+  ],
+  "scenes": [
+    {
+      "narration": "The Eiffel Tower grows taller in summer.",
+      "image_prompt": "Eiffel Tower centered, daytime bright sky, wide angle",
+      "image_prompt_2": "Close-up of Eiffel Tower iron lattice, dramatic low angle showing texture",
+      "footage_query": "sunny sky",
+      "footage_query_2": "clear blue sky",
+      "archive_query": "Eiffel Tower 1900",
+      "photo_query": "Eiffel Tower"
+    },
+    {
+      "narration": "In Paris, France, the iron tower expands up to 15 centimeters when it heats.",
+      "image_prompt": "Eiffel Tower standing in Paris, daylight, medium shot",
+      "image_prompt_2": "Close-up of iron beams of Eiffel Tower, shallow depth of field",
+      "footage_query": "Paris skyline",
+      "footage_query_2": "urban street view",
+      "archive_query": "Paris 1900",
+      "photo_query": "Eiffel Tower Paris"
+    },
+    {
+      "narration": "Sunlight warms the metal, causing atoms to move outward, increasing its height.",
+      "image_prompt": "Sunlight hitting Eiffel Tower iron surface, bright illumination, close-up",
+      "image_prompt_2": "Macro view of metal surface texture",
+      "footage_query": "sunlight metal",
+      "footage_query_2": "metal texture close-up",
+      "archive_query": "",
+      "photo_query": "Eiffel Tower iron"
+    },
+    {
+      "narration": "Each summer, the tower adds extra centimeters, making its silhouette visibly higher.",
+      "image_prompt": "Eiffel Tower silhouette at sunset, extra height visible, wide angle",
+      "image_prompt_2": "Low angle view of tower top showing expanded structure",
+      "footage_query": "sunset city",
+      "footage_query_2": "city skyline dusk",
+      "archive_query": "Eiffel Tower summer",
+      "photo_query": "Eiffel Tower sunset"
+    },
+    {
+      "narration": "Would you have guessed the iron lady stretches with the sun?",
+      "image_prompt": "Eiffel Tower bathed in warm sunlight, height emphasized, medium shot",
+      "image_prompt_2": "Panoramic view of Paris with tower standing tall",
+      "footage_query": "sunlit city",
+      "footage_query_2": "urban landscape",
+      "archive_query": "",
+      "photo_query": "Eiffel Tower golden"
+    }
+  ]
+}
