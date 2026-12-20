@@ -117,6 +117,7 @@ def make_short(hist):
         print("--- images")
         used_photos, credits, used_clips = set(), [], set()
         seen_q = set()
+        real_shots = []
         for i, s in enumerate(script["scenes"]):
             shots = []
             img = WORK / f"scene{i}.jpg"
@@ -154,15 +155,27 @@ def make_short(hist):
                 shots.append(("clip", clip))
                 if _needs_credit(fcredit):
                     credits.append(fcredit)
-            if not shots:                      # nothing real found: two AI shots
-                images.make_image(s["image_prompt"], img, seed=1000 * attempt + i)
-                shots.append(("ai", img))
-                img2 = WORK / f"scene{i}b.jpg"
-                try:
-                    images.make_image(s.get("image_prompt_2") or s["image_prompt"], img2, seed=1000 * attempt + i + 500)
-                    shots.append(("ai", img2))
-                except Exception as e:
-                    print(f"[image {i + 1}b] skipped: {str(e)[:120]}", flush=True)
+            if not shots:                      # nothing matched: still use REAL pictures (no AI images)
+                tw = script["topic"].split()
+                for k, q in enumerate([s.get("footage_query", ""), s.get("footage_query_2", ""), script["topic"], " ".join(script.get("title", "").split()[:4])]):
+                    if shots or not q.strip():
+                        continue
+                    try:
+                        c = stock.find_photo(q + (" " + script["topic"] if k < 2 else ""), img, used_photos)
+                    except Exception:
+                        c = None
+                    if c:
+                        shots.append(("photo", img))
+                        scenes[i]["credit"] = c if _needs_credit(c) else None
+                        if _needs_credit(c):
+                            credits.append(c)
+                if not shots and real_shots:   # reuse an earlier real picture/clip of this video from a different moment
+                    shots.append(real_shots[i % len(real_shots)])
+                    print(f"[scene {i + 1}] reusing an earlier real shot", flush=True)
+                if not shots:                  # very last resort
+                    images.make_image(s["image_prompt"], img, seed=1000 * attempt + i)
+                    shots.append(("ai", img))
+            real_shots.extend(x for x in shots if x[0] in ("photo", "clip"))
             scenes[i]["shots"] = shots
             print(f"[scene {i + 1}/{len(scenes)}] shots: {[k for k, _ in shots]}", flush=True)
 

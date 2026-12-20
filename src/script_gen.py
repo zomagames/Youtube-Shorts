@@ -167,6 +167,20 @@ _DEAD = set()          # models that refused or were rate limited in this run: d
 
 
 def _chat(messages, temperature=0.9, timeout=90):
+    """Tries every free model; if ALL fail (rate limits are often temporary) waits and tries the list again."""
+    err = None
+    for rnd in range(4):
+        try:
+            return _chat_once(messages, temperature, timeout)
+        except RuntimeError as e:
+            err = e
+            _DEAD.clear()
+            print(f"[script] all models failed (round {rnd + 1}), waiting before retrying", flush=True)
+            time.sleep(60)
+    raise err
+
+
+def _chat_once(messages, temperature=0.9, timeout=90):
     key = os.environ["OPENROUTER_API_KEY"]
     last = None
     for model in _free_models():
