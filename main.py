@@ -74,6 +74,7 @@ def make_short(hist):
     hint = ""
     if os.environ.get("FORCE_TOPIC"):
         hint = "The topic MUST be: " + os.environ["FORCE_TOPIC"]
+        os.environ["FORCE_TOPIC_HINT"] = hint + ". Be careful with exact numbers; if unsure, leave them out."
     if os.environ.get("FORCE_3D"):   # the Blender 3D format is off unless asked for (it looked too plain)
         try:
             return make_3d_short(hist)
@@ -81,7 +82,7 @@ def make_short(hist):
             print(f"[3d] failed, using the normal format instead: {str(e)[:300]}", flush=True)
     for attempt in range(1, 5):
         print(f"--- attempt {attempt}: writing script")
-        script = script_gen.generate_script(topics, hint)
+        script = script_gen.generate_script(topics, (hint + " " + os.environ.get("FORCE_TOPIC_HINT", "")).strip())
         ok, issues = script_gen.verify_facts(script)
         if not ok:
             print("[fact-check] rejected:", issues)
