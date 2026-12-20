@@ -16,6 +16,15 @@ def _clean(q):
     return re.sub(r"[^\w\s\-']", " ", q or "").strip()
 
 
+import time as _t
+_DL = [0.0]
+_SPENT = [0.0]
+
+
+def _over():
+    return _t.time() > _DL[0] > 0
+
+
 def _save(url, path, headers=None, timeout=150):
     """Streams the file with a hard total deadline so one slow server can never stall the whole run."""
     import time
@@ -153,6 +162,8 @@ def _nasa(query, path, used, min_s=4):
                      headers=HEADERS, timeout=30)
     r.raise_for_status()
     for it in (r.json().get("collection", {}).get("items") or [])[:15]:
+        if _over():
+            break
         d = (it.get("data") or [{}])[0]
         nid = "na" + str(d.get("nasa_id"))
         hay = ((d.get("title") or "") + " " + (d.get("description") or "") + " " + " ".join(d.get("keywords") or [])).lower()
@@ -212,6 +223,8 @@ def _archive_org(query, path, used, min_s=4):
         cols = cols if isinstance(cols, list) else [cols]
         lic = (d.get("licenseurl") or "").lower()
         free = "publicdomain" in lic or "creativecommons" in lic or any(c in ("nasa", "prelinger", "nasa_gsfc") for c in cols)
+        if _over():
+            break
         if not free or "ia" + ident in used:
             continue
         if toks and not all(t in (title + " " + ident).lower() for t in toks[:2]):
@@ -233,7 +246,21 @@ def _archive_org(query, path, used, min_s=4):
 
 def find_archive(query, path, used):
     """Historical footage of one specific event or object (NASA, Wikimedia Commons, Internet Archive). Strict matching."""
+    if _SPENT[0] > 240:                       # total time budget for archive searching in one video
+        return None
+    t0 = _t.time()
+    try:
+        return _find_archive(query, path, used, t0)
+    finally:
+        _SPENT[0] += _t.time() - t0
+        _DL[0] = 0.0
+
+
+def _find_archive(query, path, used, t0):
     for fn in (_nasa, _commons, _archive_org):
+        _DL[0] = _t.time() + 30
+        if _t.time() - t0 > 60:
+            break
         try:
             c = fn(query, path, used)
             if c and fn is not _archive_org and not _limit(path):
