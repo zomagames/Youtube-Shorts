@@ -1,126 +1,126 @@
 {
-  "topic": "Dyatlov Pass Incident",
-  "title": "Nine Hikers Died Mysteriously",
-  "description": "In 1959, nine experienced hikers died under strange circumstances in the Ural Mountains. What happened to them?",
+  "topic": "Radium Girls",
+  "title": "Glowing Paint Killed Women",
+  "description": "The dark story of women who suffered from radiation poisoning due to glowing paint. Their bravery led to significant changes in labor laws.",
   "tags": [
-    "Dyatlov Pass",
-    "Ural Mountains",
-    "hiking tragedy",
-    "mysterious death",
-    "Russian wilderness",
-    "unsolved mystery",
-    "outdoor adventure"
+    "Radium Girls",
+    "radiation poisoning",
+    "glowing paint",
+    "labor laws",
+    "women's rights",
+    "history",
+    "toxic substances"
   ],
   "scenes": [
     {
-      "narration": "Nine hikers died instantly.",
-      "image_prompt": "the Ural Mountains, a rugged snowy range, no buildings",
-      "image_prompt_2": "a close-up of snow-covered trees, branches bare",
-      "footage_query": "snowy mountains",
-      "footage_query_2": "winter forest",
+      "narration": "Women's faces glowed in the dark.",
+      "image_prompt": "a woman's face, glowing pale green in a dark room",
+      "image_prompt_2": "an extreme close-up of a glowing watch face",
+      "footage_query": "old factory",
+      "footage_query_2": "women working",
       "archive_query": "",
       "overlay": "",
-      "photo_query": "Ural Mountains range"
+      "photo_query": "Radium Girls"
     },
     {
-      "narration": "In February 1959, on Kholat Syakhl mountain...",
-      "image_prompt": "a map of the Ural Mountains, Kholat Syakhl marked",
-      "image_prompt_2": "a wide shot of the mountain, snowy peak",
-      "footage_query": "map navigation",
-      "footage_query_2": "mountain peak",
+      "narration": "In 1917, at the United States Radium factory.",
+      "image_prompt": "the United States Radium factory building, a large industrial structure",
+      "image_prompt_2": "a wide shot of women working at a factory table",
+      "footage_query": "factory workers",
+      "footage_query_2": "industrial building",
       "archive_query": "",
-      "overlay": "1959",
-      "photo_query": "Kholat Syakhl mountain"
+      "overlay": "1917",
+      "photo_query": "United States Radium factory"
     },
     {
-      "narration": "Nine experienced hikers began their trek.",
-      "image_prompt": "a group of hikers, backpacks on, walking in snow",
-      "image_prompt_2": "a close-up of hiking boots, snowshoes",
-      "footage_query": "hikers walking",
-      "footage_query_2": "snowshoes hiking",
-      "archive_query": "",
-      "overlay": "9 hikers",
-      "photo_query": "hiking group in snow"
-    },
-    {
-      "narration": "Their goal was to reach Otorten mountain.",
-      "image_prompt": "a signpost, Otorten mountain written on it",
-      "image_prompt_2": "a wide shot of Otorten mountain, snowy landscape",
-      "footage_query": "mountain signpost",
-      "footage_query_2": "mountain landscape",
-      "archive_query": "",
-      "overlay": "Otorten mountain",
-      "photo_query": "Otorten mountain"
-    },
-    {
-      "narration": "But they never made it, due to a strange event.",
-      "image_prompt": "a tent, torn and abandoned in the snow",
-      "image_prompt_2": "a close-up of torn fabric, snow inside",
-      "footage_query": "abandoned tent",
-      "footage_query_2": "torn fabric",
+      "narration": "They painted watch faces with glowing paint.",
+      "image_prompt": "a woman painting a watch face with a small brush",
+      "image_prompt_2": "a close-up of a watch face being painted",
+      "footage_query": "painting watches",
+      "footage_query_2": "watch faces",
       "archive_query": "",
       "overlay": "",
-      "photo_query": "abandoned tent in snow"
+      "photo_query": "glowing watch face"
     },
     {
-      "narration": "The hikers' bodies were found, with bizarre injuries.",
-      "image_prompt": "a forensic image, bodies with injuries marked",
-      "image_prompt_2": "a close-up of injuries, bruising and burns",
-      "footage_query": "forensic analysis",
-      "footage_query_2": "injury examination",
+      "narration": "The paint contained radium, a toxic substance.",
+      "image_prompt": "a vial of glowing radium, a bright green liquid",
+      "image_prompt_2": "a scientist in a lab coat holding a vial of radium",
+      "footage_query": "radium vial",
+      "footage_query_2": "scientist lab",
       "archive_query": "",
       "overlay": "",
-      "photo_query": "Dyatlov Pass incident bodies"
+      "photo_query": "radium"
     },
     {
-      "narration": "The investigation found no explanation.",
-      "image_prompt": "a detective, looking at clues and maps",
-      "image_prompt_2": "a close-up of clues, notes and photographs",
-      "footage_query": "detective investigation",
-      "footage_query_2": "crime scene analysis",
+      "narration": "The women were told to moisten their brushes with their tongues.",
+      "image_prompt": "a woman moistening her brush with her tongue",
+      "image_prompt_2": "a close-up of a woman's tongue touching a brush",
+      "footage_query": "woman painting",
+      "footage_query_2": "tongue brush",
       "archive_query": "",
       "overlay": "",
-      "photo_query": "investigation notes"
+      "photo_query": "paintbrush"
     },
     {
-      "narration": "Theories include military tests and yeti attacks.",
-      "image_prompt": "a military base, radar and equipment visible",
-      "image_prompt_2": "a close-up of military equipment, buttons and screens",
-      "footage_query": "military base",
-      "footage_query_2": "military equipment",
+      "narration": "This caused them to ingest small amounts of radium daily.",
+      "image_prompt": "a woman swallowing, with a glowing paintbrush in the background",
+      "image_prompt_2": "a close-up of a woman's mouth opening",
+      "footage_query": "woman swallowing",
+      "footage_query_2": "radiation warning",
       "archive_query": "",
       "overlay": "",
-      "photo_query": "military radar equipment"
+      "photo_query": "radiation symbol"
     },
     {
-      "narration": "But the real cause remains a mystery.",
-      "image_prompt": "a question mark, on a black background",
-      "image_prompt_2": "a close-up of a question mark, glowing",
-      "footage_query": "question mark",
-      "footage_query_2": "mystery symbol",
+      "narration": "The radium built up in their bodies, causing radiation poisoning.",
+      "image_prompt": "a woman's bones, glowing with radiation",
+      "image_prompt_2": "a close-up of a woman's face, with a green glow",
+      "footage_query": "radiation poisoning",
+      "footage_query_2": "glowing bones",
       "archive_query": "",
       "overlay": "",
-      "photo_query": ""
+      "photo_query": "radiation poisoning"
     },
     {
-      "narration": "The incident has become a famous unsolved case.",
-      "image_prompt": "a book, about the Dyatlov Pass incident",
-      "image_prompt_2": "a close-up of book pages, text and images",
-      "footage_query": "book pages",
-      "footage_query_2": "book reading",
+      "narration": "The women suffered from anemia, bone cancer, and necrosis of the jaw.",
+      "image_prompt": "a woman's jaw, with a large hole from necrosis",
+      "image_prompt_2": "a close-up of a woman's face, with a sad expression",
+      "footage_query": "necrosis of the jaw",
+      "footage_query_2": "woman in hospital",
       "archive_query": "",
       "overlay": "",
-      "photo_query": "Dyatlov Pass incident book"
+      "photo_query": "necrosis of the jaw"
     },
     {
-      "narration": "What do you think happened to the hikers?",
-      "image_prompt": "the Ural Mountains, a rugged snowy range, no buildings",
-      "image_prompt_2": "a close-up of snow-covered trees, branches bare",
-      "footage_query": "snowy mountains",
-      "footage_query_2": "winter forest",
+      "narration": "Their cases led to changes in labor laws and workers' rights.",
+      "image_prompt": "a woman holding a sign, protesting for workers' rights",
+      "image_prompt_2": "a close-up of a woman's hand, holding a sign",
+      "footage_query": "workers' rights protest",
+      "footage_query_2": "labor laws",
       "archive_query": "",
       "overlay": "",
-      "photo_query": "Ural Mountains range"
+      "photo_query": "workers' rights"
+    },
+    {
+      "narration": "The Radium Girls' bravery and suffering were not in vain.",
+      "image_prompt": "a woman standing, with a cityscape in the background",
+      "image_prompt_2": "a close-up of a woman's face, with a determined expression",
+      "footage_query": "woman standing",
+      "footage_query_2": "cityscape",
+      "archive_query": "",
+      "overlay": "",
+      "photo_query": "Radium Girls memorial"
+    },
+    {
+      "narration": "Would you have guessed that glowing paint could be so deadly?",
+      "image_prompt": "a glowing watch face, with a skull in the background",
+      "image_prompt_2": "a close-up of a glowing watch face",
+      "footage_query": "glowing watch face",
+      "footage_query_2": "skull",
+      "archive_query": "",
+      "overlay": "",
+      "photo_query": "glowing paint"
     }
   ]
 }
