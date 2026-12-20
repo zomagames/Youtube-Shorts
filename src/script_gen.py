@@ -174,10 +174,30 @@ def _chat(messages, temperature=0.9, timeout=90):
             return _chat_once(messages, temperature, timeout)
         except RuntimeError as e:
             err = e
+            try:
+                return _cloudflare_chat(messages, temperature)     # second free source when OpenRouter is rate limited
+            except Exception as ce:
+                print(f"[script] cloudflare fallback failed: {str(ce)[:150]}", flush=True)
             _DEAD.clear()
             print(f"[script] all models failed (round {rnd + 1}), waiting before retrying", flush=True)
             time.sleep(60)
     raise err
+
+
+def _cloudflare_chat(messages, temperature=0.9):
+    tok, acc = os.environ.get("CF_API_TOKEN"), os.environ.get("CF_ACCOUNT_ID")
+    if not tok or not acc:
+        raise RuntimeError("no Cloudflare credentials")
+    for model in ("@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct"):
+        r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}",
+                          headers={"Authorization": f"Bearer {tok}"},
+                          json={"messages": messages, "temperature": temperature, "max_tokens": 4096}, timeout=120)
+        if r.status_code == 200:
+            res = (r.json().get("result") or {}).get("response") or ""
+            if res.strip():
+                return "cloudflare/" + model, res
+        print(f"[script] cloudflare {model}: HTTP {r.status_code}", flush=True)
+    raise RuntimeError("cloudflare chat failed")
 
 
 def _chat_once(messages, temperature=0.9, timeout=90):
