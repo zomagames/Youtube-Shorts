@@ -285,7 +285,7 @@ def _find_archive(query, path, used, t0):
 
 def find_clip(query, path, used, alt="", context="", topic=""):
     """Returns a credit string, or None when no matching clip was found."""
-    sources = [_pexels, _pixabay, _nasa, _commons]
+    sources = [_pexels, _pixabay]       # NASA/Commons only for specific archive queries (they matched loosely here)
     for fn in sources:
         try:
             c = fn(query, path, used, alt=alt, context=context, topic=topic) if fn is _pixabay else fn(query, path, used)

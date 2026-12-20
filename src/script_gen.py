@@ -194,6 +194,8 @@ def _cloudflare_chat(messages, temperature=0.9):
                           json={"messages": messages, "temperature": temperature, "max_tokens": 4096}, timeout=120)
         if r.status_code == 200:
             res = (r.json().get("result") or {}).get("response") or ""
+            if not isinstance(res, str):
+                res = json.dumps(res)
             if res.strip():
                 return "cloudflare/" + model, res
         print(f"[script] cloudflare {model}: HTTP {r.status_code}", flush=True)

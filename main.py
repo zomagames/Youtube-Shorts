@@ -161,7 +161,7 @@ def make_short(hist):
                     if shots or not q.strip():
                         continue
                     try:
-                        c = stock.find_photo(q + (" " + script["topic"] if k < 2 else ""), img, used_photos)
+                        c = stock.find_photo(q, img, used_photos)
                     except Exception:
                         c = None
                     if c:
