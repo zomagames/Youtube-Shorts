@@ -53,6 +53,8 @@ Do NOT reuse these recent topics:
 {recent}
 
 Rules:
+- Pick a NARROW, specific story (one named event, object, person-free mystery or experiment), not a broad subject:
+  'The 1969 Great Molasses-style flood of one town' beats 'History of floods'.
 - Only use facts you are highly confident are true and widely documented. Do not invent
   dates, numbers, names or quotes. If unsure about a detail, leave it out or pick another fact.
 - Scene 1 is a HOOK of at most 10 words that opens a curiosity gap: a bold true claim or a question the
