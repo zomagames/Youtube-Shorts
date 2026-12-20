@@ -103,6 +103,8 @@ def _pixabay(query, path, used, min_s=4, alt="", context="", topic=""):
         tt = {w for w in _tokens(topic) if len(w) >= 4}
         if tt and not any(w in text for w in tt):          # generic stock must still be about the video's subject
             continue
+        if q1 and not any(w in text for w in q1):          # the clip must be about the scene's own subject
+            continue
         need = 2 if len(ctx) >= 4 else 1                  # must share words with what the narrator actually says
         if ctx and sum(t in text for t in ctx) < need:
             continue
