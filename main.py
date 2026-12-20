@@ -80,7 +80,7 @@ def make_short(hist):
             return make_3d_short(hist)
         except Exception as e:
             print(f"[3d] failed, using the normal format instead: {str(e)[:300]}", flush=True)
-    for attempt in range(1, 5):
+    for attempt in range(1, 7):
         print(f"--- attempt {attempt}: writing script")
         script = script_gen.generate_script(topics, (hint + " " + os.environ.get("FORCE_TOPIC_HINT", "")).strip())
         ok, issues = script_gen.verify_facts(script)
@@ -88,6 +88,8 @@ def make_short(hist):
             print("[fact-check] rejected:", issues)
             topics.append(script["topic"])  # do not pick it again this run
             hint = "Previous attempt was rejected by a fact-checker. Choose a different, extremely well-known fact."
+            if attempt >= 2:
+                hint += " Pick a famous, thoroughly documented event (Apollo missions, Titanic, Hindenburg, Chernobyl, Wright brothers, Great Fire of London, Pompeii...) and state ONLY the basic facts you are 100% sure of; no exact minute counts or small numbers."
             continue
 
         if WORK.exists():
@@ -167,7 +169,7 @@ def make_short(hist):
         print(f"[video] {OUT} ({dur:.1f}s)")
         script["credits"] = sorted(set(credits))
         return script, dur
-    raise RuntimeError("Could not produce a good Short after 4 attempts")
+    raise RuntimeError("Could not produce a good Short after 6 attempts")
 
 
 JOB = ROOT / "job"

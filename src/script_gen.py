@@ -155,10 +155,15 @@ def _free_models():
     return ids
 
 
+_DEAD = set()          # models that refused or were rate limited in this run: do not waste time on them again
+
+
 def _chat(messages, temperature=0.9, timeout=90):
     key = os.environ["OPENROUTER_API_KEY"]
     last = None
     for model in _free_models():
+        if model in _DEAD:
+            continue
         for attempt in range(2):
             try:
                 r = requests.post(
@@ -187,6 +192,7 @@ def _chat(messages, temperature=0.9, timeout=90):
             except Exception as e:  # network, bad payload...
                 last = f"{model}: {str(e)[:200]}"
                 time.sleep(2)
+        _DEAD.add(model)
         print(f"[script] model failed, trying next: {last}", flush=True)
     raise RuntimeError(f"All OpenRouter models failed. Last error: {last}")
 
