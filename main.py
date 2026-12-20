@@ -286,10 +286,26 @@ def delete_last():
     print(f"Deleted {v['id']} ({v['title']})")
 
 
+def delete_old(before="2026-12-11"):
+    """Removes the weak early still-image videos (user approved)."""
+    from src import upload
+
+    hist = load_history()
+    for v in hist["videos"]:
+        if v.get("status") == "live" and v.get("date", "9") < before:
+            try:
+                upload.delete(v["id"])
+                v["status"] = "deleted"
+                print(f"Deleted {v['id']} ({v['title']})", flush=True)
+            except Exception as e:
+                print(f"Could not delete {v['id']}: {str(e)[:150]}", flush=True)
+    save_history(hist)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("action", nargs="?", default="post",
-                    choices=["post", "dry-run", "delete-last", "repost", "prepare", "finish", "finish-dry", "stats"])
+                    choices=["post", "dry-run", "delete-last", "repost", "prepare", "finish", "finish-dry", "stats", "delete-old"])
     a = ap.parse_args()
     if a.action == "post":
         post(dry=False)
@@ -297,6 +313,8 @@ if __name__ == "__main__":
         post(dry=True)
     elif a.action == "delete-last":
         delete_last()
+    elif a.action == "delete-old":
+        delete_old()
     elif a.action == "stats":
         from src import upload
 
