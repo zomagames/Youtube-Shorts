@@ -29,8 +29,8 @@ def matches(path, subject, narration=""):
         return None
     try:
         img = open(_frame(path), "rb").read()
-        prompt = (f"Question: does this picture show or clearly relate to: {subject}? "
-                  "Answer with exactly one word, yes or no.")
+        prompt = (f"Is this picture CLEARLY UNRELATED to: {subject}? Old archive photos, people, places, objects, documents and "
+                  "scenes that could plausibly illustrate that subject count as related. Answer with exactly one word, yes or no.")
         r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{MODEL}",
                           headers={"Authorization": "Bearer " + tok},
                           json={"messages": [{"role": "user", "content": [
@@ -44,10 +44,10 @@ def matches(path, subject, narration=""):
         res = r.json().get("result") or {}
         ans = (((res.get("choices") or [{}])[0].get("message") or {}).get("content") or res.get("response") or "").strip().lower()
         print(f"[verify] '{subject}' -> {ans[:20]}", flush=True)
-        if ans.startswith("yes"):
-            return True
-        if ans.startswith("no"):
+        if ans.startswith("yes"):       # yes = clearly unrelated
             return False
+        if ans.startswith("no"):
+            return True
         return None
     except Exception as e:
         _BROKEN[0] += 1
