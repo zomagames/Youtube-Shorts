@@ -24,3 +24,5 @@ def env(name, default=None, required=False):
     if required and not val:
         raise RuntimeError(f"Missing required environment variable: {name}")
     return val
+
+AURA_SPEAKER = os.environ.get("AURA_SPEAKER", "helios")   # "" = use the Edge voice above instead

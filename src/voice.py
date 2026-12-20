@@ -1,10 +1,11 @@
 """Free text-to-speech with edge-tts, including word timings for captions."""
 import asyncio
+import os
 import subprocess
 
 import edge_tts
 
-from .config import VOICE, VOICE_PITCH, VOICE_RATE
+from .config import AURA_SPEAKER, VOICE, VOICE_PITCH, VOICE_RATE
 
 
 async def _synth(text, path):
@@ -33,7 +34,7 @@ def _probe(path):
 def _estimate(text, total):
     """Fallback if the service returned no word timings: spread words by length."""
     ws = text.split()
-    weights = [max(len(w), 2) for w in ws]
+    weights = [max(len(w), 2) + (5 if w.endswith((",", ";", ":")) else 0) + (9 if w.endswith((".", "?", "!")) else 0) for w in ws]
     scale = total / sum(weights)
     t, words = 0.0, []
     for w, wt in zip(ws, weights):
@@ -42,8 +43,33 @@ def _estimate(text, total):
     return words
 
 
+def _aura(text, path):
+    """Natural-sounding Deepgram Aura voice through Cloudflare Workers AI (free tier). No word timings: they are estimated."""
+    import requests
+
+    acc, tok = os.environ.get("CF_ACCOUNT_ID"), os.environ.get("CF_API_TOKEN")
+    if not acc or not tok:
+        raise RuntimeError("no Cloudflare credentials")
+    r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/@cf/deepgram/aura-1",
+                      headers={"Authorization": "Bearer " + tok},
+                      json={"text": text, "speaker": AURA_SPEAKER, "encoding": "mp3"}, timeout=120)
+    r.raise_for_status()
+    if len(r.content) < 3000:
+        raise RuntimeError("empty audio")
+    with open(path, "wb") as f:
+        f.write(r.content)
+
+
 def synth_scene(text, path):
     """Write an mp3 for one scene. Returns (word_timings, duration_seconds)."""
+    if AURA_SPEAKER:
+        for _ in range(2):
+            try:
+                _aura(text, path)
+                dur = _probe(path)
+                return _estimate(text, dur), dur
+            except Exception as e:
+                print(f"[voice] aura failed, trying again/falling back: {str(e)[:120]}", flush=True)
     last = None
     for _ in range(3):
         try:
