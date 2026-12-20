@@ -70,7 +70,10 @@ def _wikipedia(topic):
                 titles += [i["title"] for i in p.get("images", []) if i["title"].lower().endswith((".jpg", ".jpeg", ".png"))]
         except Exception:
             continue
-    return _commons_items(list(dict.fromkeys(titles))[:80])
+    items = _commons_items(list(dict.fromkeys(titles))[:80])
+    for it in items:
+        it["trusted"] = True            # used in the topic's own Wikipedia article: relevant by construction
+    return items
 
 
 def _commons_search(query):
@@ -117,13 +120,13 @@ def build(topic, queries, work, want=16):
     print(f"[pool] {len(cands)} candidate pictures for '{topic}'", flush=True)
     pool, checked = [], 0
     for it in cands:
-        if len(pool) >= want or checked >= 40:
+        if len(pool) >= want or checked >= 30:
             break
         path = work / f"pool{len(pool)}_{checked}.jpg"
         if not _download(it["url"], path):
             continue
         checked += 1
-        ok = verify.matches(path, topic)
+        ok = True if it.get("trusted") else verify.matches(path, topic)   # saves free AI quota
         if ok is False:
             continue
         it["path"] = path
