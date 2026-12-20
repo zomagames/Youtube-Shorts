@@ -1,96 +1,165 @@
 {
-  "topic": "Toynbee Tiles",
-  "title": "Mysterious Tiles Appearing",
-  "description": "Toynbee Tiles are a series of mysterious tiles found embedded in roads across the United States and parts of South America, bearing a cryptic message. Their origin and purpose remain unknown.",
+  "topic": "Darvaza Crater",
+  "title": "Gates of Hell Burn Non-Stop",
+  "description": "A giant hole in the desert has been on fire since 1971. What caused this phenomenon?",
   "tags": [
-    "Toynbee Tiles",
-    "mystery",
-    "tiles",
-    "roads",
-    "cryptic message",
-    "unknown origin",
-    "unsolved"
+    "Darvaza Crater",
+    "Gates of Hell",
+    "Turkmenistan",
+    "natural gas",
+    "eternal fire",
+    "desert wonders"
   ],
   "scenes": [
     {
-      "narration": "Tiles in the road.",
-      "image_prompt": "a grey asphalt road with a strange tile, close-up",
-      "image_prompt_2": "the same road, wide shot with cars",
-      "footage_query": "road tiles",
-      "footage_query_2": "asphalt closeup",
+      "narration": "The world's longest-burning fire.",
+      "image_prompt": "the Darvaza Crater, a large burning hole in the desert",
+      "image_prompt_2": "close-up of flames in the crater",
+      "footage_query": "desert fire",
+      "footage_query_2": "burning hole",
       "archive_query": "",
       "overlay": "",
-      "photo_query": "Toynbee Tiles"
+      "photo_query": "Darvaza Crater"
     },
     {
-      "narration": "In 1980s, Philadelphia, they started appearing.",
-      "image_prompt": "the city of Philadelphia, aerial view",
-      "image_prompt_2": "a map of Philadelphia, zoomed in",
-      "footage_query": "Philadelphia city",
-      "footage_query_2": "city map",
+      "narration": "Located in Turkmenistan, Central Asia.",
+      "image_prompt": "map of Turkmenistan with the crater marked",
+      "image_prompt_2": "satellite view of the crater",
+      "footage_query": "map animation",
+      "footage_query_2": "satellite imagery",
       "archive_query": "",
-      "overlay": "1980s",
-      "photo_query": "Philadelphia streets"
+      "overlay": "Turkmenistan",
+      "photo_query": "Turkmenistan map"
     },
     {
-      "narration": "With cryptic messages, like 'Toynbee Idea'.",
-      "image_prompt": "a close-up of a Toynbee Tile, with the message visible",
-      "image_prompt_2": "the same tile, from a different angle",
-      "footage_query": "tile message",
-      "footage_query_2": "cryptic signs",
+      "narration": "In 1971, a drilling rig collapsed.",
+      "image_prompt": "drilling rig in the desert",
+      "image_prompt_2": "collapsed drilling rig",
+      "footage_query": "oil rig",
+      "footage_query_2": "drilling equipment",
       "archive_query": "",
-      "overlay": "'Toynbee Idea'",
-      "photo_query": "Toynbee Tile message"
+      "overlay": "1971",
+      "photo_query": "drilling rig collapse"
     },
     {
-      "narration": "Their purpose, a mystery, sparked investigations.",
-      "image_prompt": "a detective, or a person investigating, in a library",
-      "image_prompt_2": "the same person, looking at a tile",
-      "footage_query": "detective work",
-      "footage_query_2": "investigation",
-      "archive_query": "",
-      "overlay": "",
-      "photo_query": "detective investigating"
-    },
-    {
-      "narration": "Because they seemed to be linked to a movie.",
-      "image_prompt": "a film reel, or a movie camera",
-      "image_prompt_2": "a movie theater, empty",
-      "footage_query": "movie camera",
-      "footage_query_2": "film reel",
+      "narration": "Releasing toxic gas into the air.",
+      "image_prompt": "gas leaking from the ground",
+      "image_prompt_2": "close-up of gas leak",
+      "footage_query": "gas leak",
+      "footage_query_2": "toxic fumes",
       "archive_query": "",
       "overlay": "",
-      "photo_query": "movie film reel"
+      "photo_query": "gas leak"
     },
     {
-      "narration": "But the truth behind them remains unknown.",
-      "image_prompt": "a question mark, or a puzzle piece",
-      "image_prompt_2": "the same puzzle piece, with other pieces around it",
-      "footage_query": "question mark",
-      "footage_query_2": "puzzle pieces",
+      "narration": "To prevent explosion, they lit it.",
+      "image_prompt": "person lighting the gas",
+      "image_prompt_2": "flames erupting from the ground",
+      "footage_query": "lighting fire",
+      "footage_query_2": "explosion prevention",
       "archive_query": "",
       "overlay": "",
-      "photo_query": ""
+      "photo_query": "gas fire"
     },
     {
-      "narration": "With over 600 tiles found, in two continents.",
-      "image_prompt": "a map of the United States and South America, with markers",
-      "image_prompt_2": "the same map, zoomed out",
-      "footage_query": "map markers",
-      "footage_query_2": "continent map",
+      "narration": "Expecting it to burn off in weeks.",
+      "image_prompt": "calendar with weeks marked",
+      "image_prompt_2": "clock ticking",
+      "footage_query": "calendar animation",
+      "footage_query_2": "time passing",
       "archive_query": "",
-      "overlay": "600 tiles",
-      "photo_query": "map of United States and South America"
+      "overlay": "weeks",
+      "photo_query": "calendar"
     },
     {
-      "narration": "Would you have guessed that?",
-      "image_prompt": "the same road, with a tile, at sunset",
-      "image_prompt_2": "the same road, at night",
-      "footage_query": "road at sunset",
-      "footage_query_2": "road at night",
+      "narration": "But it's still burning today.",
+      "image_prompt": "the Darvaza Crater, burning after decades",
+      "image_prompt_2": "close-up of long-burning flames",
+      "footage_query": "long-term fire",
+      "footage_query_2": "eternal flames",
       "archive_query": "",
       "overlay": "",
-      "photo_query": "Toynbee Tiles at sunset"
+      "photo_query": "Darvaza Crater fire"
+    },
+    {
+      "narration": "Due to the rich natural gas reserves.",
+      "image_prompt": "natural gas reserves diagram",
+      "image_prompt_2": "gas pipeline",
+      "footage_query": "gas pipeline",
+      "footage_query_2": "natural gas",
+      "archive_query": "",
+      "overlay": "",
+      "photo_query": "natural gas reserves"
+    },
+    {
+      "narration": "Which meant a constant fuel supply.",
+      "image_prompt": "fuel tank",
+      "image_prompt_2": "gas flowing",
+      "footage_query": "fuel supply",
+      "footage_query_2": "gas flow",
+      "archive_query": "",
+      "overlay": "",
+      "photo_query": "fuel tank"
+    },
+    {
+      "narration": "So the fire never runs out of energy.",
+      "image_prompt": "fire burning steadily",
+      "image_prompt_2": "energy gauge full",
+      "footage_query": "steady fire",
+      "footage_query_2": "energy supply",
+      "archive_query": "",
+      "overlay": "",
+      "photo_query": "steady fire"
+    },
+    {
+      "narration": "Now a popular tourist attraction.",
+      "image_prompt": "tourists visiting the Darvaza Crater",
+      "image_prompt_2": "tourist taking a photo",
+      "footage_query": "tourist attraction",
+      "footage_query_2": "travel destination",
+      "archive_query": "",
+      "overlay": "",
+      "photo_query": "Darvaza Crater tourism"
+    },
+    {
+      "narration": "The crater is about 230 feet wide.",
+      "image_prompt": "crater size comparison",
+      "image_prompt_2": "measuring tape",
+      "footage_query": "crater size",
+      "footage_query_2": "measurement",
+      "archive_query": "",
+      "overlay": "230 feet",
+      "photo_query": "crater size"
+    },
+    {
+      "narration": "And 65 feet deep.",
+      "image_prompt": "crater depth comparison",
+      "image_prompt_2": "depth measurement",
+      "footage_query": "crater depth",
+      "footage_query_2": "depth gauge",
+      "archive_query": "",
+      "overlay": "65 feet",
+      "photo_query": "crater depth"
+    },
+    {
+      "narration": "The fire has been burning for 51 years.",
+      "image_prompt": "calendar with 51 years marked",
+      "image_prompt_2": "clock ticking",
+      "footage_query": "long-term calendar",
+      "footage_query_2": "time passing",
+      "archive_query": "",
+      "overlay": "51 years",
+      "photo_query": "calendar"
+    },
+    {
+      "narration": "Would you expect a fire to burn that long?",
+      "image_prompt": "the Darvaza Crater, still burning",
+      "image_prompt_2": "close-up of long-burning flames",
+      "footage_query": "long-term fire",
+      "footage_query_2": "eternal flames",
+      "archive_query": "",
+      "overlay": "",
+      "photo_query": "Darvaza Crater fire"
     }
   ]
 }
