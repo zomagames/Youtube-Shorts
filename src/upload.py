@@ -52,3 +52,17 @@ def upload(path, title, description, tags):
 
 def delete(video_id):
     _service().videos().delete(id=video_id).execute()
+
+
+def stats(video_ids):
+    """Views, likes and comments for the given video ids (YouTube Data API, same login as the uploads)."""
+    yt = _service()
+    out = {}
+    for i in range(0, len(video_ids), 50):
+        r = yt.videos().list(part="statistics,snippet,status", id=",".join(video_ids[i:i + 50])).execute()
+        for v in r.get("items", []):
+            st = v.get("statistics", {})
+            out[v["id"]] = {"title": v["snippet"]["title"], "published": v["snippet"]["publishedAt"],
+                            "privacy": v["status"]["privacyStatus"], "views": int(st.get("viewCount", 0)),
+                            "likes": int(st.get("likeCount", 0)), "comments": int(st.get("commentCount", 0))}
+    return out
