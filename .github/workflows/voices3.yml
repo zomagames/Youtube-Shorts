@@ -1,0 +1,36 @@
+name: Voice samples 3 (Cloudflare Aura)
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: Aura samples
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          mkdir -p voice-samples3
+          python - <<'PY'
+          import os, requests
+          text = "In nineteen thirty-two, Australia sent soldiers with machine guns to fight twenty thousand emus. The birds scattered, shrugged off the bullets, and kept running. After weeks of battle, the military withdrew. So why did the emus win?"
+          for sp in ["helios", "orpheus", "orion", "perseus", "zeus", "arcas"]:
+              r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CF_ACCOUNT_ID']}/ai/run/@cf/deepgram/aura-1",
+                  headers={"Authorization": "Bearer " + os.environ["CF_API_TOKEN"]},
+                  json={"text": text, "speaker": sp, "encoding": "mp3"}, timeout=120)
+              print(sp, r.status_code, r.headers.get("content-type"), len(r.content), r.content[:80] if r.status_code != 200 else "")
+              if r.status_code == 200 and len(r.content) > 5000:
+                  open(f"voice-samples3/aura-{sp}.mp3", "wb").write(r.content)
+          PY
+      - name: Save
+        run: |
+          git config user.name shorts-bot; git config user.email bot@users.noreply.github.com
+          git add voice-samples3; git commit -m "voice samples 3" || true
+          git pull --rebase -X theirs origin main; git push
