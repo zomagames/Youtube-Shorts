@@ -28,13 +28,13 @@ def _over():
 def _save(url, path, headers=None, timeout=150):
     """Streams the file with a hard total deadline so one slow server can never stall the whole run."""
     import time
-    end = time.time() + min(timeout, 90)
+    end = time.time() + min(timeout, 110)
     buf = bytearray()
     with requests.get(url, headers=headers, timeout=20, stream=True) as d:
         d.raise_for_status()
         for chunk in d.iter_content(262144):
             buf += chunk
-            if time.time() > end or len(buf) > 80_000_000:
+            if time.time() > end or len(buf) > 250_000_000:
                 print("[footage] download too slow/large, skipped", flush=True)
                 return False
     if len(buf) < 100000:
@@ -188,13 +188,14 @@ def _limit(path, max_s=40):
     import subprocess
 
     try:
-        d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+        d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
                                  capture_output=True, text=True, timeout=30).stdout.strip() or 0)
     except Exception:
         return True
     if d > 600:
         return False                               # a whole documentary: not an event clip
     if d > max_s + 5:
+        path = str(path)
         tmp = path + ".cut.mp4"
         start = min(d * 0.1, 30)
         r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{start:.1f}", "-i", path, "-t", str(max_s),

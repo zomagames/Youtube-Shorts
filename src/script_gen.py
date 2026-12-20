@@ -91,7 +91,8 @@ Rules:
 - Each scene also has archive_query: if real HISTORICAL or DOCUMENTARY VIDEO of the exact event or object that
   this scene talks about probably exists (NASA footage, newsreels, famous experiments), give its specific name
   in 2-5 words, such as 'Apollo 15 hammer feather', 'Great Molasses Flood', 'Hindenburg disaster', 'Tacoma
-  Narrows Bridge collapse'. Otherwise "". Give it for as many scenes as honestly fit.
+  Narrows Bridge collapse'. Otherwise "". Give it for as many scenes as honestly fit. NEVER generic ones like 'NASA footage' or 'old film': it must contain
+  the proper name of the event, mission or object.
 - Each scene also has a photo_query: the MOST SPECIFIC real, photographable thing that the narration of that
   scene names, 2-5 words, exactly as it would be titled on Wikipedia/Wikimedia Commons: for example
   'Mary Celeste ship', 'Armillaria ostoyae', 'Emu War Australia', 'Great Pyramid of Giza', 'magnetron',
@@ -205,6 +206,8 @@ def _validate(d):
         s["footage_query"] = str(s.get("footage_query") or "").strip()[:50]
         s["footage_query_2"] = str(s.get("footage_query_2") or "").strip()[:50]
         s["archive_query"] = str(s.get("archive_query") or "").strip()[:60]
+        if len([w for w in re.findall(r"[A-Za-z0-9]{3,}", s["archive_query"].lower()) if w not in ("nasa", "footage", "video", "film", "old", "documentary", "historical", "archive", "newsreel")]) < 2:
+            s["archive_query"] = ""
         s["image_prompt_2"] = str(s.get("image_prompt_2") or "").strip() or s["image_prompt"] + ", extreme close-up detail"
     words = sum(len(s["narration"].split()) for s in scenes)
     if not 85 <= words <= 250:
