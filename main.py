@@ -13,7 +13,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from src import verify, footage, images, scale3d, script_gen, stock, video, voice
+from src import pool as pictures, verify, footage, images, scale3d, script_gen, stock, video, voice
 from src.config import MAX_SECONDS, MIN_SECONDS
 
 ROOT = Path(__file__).parent
@@ -118,6 +118,9 @@ def make_short(hist):
         used_photos, credits, used_clips = set(), [], set()
         seen_q = set()
         real_shots = []
+        missing = 0
+        used_pool = set()
+        pool = pictures.build(script["topic"], [x.get("photo_query", "") for x in script["scenes"] if x.get("photo_query")], WORK)
         for i, s in enumerate(script["scenes"]):
             shots = []
             img = WORK / f"scene{i}.jpg"
@@ -161,31 +164,25 @@ def make_short(hist):
                 shots.append(("clip", clip))
                 if _needs_credit(fcredit):
                     credits.append(fcredit)
-            if not shots:                      # nothing matched: still use REAL pictures (no AI images)
-                tw = script["topic"].split()
-                for k, q in enumerate([script["topic"], " ".join(script.get("title", "").split()[:4])]):
-                    if shots or not q.strip():
-                        continue
-                    try:
-                        c = stock.find_photo(q, img, used_photos)
-                    except Exception:
-                        c = None
-                    if c and verify.matches(img, script["topic"]) is False:
-                        c = None
-                    if c:
-                        shots.append(("photo", img))
-                        scenes[i]["credit"] = c if _needs_credit(c) else None
-                        if _needs_credit(c):
-                            credits.append(c)
-                if not shots and real_shots:   # reuse an earlier real picture/clip of this video from a different moment
-                    shots.append(real_shots[i % len(real_shots)])
-                    print(f"[scene {i + 1}] reusing an earlier real shot", flush=True)
-                if not shots:                  # very last resort
-                    images.make_image(s["image_prompt"], img, seed=1000 * attempt + i)
-                    shots.append(("ai", img))
+            if not any(k == "photo" for k, _ in shots):     # a different real, verified picture of the topic for this scene
+                pick = pictures.best_for(pool, used_pool | {"c:" + x for x in used_photos}, s.get("narration", "") + " " + s.get("photo_query", ""))
+                if pick:
+                    used_pool.add(pick["id"])
+                    shots.insert(0, ("photo", pick["path"]))
+                    if _needs_credit(pick["credit"]):
+                        credits.append(pick["credit"])
+            if not shots:
+                missing += 1
+                print(f"[scene {i + 1}] no real picture or clip found", flush=True)
             real_shots.extend(x for x in shots if x[0] in ("photo", "clip"))
             scenes[i]["shots"] = shots
             print(f"[scene {i + 1}/{len(scenes)}] shots: {[k for k, _ in shots]}", flush=True)
+
+        if missing:                       # never fill gaps with AI images or repeats: pick another topic instead
+            print(f"[reject] {missing} scene(s) without a real picture: choosing another topic", flush=True)
+            topics.append(script["topic"])
+            hint = "Choose a topic with many well-known real photographs (historic events, places, famous objects)."
+            continue
 
         print("--- video")
         dur = video.build_video(scenes, WORK, OUT, MUSIC)
