@@ -1,95 +1,66 @@
 {
-  "topic": "Pale Blue Dot",
-  "title": "Earth Was a Tiny Speck Photographed from Billions Away",
-  "description": "In 1990 Voyager 1 captured Earth as a faint dot from 6 billion km, sparking awe and the famous Pale Blue Dot image.",
+  "topic": "Iceland Lava Stop",
+  "title": "They Stopped Lava with Seawater",
+  "description": "In 1973, Iceland used seawater hoses to cool a volcanic flow, creating new land and saving a harbor.",
   "tags": [
-    "space",
-    "Voyager",
-    "PaleBlueDot",
-    "environment",
-    "NASA",
-    "science"
+    "Iceland",
+    "volcano",
+    "lava",
+    "science",
+    "history",
+    "nature",
+    "surprising"
   ],
   "scenes": [
     {
-      "narration": "Earth was once a tiny speck photographed from billions away",
-      "image_prompt": "a tiny glowing dot representing Earth centered in a dark star-filled space",
-      "image_prompt_2": "extreme close-up of the speck showing faint blue-white color",
-      "footage_query": "space stars",
-      "footage_query_2": "deep space",
+      "narration": "They halted lava flow with seawater, saving the town quickly.",
+      "image_prompt": "lava flowing down volcanic slope, wide angle",
+      "image_prompt_2": "close-up of cooling lava crust with steam rising",
+      "footage_query": "lava flow",
+      "footage_query_2": "volcano eruption",
+      "archive_query": "Eldfell eruption 1973",
+      "overlay": "1973",
+      "photo_query": "lava flow"
+    },
+    {
+      "narration": "In 1973, Iceland's Vestmannaeyjar town faced an advancing lava flow.",
+      "image_prompt": "Icelandic coastal town with red roofs near sea",
+      "image_prompt_2": "aerial view of town layout near harbor",
+      "footage_query": "Icelandic town",
+      "footage_query_2": "coastal village",
       "archive_query": "",
-      "overlay": "",
-      "photo_query": "Pale Blue Dot photograph"
+      "overlay": "Vestmannaeyjar",
+      "photo_query": "Vestmannaeyjar town"
     },
     {
-      "narration": "In 1990, Voyager 1, a NASA spacecraft, aimed its camera at Earth from 6 billion kilometers.",
-      "image_prompt": "NASA Voyager 1 spacecraft with a large dish antenna pointing toward a distant blue planet, set against a starry background",
-      "image_prompt_2": "low-angle view of the spacecraft's dish antenna aimed outward, with stars blurred",
-      "footage_query": "spacecraft",
-      "footage_query_2": "NASA satellite",
-      "archive_query": "Voyager 1 mission",
-      "overlay": "1990",
-      "photo_query": "Voyager 1 spacecraft"
+      "narration": "The volcano erupted, sending molten rock toward the harbor and homes.",
+      "image_prompt": "volcano eruption plume rising into sky",
+      "image_prompt_2": "close-up of glowing lava from crater",
+      "footage_query": "volcano eruption",
+      "footage_query_2": "lava flow",
+      "archive_query": "Iceland volcano eruption",
+      "overlay": "Lava",
+      "photo_query": "volcano eruption"
     },
     {
-      "narration": "The spacecraft had just completed its grand tour of the outer planets and turned its lens home.",
-      "image_prompt": "Voyager 1 spacecraft rotating in space with its camera lens directed back toward a pale blue Earth",
-      "image_prompt_2": "wide shot from behind the spacecraft showing Earth as a small dot in the distant background, with planets visible",
-      "footage_query": "spacecraft rotating",
-      "footage_query_2": "orbiting satellite",
-      "archive_query": "",
-      "overlay": "",
-      "photo_query": "spacecraft camera"
+      "narration": "Residents attached hoses and sprayed massive seawater streams onto the glowing lava.",
+      "image_prompt": "fire hose spraying water in a mist",
+      "image_prompt_2": "close-up of water droplets hitting glowing lava",
+      "footage_query": "fire hose",
+      "footage_query_2": "spraying water",
+      "archive_query": "seawater hose",
+      "overlay": "Hoses",
+      "photo_query": "fire hose"
     },
     {
-      "narration": "A single pixel captured Earth as a faint dot against endless black space.",
-      "image_prompt": "computer monitor displaying a single pixel image where a solitary pixel suggests Earth",
-      "image_prompt_2": "extreme close-up of the glowing pixel on the screen, faintly illuminated",
-      "footage_query": "computer screen",
-      "footage_query_2": "digital display",
-      "archive_query": "",
-      "overlay": "1 pixel",
-      "photo_query": "pixel image"
-    },
-    {
-      "narration": "The camera was pointed away from the Sun, using minimal light to avoid glare.",
-      "image_prompt": "Voyager 1 angled away from a bright Sun, its camera shielded to reduce glare, set against dark space",
-      "image_prompt_2": "silhouette of the spacecraft against the bright Sun, camera housing visible",
-      "footage_query": "spacecraft silhouette",
-      "footage_query_2": "bright sun",
-      "archive_query": "",
-      "overlay": "",
-      "photo_query": "camera shield"
-    },
-    {
-      "narration": "That image sparked worldwide awe, inspiring the environmental movement and the phrase 'Pale Blue Dot'.",
-      "image_prompt": "illustration of Earth as a small blue dot on a dark background surrounded by green leafy patterns",
-      "image_prompt_2": "close-up of the dot with a faint green aura, emphasizing its significance",
-      "footage_query": "earth globe",
-      "footage_query_2": "green leaves",
-      "archive_query": "Pale Blue Dot photograph",
-      "overlay": "environmental movement",
-      "photo_query": "Earth Day logo"
-    },
-    {
-      "narration": "From that distance, Earth appeared smaller than a grain of sand in a desert.",
-      "image_prompt": "vast desert landscape with a microscopic speck on the sand symbolizing Earth",
-      "image_prompt_2": "extreme close-up of a sand grain with the tiny speck barely visible, showing texture",
-      "footage_query": "desert sand",
-      "footage_query_2": "close sand grain",
-      "archive_query": "",
-      "overlay": "grain of sand",
-      "photo_query": "grain of sand close-up"
-    },
-    {
-      "narration": "Did that tiny speck of Earth surprise you when you first heard?",
-      "image_prompt": "the tiny speck of Earth as a glowing dot in deep space, centered",
-      "image_prompt_2": "wide view of a star-filled sky with the speck as a small bright point",
-      "footage_query": "star field",
-      "footage_query_2": "deep space",
-      "archive_query": "",
-      "overlay": "Blue Dot",
-      "photo_query": "star field view"
+      "narration": "The water instantly cooled lava, forming solid crust and new land, protecting the harbor.",
+      "image_prompt": "solidified lava crust forming new land near harbor",
+      "image_prompt_2": "panoramic view of new landmass created by cooled lava",
+      "footage_query": "cooling lava",
+      "footage_query_2": "solidified lava",
+      "archive_query": "lava solidification",
+      "overlay": "New Land",
+      "photo_query": "solidified lava"
     }
   ]
 }
