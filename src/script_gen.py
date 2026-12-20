@@ -103,7 +103,9 @@ Rules:
 - Each scene also has a photo_query: the MOST SPECIFIC real, photographable thing that the narration of that
   scene names, 2-5 words, exactly as it would be titled on Wikipedia/Wikimedia Commons: for example
   'Mary Celeste ship', 'Armillaria ostoyae', 'Emu War Australia', 'Great Pyramid of Giza', 'magnetron',
-  'Tunguska event forest'. Give one for as many scenes as you can (at least half of them). Use "" only when
+  'Tunguska event forest'. Every scene needs a DIFFERENT photo_query naming the specific thing THAT scene's narration talks about
+  (a different building, person-free object, place, artifact or event each time) - never the same query twice.
+  Use "" when that scene names nothing photographable, and also when
   nothing real can be photographed (comparisons, hypotheticals, abstract ideas). Never name a living person.
 {hint}
 Return ONLY this JSON:

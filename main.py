@@ -116,11 +116,13 @@ def make_short(hist):
 
         print("--- images")
         used_photos, credits, used_clips = set(), [], set()
+        seen_q = set()
         for i, s in enumerate(script["scenes"]):
             shots = []
             img = WORK / f"scene{i}.jpg"
-            if s.get("photo_query"):          # a real picture of the exact thing the narrator names
+            if s.get("photo_query") and s["photo_query"].lower() not in seen_q:          # a real picture of the exact thing the narrator names
                 try:
+                    seen_q.add(s["photo_query"].lower())
                     credit = stock.find_photo(s["photo_query"], img, used_photos)
                 except Exception as e:
                     credit = None

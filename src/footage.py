@@ -100,11 +100,13 @@ def _pixabay(query, path, used, min_s=4, alt="", context=""):
         if vid in used or h.get("duration", 0) < min_s:
             continue
         score = 3 * sum(t in text for t in q1) + 2 * sum(t in text for t in q2) + sum(t in text for t in ctx)
+        if ctx and not any(t in text for t in ctx):      # must share a word with what the narrator actually says
+            continue
         best.append((score, h))
     best.sort(key=lambda x: -x[0])
     print(f"[footage] pixabay '{query}' / '{alt}': {len(pool)} hits, best scores {[b[0] for b in best[:3]]}", flush=True)
     for score, h in best[:4]:
-        if score < 3:                          # needs at least one primary word, or two weaker matches
+        if score < 6:                          # a clearly relevant clip, or none at all
             break
         v = h.get("videos") or {}
         f = v.get("large") or v.get("medium") or v.get("small") or {}
