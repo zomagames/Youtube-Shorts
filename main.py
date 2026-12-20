@@ -66,6 +66,8 @@ def make_short(hist):
     """Returns (script, final_duration). Retries with a new script if facts or length are off."""
     topics = [v["topic"] for v in hist["videos"]]
     hint = ""
+    if os.environ.get("FORCE_TOPIC"):
+        hint = "The topic MUST be: " + os.environ["FORCE_TOPIC"]
     if os.environ.get("FORCE_3D"):   # the Blender 3D format is off unless asked for (it looked too plain)
         try:
             return make_3d_short(hist)
@@ -119,8 +121,20 @@ def make_short(hist):
                     scenes[i]["credit"] = credit
                     credits.append(credit)
             clip = WORK / f"footage{i}.mp4"
+            fcredit = None
+            if s.get("archive_query"):        # real archive video of the exact event comes first
+                try:
+                    fcredit = footage.find_archive(s["archive_query"], clip, used_clips)
+                    if fcredit:
+                        print(f"[archive] scene {i + 1}: '{s['archive_query']}'", flush=True)
+                except Exception as e:
+                    print(f"[archive] skipped: {str(e)[:150]}", flush=True)
             try:
+                if fcredit:
+                    raise StopIteration
                 fcredit = footage.find_clip(s.get("footage_query") or s.get("photo_query") or " ".join(script["topic"].split()[:2]), clip, used_clips, alt=s.get("footage_query_2", ""), context=s.get("narration", ""))
+            except StopIteration:
+                pass
             except Exception as e:
                 fcredit = None
                 print(f"[footage] skipped: {str(e)[:150]}", flush=True)

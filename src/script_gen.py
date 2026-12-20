@@ -88,6 +88,10 @@ Rules:
   names or places (use 'volcano eruption', not 'Mount Vesuvius 79 AD').
 - Each scene also has footage_query_2: a DIFFERENT 1-3 word stock-video search for the same scene, using other
   common words (if footage_query is 'ship ocean', this could be 'sailing boat sea').
+- Each scene also has archive_query: if real HISTORICAL or DOCUMENTARY VIDEO of the exact event or object that
+  this scene talks about probably exists (NASA footage, newsreels, famous experiments), give its specific name
+  in 2-5 words, such as 'Apollo 15 hammer feather', 'Great Molasses Flood', 'Hindenburg disaster', 'Tacoma
+  Narrows Bridge collapse'. Otherwise "". Give it for as many scenes as honestly fit.
 - Each scene also has a photo_query: the MOST SPECIFIC real, photographable thing that the narration of that
   scene names, 2-5 words, exactly as it would be titled on Wikipedia/Wikimedia Commons: for example
   'Mary Celeste ship', 'Armillaria ostoyae', 'Emu War Australia', 'Great Pyramid of Giza', 'magnetron',
@@ -99,7 +103,7 @@ Return ONLY this JSON:
   "title": "max 60 chars. A surprising contrast or absurd outcome, plain words, truthful (like 'Australia Lost a War Against Birds')",
   "description": "1-2 sentences",
   "tags": ["5 to 8 tags"],
-  "scenes": [{{"narration": "...", "image_prompt": "...", "image_prompt_2": "...", "footage_query": "...", "footage_query_2": "...", "photo_query": "..."}}]}}"""
+  "scenes": [{{"narration": "...", "image_prompt": "...", "image_prompt_2": "...", "footage_query": "...", "footage_query_2": "...", "archive_query": "...", "photo_query": "..."}}]}}"""
 
 VERIFY = """You are a fact-checker for a short educational video script.
 Check ONLY for objectively false statements of fact: a wrong date, number, name, place or cause.
@@ -200,6 +204,7 @@ def _validate(d):
         s["photo_query"] = str(s.get("photo_query") or "").strip()[:60]
         s["footage_query"] = str(s.get("footage_query") or "").strip()[:50]
         s["footage_query_2"] = str(s.get("footage_query_2") or "").strip()[:50]
+        s["archive_query"] = str(s.get("archive_query") or "").strip()[:60]
         s["image_prompt_2"] = str(s.get("image_prompt_2") or "").strip() or s["image_prompt"] + ", extreme close-up detail"
     words = sum(len(s["narration"].split()) for s in scenes)
     if not 85 <= words <= 250:

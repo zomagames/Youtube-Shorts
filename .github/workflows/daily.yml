@@ -11,6 +11,10 @@ on:
         type: choice
         default: dry-run
         options: [post, dry-run, repost, delete-last]
+      topic:
+        description: "Optional: force this topic (test runs)"
+        type: string
+        default: ""
       force_3d:
         description: "Make the 3D height-comparison format"
         type: boolean
@@ -60,6 +64,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_PRIVACY: ${{ inputs.privacy || vars.YT_PRIVACY }}
           FORCE_3D: ${{ inputs.force_3d && '1' || '' }}
+          FORCE_TOPIC: ${{ inputs.topic }}
         run: python main.py ${{ inputs.action || 'post' }}
 
       - name: Keep the video file for 3 days

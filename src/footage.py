@@ -163,6 +163,80 @@ def _nasa(query, path, used, min_s=4):
     return None
 
 
+def _limit(path, max_s=40):
+    """Archive videos can be long: keep a 40 second piece from the first part so loops stay short."""
+    import subprocess
+
+    try:
+        d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                                 capture_output=True, text=True).stdout.strip() or 0)
+    except Exception:
+        return True
+    if d > 600:
+        return False                               # a whole documentary: not an event clip
+    if d > max_s + 5:
+        tmp = path + ".cut.mp4"
+        start = min(d * 0.1, 30)
+        r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{start:.1f}", "-i", path, "-t", str(max_s),
+                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-an", tmp])
+        if r.returncode == 0:
+            os.replace(tmp, path)
+    return True
+
+
+def _archive_org(query, path, used, min_s=4):
+    """Public-domain / openly licensed historical video from the Internet Archive."""
+    query = _clean(query)
+    if not query:
+        return None
+    toks = _tokens(query)
+    r = requests.get("https://archive.org/advancedsearch.php",
+                     params={"q": f"({query}) AND mediatype:movies", "fl[]": ["identifier", "title", "licenseurl", "collection"],
+                             "rows": 15, "output": "json", "sort[]": "downloads desc"}, headers=HEADERS, timeout=30)
+    r.raise_for_status()
+    for d in r.json().get("response", {}).get("docs", []):
+        ident = d.get("identifier", "")
+        title = (d.get("title") or "")
+        if isinstance(title, list):
+            title = " ".join(title)
+        cols = d.get("collection") or []
+        cols = cols if isinstance(cols, list) else [cols]
+        lic = (d.get("licenseurl") or "").lower()
+        free = "publicdomain" in lic or "creativecommons" in lic or any(c in ("nasa", "prelinger", "nasa_gsfc") for c in cols)
+        if not free or "ia" + ident in used:
+            continue
+        if toks and not all(t in (title + " " + ident).lower() for t in toks[:2]):
+            continue
+        try:
+            files = requests.get(f"https://archive.org/metadata/{ident}", headers=HEADERS, timeout=30).json().get("files", [])
+        except Exception:
+            continue
+        mp4 = sorted((f for f in files if f.get("name", "").lower().endswith(".mp4") and 300_000 < int(f.get("size", 0) or 0) < 60_000_000),
+                     key=lambda f: -int(f.get("size", 0) or 0))
+        if mp4 and _save(f"https://archive.org/download/{ident}/{mp4[0]['name']}", path, HEADERS, 240):
+            if not _limit(path):
+                continue
+            used.add("ia" + ident)
+            print(f"[footage] archive.org '{query}' -> {title}", flush=True)
+            return "Footage: Internet Archive (public domain / open licence)"
+    return None
+
+
+def find_archive(query, path, used):
+    """Historical footage of one specific event or object (NASA, Wikimedia Commons, Internet Archive). Strict matching."""
+    for fn in (_nasa, _commons, _archive_org):
+        try:
+            c = fn(query, path, used)
+            if c and fn is not _archive_org and not _limit(path):
+                c = None
+        except Exception as e:
+            print(f"[footage] archive {fn.__name__} failed: {str(e)[:120]}", flush=True)
+            c = None
+        if c:
+            return c
+    return None
+
+
 def find_clip(query, path, used, alt="", context=""):
     """Returns a credit string, or None when no matching clip was found."""
     sources = [_pexels, _pixabay, _nasa, _commons]
