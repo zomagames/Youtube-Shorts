@@ -2,6 +2,7 @@
 import asyncio
 import os
 import subprocess
+import time
 
 import edge_tts
 
@@ -63,8 +64,10 @@ def _aura(text, path):
 def synth_scene(text, path):
     """Write an mp3 for one scene. Returns (word_timings, duration_seconds)."""
     if AURA_SPEAKER:
-        for _ in range(2):
+        for n in range(5):
             try:
+                if n:
+                    time.sleep(8 * n)           # Aura rate-limits bursts: back off and retry
                 _aura(text, path)
                 dur = _probe(path)
                 return _estimate(text, dur), dur
