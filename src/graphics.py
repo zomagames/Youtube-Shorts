@@ -25,6 +25,25 @@ def _bg():
 BG = None
 
 
+def _bgt(t):
+    """Background with a slowly drifting glow and moving grid lines so graphic scenes never feel static."""
+    import math
+
+    im = BG.copy()
+    d = ImageDraw.Draw(im, "RGBA")
+    for k in range(3):
+        cx = W * (0.2 + 0.3 * k) + 120 * math.sin(t * 5 + k * 2)
+        cy = H * (0.25 + 0.25 * k) + 160 * math.cos(t * 4 + k)
+        r = 330 + 40 * k
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(255, 196, 40, 10))
+    off = int(t * 260) % 120
+    for x in range(-120 + off, W, 120):
+        d.line([(x, 0), (x, H)], fill=(255, 255, 255, 9), width=2)
+    for y in range(-120 + off, H, 120):
+        d.line([(0, y), (W, y)], fill=(255, 255, 255, 9), width=2)
+    return im
+
+
 def _ease(t):
     t = max(0.0, min(1.0, t))
     return 1 - (1 - t) ** 3
@@ -56,7 +75,7 @@ def timeline(events, dur, out):
     ys = [520 + k * (900 // max(n - 1, 1)) if n > 1 else 960 for k in range(n)]
 
     def frame(t):
-        im = BG.copy()
+        im = _bgt(t)
         d = ImageDraw.Draw(im)
         x = 250
         top, bot = ys[0], ys[-1]
@@ -80,7 +99,7 @@ def timeline(events, dur, out):
 
 def counter(start, end, label, dur, out, prefix="", suffix=""):
     def frame(t):
-        im = BG.copy()
+        im = _bgt(t)
         d = ImageDraw.Draw(im)
         v = start + (end - start) * _ease(t * 1.4)
         txt = f"{prefix}{int(round(v)):,}{suffix}"
@@ -99,7 +118,7 @@ def bars(items, unit, dur, out):
     mx = max(v for _, v in items) or 1
 
     def frame(t):
-        im = BG.copy()
+        im = _bgt(t)
         d = ImageDraw.Draw(im)
         base = 1500
         bw = 220 if len(items) == 3 else 280
@@ -117,6 +136,48 @@ def bars(items, unit, dur, out):
     return _write(frame, dur, out)
 
 
+def listing(items, title, dur, out):
+    items = items[:4]
+    n = len(items)
+
+    def frame(t):
+        im = _bgt(t)
+        d = ImageDraw.Draw(im)
+        if title:
+            d.text((W / 2, 330), title.upper(), font=_fit(d, title.upper(), 110, W - 140), fill=GOLD, anchor="mm")
+        for k, txt in enumerate(items):
+            a = _ease((t - (k + 0.2) / (n + 0.8) * 0.85) / 0.12)
+            if a <= 0:
+                continue
+            y = 620 + k * 290
+            x = int(110 - (1 - a) * 220)
+            d.ellipse([x, y - 60, x + 120, y + 60], fill=GOLD)
+            d.text((x + 60, y), str(k + 1), font=_f(90), fill=NAVY, anchor="mm")
+            d.text((x + 170, y), str(txt), font=_fit(d, str(txt), 74, W - x - 230), fill=tuple(int(c * a + 25 * (1 - a)) for c in WHITE), anchor="lm")
+        return im
+
+    return _write(frame, dur, out)
+
+
+def ring(pct, label, dur, out):
+    import math
+
+    pct = max(0.0, min(100.0, pct))
+
+    def frame(t):
+        im = _bgt(t)
+        d = ImageDraw.Draw(im)
+        cx, cy, r = W // 2, 820, 330
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(60, 72, 110), width=46)
+        sweep = 360 * pct / 100 * _ease(t * 1.4)
+        d.arc([cx - r, cy - r, cx + r, cy + r], -90, -90 + sweep, fill=GOLD, width=46)
+        d.text((cx, cy), f"{int(round(pct * _ease(t * 1.4)))}%", font=_f(280), fill=WHITE, anchor="mm")
+        d.text((cx, 1300), label.upper(), font=_fit(d, label.upper(), 90, W - 160), fill=GOLD, anchor="mm")
+        return im
+
+    return _write(frame, dur, out)
+
+
 def render(g, dur, out):
     """g: validated graphic dict. Returns True when a clip was written."""
     global BG
@@ -129,6 +190,10 @@ def render(g, dur, out):
         return counter(g["from"], g["to"], g["label"], dur, out, g.get("prefix", ""), g.get("suffix", ""))
     if t == "bars":
         return bars(g["items"], g.get("unit", ""), dur, out)
+    if t == "list":
+        return listing(g["items"], g.get("title", ""), dur, out)
+    if t == "ring":
+        return ring(g["pct"], g["label"], dur, out)
     return False
 
 
@@ -145,6 +210,11 @@ def clean(g):
         if t == "bars":
             it = [(str(a)[:18], float(b)) for a, b in g["items"]]
             return {"type": t, "items": it[:3], "unit": str(g.get("unit", ""))[:8]} if len(it) >= 2 else None
+        if t == "list":
+            it = [str(x)[:40] for x in g["items"] if str(x).strip()]
+            return {"type": t, "items": it[:4], "title": str(g.get("title", ""))[:24]} if len(it) >= 2 else None
+        if t == "ring":
+            return {"type": t, "pct": float(g["pct"]), "label": str(g["label"])[:36]}
     except Exception:
         return None
     return None

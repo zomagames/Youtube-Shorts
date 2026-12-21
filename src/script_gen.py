@@ -108,7 +108,9 @@ Rules:
   where the narration states real dates, a count or a size comparison. Otherwise null. Exactly one of:
   {{"type": "timeline", "events": [["1917", "Radium factory opens"], ["1922", "First deaths"]]}} (2-4 events, in order),
   {{"type": "counter", "from": 0, "to": 21, "label": "people killed", "prefix": "", "suffix": ""}},
-  {{"type": "bars", "items": [["Everest", 8.8], ["Mariana Trench", 10.9]], "unit": "km"}} (2-3 items).
+  {{"type": "bars", "items": [["Everest", 8.8], ["Mariana Trench", 10.9]], "unit": "km"}} (2-3 items),
+  {{"type": "list", "title": "Symptoms", "items": ["Loose teeth", "Broken jaw", "Anaemia"]}} (2-4 short items the narration names),
+  {{"type": "ring", "pct": 73, "label": "of the ocean unexplored"}} (a percentage the narration states).
   Use only numbers/dates you are sure about and that the narration of that scene actually says.
 - Each scene also has overlay: a 1-3 word on-screen label for the key date, number or name in that scene
   (e.g. '1969', 'Apollo 15', '21 killed', '1.5 meters'), or "" if none. Use it on at least half of the scenes.
