@@ -285,6 +285,12 @@ def finish(dry):
 
 def post(dry):
     hist = load_history()
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not dry:
+        import datetime
+        today = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+        if any(v.get("date") == today and v.get("status") == "live" for v in hist["videos"]):
+            print("Already posted today: skipping this scheduled run", flush=True)
+            return
     script, dur = make_short(hist)
     if dry:
         print("Dry run: not uploading. Title:", script["title"])
