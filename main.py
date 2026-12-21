@@ -13,7 +13,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from src import pool as pictures, verify, footage, images, scale3d, script_gen, stock, video, voice
+from src import graphics, pool as pictures, verify, footage, images, scale3d, script_gen, stock, video, voice
 from src.config import MAX_SECONDS, MIN_SECONDS
 
 ROOT = Path(__file__).parent
@@ -102,7 +102,7 @@ def make_short(hist):
         for i, s in enumerate(script["scenes"]):
             mp3 = WORK / f"voice{i}.mp3"
             words, dur = voice.synth_scene(s["narration"], mp3)
-            scenes.append({"audio": mp3, "words": words})
+            scenes.append({"audio": mp3, "words": words, "dur": dur})
             total += dur + 0.3
         print(f"[voice] {total:.1f}s of narration")
         if total > MAX_SECONDS or total < MIN_SECONDS:
@@ -164,7 +164,15 @@ def make_short(hist):
                 shots.append(("clip", clip))
                 if _needs_credit(fcredit):
                     credits.append(fcredit)
-            if not any(k == "photo" for k, _ in shots):     # a different real, verified picture of the topic for this scene
+            if s.get("graphic"):                                 # animated timeline / counter / bars scene
+                try:
+                    gp = WORK / f"graphic{i}.mp4"
+                    if graphics.render(s["graphic"], scenes[i]["dur"] + 0.5, gp):
+                        shots = [("clip", gp)]
+                        print(f"[graphic] scene {i + 1}: {s['graphic']['type']}", flush=True)
+                except Exception as e:
+                    print(f"[graphic] skipped: {str(e)[:150]}", flush=True)
+            if not any(k in ("photo",) for k, _ in shots) and not (s.get("graphic") and shots):     # a different real, verified picture of the topic for this scene
                 pick = pictures.best_for(pool, used_pool | {"c:" + x for x in used_photos}, s.get("narration", "") + " " + s.get("photo_query", ""))
                 if pick:
                     used_pool.add(pick["id"])

@@ -104,6 +104,12 @@ Rules:
   in 2-5 words, such as 'Apollo 15 hammer feather', 'Great Molasses Flood', 'Hindenburg disaster', 'Tacoma
   Narrows Bridge collapse'. Otherwise "". Give it for as many scenes as honestly fit. NEVER generic ones like 'NASA footage' or 'old film': it must contain
   the proper name of the event, mission or object.
+- Each scene may have graphic: an animated motion graphic INSTEAD of a photo, for at most 2 scenes per video and only
+  where the narration states real dates, a count or a size comparison. Otherwise null. Exactly one of:
+  {{"type": "timeline", "events": [["1917", "Radium factory opens"], ["1922", "First deaths"]]}} (2-4 events, in order),
+  {{"type": "counter", "from": 0, "to": 21, "label": "people killed", "prefix": "", "suffix": ""}},
+  {{"type": "bars", "items": [["Everest", 8.8], ["Mariana Trench", 10.9]], "unit": "km"}} (2-3 items).
+  Use only numbers/dates you are sure about and that the narration of that scene actually says.
 - Each scene also has overlay: a 1-3 word on-screen label for the key date, number or name in that scene
   (e.g. '1969', 'Apollo 15', '21 killed', '1.5 meters'), or "" if none. Use it on at least half of the scenes.
 - Each scene also has a photo_query: the MOST SPECIFIC real, photographable thing that the narration of that
@@ -119,7 +125,7 @@ Return ONLY this JSON:
   "title": "max 60 chars. A surprising contrast or absurd outcome, plain words, truthful (like 'Australia Lost a War Against Birds')",
   "description": "1-2 sentences",
   "tags": ["5 to 8 tags"],
-  "scenes": [{{"narration": "...", "image_prompt": "...", "image_prompt_2": "...", "footage_query": "...", "footage_query_2": "...", "archive_query": "...", "overlay": "...", "photo_query": "..."}}]}}"""
+  "scenes": [{{"narration": "...", "image_prompt": "...", "image_prompt_2": "...", "footage_query": "...", "footage_query_2": "...", "archive_query": "...", "graphic": null, "overlay": "...", "photo_query": "..."}}]}}"""
 
 VERIFY = """You are a fact-checker for a short educational video script.
 Check ONLY for objectively false statements of fact: a wrong date, number, name, place or cause.
@@ -261,6 +267,8 @@ def _validate(d):
     for s in scenes:
         s["photo_query"] = str(s.get("photo_query") or "").strip()[:60]
         s["overlay"] = str(s.get("overlay") or "").strip()[:22]
+        from . import graphics as _g
+        s["graphic"] = _g.clean(s["graphic"]) if isinstance(s.get("graphic"), dict) else None
         s["footage_query"] = str(s.get("footage_query") or "").strip()[:50]
         s["footage_query_2"] = str(s.get("footage_query_2") or "").strip()[:50]
         s["archive_query"] = str(s.get("archive_query") or "").strip()[:60]
