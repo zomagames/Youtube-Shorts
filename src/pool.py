@@ -107,10 +107,52 @@ def _openverse(query):
     return out
 
 
+def _loc(query):
+    """Library of Congress photo archive: public-domain historical photographs (no key needed)."""
+    try:
+        r = requests.get("https://www.loc.gov/photos/", headers=HEADERS, timeout=30, params={"q": query, "fo": "json", "c": 20})
+        res = r.json().get("results") or []
+    except Exception:
+        return []
+    out = []
+    for x in res:
+        imgs = [u for u in (x.get("image_url") or []) if isinstance(u, str) and u.lower().split("?")[0].endswith((".jpg", ".jpeg", ".png"))]
+        rights = " ".join(x.get("rights") or x.get("rights_advisory") or []) if isinstance(x.get("rights") or x.get("rights_advisory"), list) else str(x.get("rights") or x.get("rights_advisory") or "")
+        if not imgs or ("no known restrictions" not in rights.lower() and "public domain" not in rights.lower() and "no known copyright" not in rights.lower()):
+            continue
+        out.append({"id": "l:" + str(x.get("id")), "url": imgs[-1], "title": x.get("title") or "",
+                    "text": ((x.get("title") or "") + " " + " ".join(x.get("subject") or [])).lower(),
+                    "credit": "Photo: Library of Congress (public domain)", "source": "Library of Congress"})
+    return out
+
+
+def _pixabay_photos(query):
+    import os
+
+    key = os.environ.get("PIXABAY_API_KEY")
+    if not key:
+        return []
+    try:
+        r = requests.get("https://pixabay.com/api/", timeout=30, params={"key": key, "q": query, "image_type": "photo", "per_page": 15, "safesearch": "true", "min_width": 1000})
+        hits = r.json().get("hits") or []
+    except Exception:
+        return []
+    toks = _tok(query)
+    out = []
+    for h in hits:
+        tags = (h.get("tags") or "").lower()
+        if toks and not (toks & _tok(tags)):
+            continue
+        out.append({"id": "p:" + str(h.get("id")), "url": h.get("largeImageURL"), "title": tags, "text": tags,
+                    "credit": "Photo: Pixabay", "source": "Pixabay"})
+    return out
+
+
 def build(topic, queries, work, want=16):
     """Returns a list of verified, downloaded pictures {path, title, text, credit}."""
     cands, seen = [], set()
-    for items in [_wikipedia(topic), _commons_search(topic)] + [_commons_search(q) for q in queries[:4]] + \
+    for items in [_wikipedia(topic), _loc(topic), _commons_search(topic)] + [_commons_search(q) for q in queries[:4]] + \
+                 [_loc(q) for q in queries[:3]] + [_pixabay_photos(q) for q in queries[:4]] + \
                  [_openverse(topic)] + [_openverse(q) for q in queries[:2]]:
         for it in items:
             if it["id"] not in seen:
@@ -127,7 +169,7 @@ def build(topic, queries, work, want=16):
             continue
         checked += 1
         ok = True if it.get("trusted") else verify.matches(path, topic)   # saves free AI quota
-        if ok is False:
+        if ok is not True:                 # unrelated OR could not be checked: do not risk a butterfly in a radium video
             continue
         it["path"] = path
         pool.append(it)
@@ -145,4 +187,4 @@ def best_for(pool, used, text):
         sc = len(words & _tok(it["text"]))
         if sc > score:
             best, score = it, sc
-    return best
+    return best if score >= 1 or (best and best.get("trusted")) else None

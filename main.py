@@ -179,9 +179,17 @@ def make_short(hist):
                     shots.insert(0, ("photo", pick["path"]))
                     if _needs_credit(pick["credit"]):
                         credits.append(pick["credit"])
-            if not shots:
-                missing += 1
-                print(f"[scene {i + 1}] no real picture or clip found", flush=True)
+            if not shots:                      # nothing real and relevant found: an AI image of exactly what the narrator says
+                try:
+                    images.make_image(s["image_prompt"], img, seed=1000 * attempt + i)
+                    shots.append(("ai", img))
+                    img2 = WORK / f"scene{i}b.jpg"
+                    images.make_image(s.get("image_prompt_2") or s["image_prompt"], img2, seed=1000 * attempt + i + 500)
+                    shots.append(("ai", img2))
+                except Exception as e:
+                    print(f"[image {i + 1}] AI skipped: {str(e)[:120]}", flush=True)
+                if not shots:
+                    missing += 1
             real_shots.extend(x for x in shots if x[0] in ("photo", "clip"))
             scenes[i]["shots"] = shots
             print(f"[scene {i + 1}/{len(scenes)}] shots: {[k for k, _ in shots]}", flush=True)
