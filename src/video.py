@@ -47,6 +47,7 @@ def _zoompan(kind, n):
         x = cx
         y = f"(ih-ih/zoom)*(1-on/{n})"
 
+    z = f"({z})+0.07*max(0,1-on/10)"        # quick punch-in at every cut: energy without leaving the screen
     return f"zoompan=z='{z}':x='{x}':y='{y}':d={n}:s={W * SS}x{H * SS}:fps={FPS}"
 
 

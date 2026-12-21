@@ -104,7 +104,7 @@ Rules:
   in 2-5 words, such as 'Apollo 15 hammer feather', 'Great Molasses Flood', 'Hindenburg disaster', 'Tacoma
   Narrows Bridge collapse'. Otherwise "". Give it for as many scenes as honestly fit. NEVER generic ones like 'NASA footage' or 'old film': it must contain
   the proper name of the event, mission or object.
-- Each scene may have graphic: an animated motion graphic INSTEAD of a photo, for at most 2 scenes per video and only
+- Each scene may have graphic: an animated motion graphic INSTEAD of a photo, for at most 3 scenes per video and only
   where the narration states real dates, a count or a size comparison. Otherwise null. Exactly one of:
   {{"type": "timeline", "events": [["1917", "Radium factory opens"], ["1922", "First deaths"]]}} (2-4 events, in order),
   {{"type": "counter", "from": 0, "to": 21, "label": "people killed", "prefix": "", "suffix": ""}},
