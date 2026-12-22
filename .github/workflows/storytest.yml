@@ -1,0 +1,24 @@
+name: Story test
+on: workflow_dispatch
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests pillow
+      - name: Pick a story
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: |
+          python - <<'PY'
+          from src import stories
+          r = stories.pick([])
+          print("RESULT:", (r[0], len(r[1]), len(r[2])) if r else None)
+          if r:
+              for c in r[2][:12]:
+                  print(c["n"], c["title"][:50], "|", c["desc"][:60], "|", c["source"])
+          PY

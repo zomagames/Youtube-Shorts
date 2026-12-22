@@ -14,7 +14,10 @@ def _candidates():
     for page in LISTS:
         params = {"action": "query", "format": "json", "titles": page, "prop": "links", "pllimit": "max", "plnamespace": 0}
         while True:
-            r = requests.get(API, params=params, headers=HEADERS, timeout=30).json()
+            resp = requests.get(API, params=params, headers=HEADERS, timeout=30)
+            if resp.status_code != 200 or not resp.text.lstrip().startswith("{"):
+                raise RuntimeError(f"Wikipedia API HTTP {resp.status_code}: {resp.text[:150]!r}")
+            r = resp.json()
             for p in (r.get("query") or {}).get("pages", {}).values():
                 out += [l["title"] for l in p.get("links", [])]
             if "continue" not in r:
