@@ -74,7 +74,7 @@ def catalog(title):
     return items
 
 
-def pick(used_topics, min_pictures=10):
+def pick(used_topics, min_pictures=18):
     """Returns (title, extract) of an unused, story-like article, or None."""
     try:
         used = " ".join(t.lower() for t in used_topics)
@@ -82,7 +82,7 @@ def pick(used_topics, min_pictures=10):
         bad = ("wikipedia", "wiki", "sex", "nut november", "underwear", "dragon", "lesbian", "gay", "porn", "trump", "nazi", "rape", "suicide", "erotic", "fetish", "penis", "vagin", "kill", "murder", "syndrome")
         cands = [c for c in cands if not any(b in c.lower() for b in bad)]
         random.shuffle(cands)
-        for title in cands[:30]:
+        for title in cands[:45]:
             r = _get(API, params={"action": "query", "format": "json", "prop": "extracts|pageprops", "explaintext": 1,
                                   "titles": title, "redirects": 1}).json()
             for p in (r.get("query") or {}).get("pages", {}).values():
