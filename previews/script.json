@@ -1,0 +1,72 @@
+{
+  "topic": "Tunguska Event 1908",
+  "title": "Forest Flattened in Perfect Butterfly Pattern, No Crater Found",
+  "description": "In 1908, a massive explosion flattened 2,000 square kilometers of Siberian forest in a perfect radial pattern. Over a century later, scientists still debate exactly what caused the Tunguska event and why no impact crater was ever found.",
+  "tags": [
+    "Tunguska",
+    "Mystery",
+    "Siberia",
+    "Meteor",
+    "Science",
+    "History",
+    "Unexplained",
+    "Nature"
+  ],
+  "scenes": [
+    {
+      "narration": "A vast Siberian forest fell in a perfect radial pattern.",
+      "image_prompt": "A vast Siberian taiga forest with millions of trees fallen in a radial butterfly pattern from a central point, aerial view, morning light",
+      "image_prompt_2": "Ground-level view inside the fallen forest, trunks radiating outward like spokes, moss and undergrowth reclaiming the site",
+      "footage_query": "fallen trees forest",
+      "footage_query_2": "forest destruction aerial",
+      "archive_query": "",
+      "graphic": null,
+      "overlay": "RADIAL FOREST FALL",
+      "photo_query": "Tunguska blast pattern"
+    },
+    {
+      "narration": "June 1908, remote Siberia, a fireball streaked the dawn sky.",
+      "image_prompt": "A bright fireball streaking across a pale dawn sky over remote Siberian wilderness, low angle view showing vast forest below",
+      "image_prompt_2": "Wide epic view of the fireball trail stretching across the horizon, taiga stretching to infinity, dramatic lighting",
+      "footage_query": "fireball meteor sky",
+      "footage_query_2": "meteor streak dawn",
+      "archive_query": "",
+      "graphic": null,
+      "overlay": "JUNE 1908",
+      "photo_query": "Tunguska event"
+    },
+    {
+      "narration": "Witnesses sixty kilometers away felt heat, then the ground shook.",
+      "image_prompt": "A wooden trading post in a clearing surrounded by dense taiga forest, distant smoke rising, early morning, eye-level view",
+      "image_prompt_2": "Close-up of a weathered log cabin window, reflection showing the distant fireball trail in the sky",
+      "footage_query": "siberian taiga forest",
+      "footage_query_2": "russian wilderness",
+      "archive_query": "",
+      "graphic": null,
+      "overlay": "60 KM AWAY",
+      "photo_query": "Vanavara trading post"
+    },
+    {
+      "narration": "Yet no crater exists, and no large meteorite was found.",
+      "image_prompt": "A scientific expedition camp in cleared Tunguska forest, researchers examining soil where trees once stood, wide angle",
+      "image_prompt_2": "Low angle close-up of a researcher's hand holding a soil sample with tiny metallic spherules visible",
+      "footage_query": "scientist field research",
+      "footage_query_2": "geologist soil sample",
+      "archive_query": "",
+      "graphic": null,
+      "overlay": "NO CRATER",
+      "photo_query": "Leonid Kulik expedition"
+    },
+    {
+      "narration": "A space rock exploded overhead, leaving only microscopic dust today. What caused that pattern?",
+      "image_prompt": "Microscopic view of tiny spherical particles embedded in peat layers, illuminated, extreme close-up, scientific visualization",
+      "image_prompt_2": "Animated cross-section of peat layers showing particle concentration at 1908 stratum, labeled depth markers",
+      "footage_query": "microscope particles",
+      "footage_query_2": "particle analysis lab",
+      "archive_query": "",
+      "graphic": null,
+      "overlay": "MICROSCOPIC DUST",
+      "photo_query": "Tunguska peat samples"
+    }
+  ]
+}
