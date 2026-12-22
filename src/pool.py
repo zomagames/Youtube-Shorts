@@ -48,6 +48,7 @@ def _commons_items(titles):
             if stock._meta(info, "NonFree").lower() == "true" or "fair use" in stock._meta(info, "LicenseShortName").lower():
                 continue
             out.append({"id": "c:" + title, "url": info.get("thumburl") or info.get("url"), "title": title[5:],
+                        "desc": re.sub(r"<[^>]+>", "", stock._meta(info, "ImageDescription")).strip(),
                         "text": (title + " " + stock._meta(info, "ImageDescription")).lower(),
                         "credit": stock._credit(info), "source": "Wikimedia Commons"})
     return out

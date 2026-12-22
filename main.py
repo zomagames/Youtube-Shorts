@@ -120,10 +120,37 @@ def make_short(hist):
         real_shots = []
         missing = 0
         used_pool = set()
-        pool = pictures.build(script["topic"], [x.get("photo_query", "") for x in script["scenes"] if x.get("photo_query")], WORK)
+        pool = [] if script.get("catalog") else pictures.build(script["topic"], [x.get("photo_query", "") for x in script["scenes"] if x.get("photo_query")], WORK)
+        by_n = {c["n"]: c for c in script.get("catalog", [])}
         for i, s in enumerate(script["scenes"]):
             shots = []
             img = WORK / f"scene{i}.jpg"
+            if by_n and s.get("pictures") is not None:       # story mode: the writer bound exact, captioned real pictures to this scene
+                for k, n in enumerate(s["pictures"]):
+                    it = by_n[n]
+                    pth = WORK / f"story{i}_{k}.jpg"
+                    if pictures._download(it["url"], pth):
+                        shots.append(("photo", pth))
+                        if _needs_credit(it["credit"]):
+                            credits.append(it["credit"])
+                if s.get("graphic"):
+                    try:
+                        gp = WORK / f"graphic{i}.mp4"
+                        if graphics.render(s["graphic"], scenes[i]["dur"] + 0.5, gp):
+                            shots = [("clip", gp)]
+                    except Exception as e:
+                        print(f"[graphic] skipped: {str(e)[:120]}", flush=True)
+                if not shots:
+                    try:
+                        images.make_image(s["image_prompt"], img, seed=1000 * attempt + i)
+                        shots.append(("ai", img))
+                    except Exception as e:
+                        print(f"[image {i + 1}] AI skipped: {str(e)[:120]}", flush=True)
+                if not shots:
+                    missing += 1
+                scenes[i]["shots"] = shots
+                print(f"[scene {i + 1}/{len(script['scenes'])}] shots: {[k for k, _ in shots]}", flush=True)
+                continue
             if s.get("photo_query") and s["photo_query"].lower() not in seen_q:          # a real picture of the exact thing the narrator names
                 try:
                     seen_q.add(s["photo_query"].lower())

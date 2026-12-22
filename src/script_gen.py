@@ -37,9 +37,9 @@ SYSTEM = "You write accurate, punchy scripts for faceless YouTube Shorts. You re
 
 LENGTHS = [
     # (name, scenes, words, seconds, weight)
-    ("quick", 5, "55-70", "22-30", 4),
+    ("quick", 5, "55-70", "22-30", 1),
     ("short", 8, "100-120", "35-45", 4),
-    ("medium", 11, "140-165", "55-65", 1),
+    ("medium", 11, "140-165", "55-65", 3),
 ]
 
 PROMPT = """Write a script for a YouTube Short that EXPLAINS a story properly (about {secs} seconds when spoken).
@@ -130,7 +130,7 @@ Return ONLY this JSON:
   "title": "max 60 chars. A surprising contrast or absurd outcome, plain words, truthful (like 'Australia Lost a War Against Birds')",
   "description": "1-2 sentences",
   "tags": ["5 to 8 tags"],
-  "scenes": [{{"narration": "...", "image_prompt": "...", "image_prompt_2": "...", "footage_query": "...", "footage_query_2": "...", "archive_query": "...", "graphic": null, "overlay": "...", "photo_query": "..."}}]}}"""
+  "scenes": [{{"narration": "...", "image_prompt": "...", "image_prompt_2": "...", "footage_query": "...", "footage_query_2": "...", "archive_query": "...", "graphic": null, "pictures": [1, 2], "overlay": "...", "photo_query": "..."}}]}}"""
 
 VERIFY = """You are a fact-checker for a short educational video script.
 Check ONLY for objectively false statements of fact: a wrong date, number, name, place or cause.
@@ -312,9 +312,15 @@ def generate_script(recent_topics, hint=""):
         from . import stories
         src = stories.pick(recent_topics)
     if src:
+        lines = "\n".join(f"[{c['n']}] {c['title'][:70]} - {c['desc'][:110]}" for c in src[2][:45])
         hint += (f"\nWrite about this specific story: '{src[0]}'. Use ONLY facts stated in this encyclopedia text (do not invent or "
-                 f"add details), pick its most surprising, concrete moments, and set \"topic\" to exactly '{src[0]}'.\n"
-                 f"--- SOURCE TEXT ---\n{src[1]}\n--- END ---")
+                 f"add details) and set \"topic\" to exactly '{src[0]}'.\n"
+                 "EXPLAIN IT PROPERLY: say who/where/when, what exactly happened, WHY it happened (the cause or mechanism, in plain words), "
+                 "what happened afterwards and what is known today. At least two scenes must explain the cause. No unexplained jargon.\n"
+                 "REAL PICTURES: below is the list of real pictures we have. Write the story so it can be SHOWN with them. For every scene add "
+                 "\"pictures\": [2 or 3 numbers] of pictures that literally show what that scene's narration says; use each picture at most once "
+                 "in the whole video; never use a picture that does not fit.\n"
+                 f"--- AVAILABLE PICTURES ---\n{lines}\n--- SOURCE TEXT ---\n{src[1]}\n--- END ---")
     prompt = PROMPT.format(recent=recent, hint=(hint + "\n") if hint else "", fmt=random.choice(FORMATS),
                            scenes=nscenes, words=nwords, secs=nsecs)
     err = None
@@ -327,12 +333,41 @@ def generate_script(recent_topics, hint=""):
             if src:
                 d["topic"] = src[0]
                 d["source_text"] = src[1]
+                d["catalog"] = _assign_pictures(d, src[2])
             print(f"[script] '{d['title']}' written by {model}")
             return d
         except Exception as e:
             err = e
             print(f"[script] bad output ({e}), retrying")
     raise RuntimeError(f"Could not get a valid script: {err}")
+
+
+def _assign_pictures(d, cat):
+    """Validates the writer's picture choices (each picture once) and tops scenes up to 2+ pictures of the same story."""
+    by_n = {c["n"]: c for c in cat}
+    used = set()
+    for s in d["scenes"]:
+        ids = []
+        for n in s.get("pictures") or []:
+            try:
+                n = int(n)
+            except Exception:
+                continue
+            if n in by_n and n not in used and n not in ids:
+                ids.append(n)
+        s["pictures"] = ids[:3]
+        used.update(s["pictures"])
+    words = lambda x: {w.lower() for w in re.findall(r"[A-Za-z]{4,}", x)}
+    for s in d["scenes"]:
+        while len(s["pictures"]) < 2:
+            rest = [c for c in cat if c["n"] not in used]
+            if not rest:
+                break
+            nar = words(s["narration"])
+            best = max(rest, key=lambda c: len(nar & words(c["title"] + " " + c["desc"])))
+            s["pictures"].append(best["n"])
+            used.add(best["n"])
+    return cat
 
 
 def verify_facts(script):
