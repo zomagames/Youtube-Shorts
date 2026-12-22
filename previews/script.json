@@ -1,155 +1,288 @@
 {
-  "topic": "Microwave oven origin",
-  "title": "A Melted Chocolate Bar Invented the Microwave",
-  "description": "In 1945, a radar engineer's chocolate bar melted in his pocket, leading to the invention of the microwave oven. From a massive 750‑pound Radarange to today's countertop staple, the journey began with a sweet accident.",
+  "topic": "New World",
+  "title": "Europe Thought the World Had Only Three Continents",
+  "description": "In 1503, Amerigo Vespucci published a letter proving the lands across the Atlantic were not Asia, but an entirely new continent—forcing Europe to redraw the world map and name America after him.",
   "tags": [
-    "microwave",
-    "invention",
     "history",
-    "science",
-    "food",
-    "technology",
-    "accidental discovery"
+    "geography",
+    "exploration",
+    "Amerigo Vespucci",
+    "Age of Discovery",
+    "world map",
+    "New World",
+    "Christopher Columbus"
   ],
   "scenes": [
     {
-      "narration": "A melted chocolate bar sparked a kitchen revolution in a radar lab.",
-      "image_prompt": "A half-melted chocolate bar on a metal workbench, soft glow from a nearby magnetron.",
-      "image_prompt_2": "Extreme close-up of chocolate dripping from a bar, glossy texture.",
-      "footage_query": "melting chocolate",
-      "footage_query_2": "chocolate bar",
+      "narration": "Europe thought the world had only three continents.",
+      "image_prompt": "An antique 1500s globe showing only Europe Africa Asia, no Americas, on wooden stand",
+      "image_prompt_2": "Close-up of antique globe surface showing Europe Africa Asia labels, no western lands",
+      "footage_query": "antique globe",
+      "footage_query_2": "old world map",
       "archive_query": "",
       "graphic": null,
       "pictures": [
-        1,
+        3,
         2
       ],
-      "overlay": "MELTED CHOCOLATE",
-      "photo_query": "Chocolate bar"
+      "overlay": "OLD WORLD",
+      "photo_query": "Leonardo da Vinci Globe"
     },
     {
-      "narration": "In 1945, Raytheon engineer Percy Spencer stood near a magnetron; by 1947 the first Radarange debuted.",
-      "image_prompt": "A vintage magnetron tube on a wooden desk, surrounded by vacuum tubes and wires.",
-      "image_prompt_2": "Low angle view of the magnetron glowing with blue light.",
-      "footage_query": "magnetron tube",
-      "footage_query_2": "vintage electronics",
-      "archive_query": "",
-      "graphic": {
-        "type": "timeline",
-        "events": [
-          [
-            "1945",
-            "Chocolate melts"
-          ],
-          [
-            "1947",
-            "Radarange launched"
-          ]
-        ]
-      },
-      "pictures": [
-        1,
-        2
-      ],
-      "overlay": "1945",
-      "photo_query": "Cavity magnetron"
-    },
-    {
-      "narration": "A chocolate bar in his pocket melted instantly while he tested a radar antenna.",
-      "image_prompt": "A lab coat pocket with a chocolate bar melting, radar antenna in background.",
-      "image_prompt_2": "Close-up of chocolate turning liquid inside fabric.",
-      "footage_query": "radar antenna",
-      "footage_query_2": "lab coat pocket",
+      "narration": "In 1503 Amerigo Vespucci published Mundus Novus, changing world geography forever.",
+      "image_prompt": "Amerigo Vespucci writing letter at desk by candlelight, quill in hand, maps around",
+      "image_prompt_2": "Close-up of Vespucci hand writing Mundus Novus title on parchment paper",
+      "footage_query": "writing letter",
+      "footage_query_2": "historical document",
       "archive_query": "",
       "graphic": null,
       "pictures": [
-        1,
-        2
+        7,
+        10
       ],
-      "overlay": "RADAR ANTENNA",
-      "photo_query": "Radar antenna"
+      "overlay": "1503",
+      "photo_query": "Amerigo Vespucci"
     },
     {
-      "narration": "He realized microwaves could cook food quickly and began experimenting with popcorn kernels.",
-      "image_prompt": "Popcorn kernels popping inside a primitive microwave cavity.",
-      "image_prompt_2": "Extreme close-up of a single kernel bursting into fluffy popcorn.",
-      "footage_query": "popcorn popping",
-      "footage_query_2": "microwave popcorn",
+      "narration": "Christopher Columbus insisted he had reached the Indies until death.",
+      "image_prompt": "Christopher Columbus on ship deck pointing west, convinced expression, crew behind",
+      "image_prompt_2": "Low angle of Columbus face determined, ocean horizon behind, holding map",
+      "footage_query": "ship ocean",
+      "footage_query_2": "sailing boat sea",
       "archive_query": "",
       "graphic": null,
       "pictures": [
-        1,
-        2
+        6,
+        1
       ],
-      "overlay": "POPCORN",
-      "photo_query": "Popcorn"
+      "overlay": "COLUMBUS",
+      "photo_query": "1529 world map"
     },
     {
-      "narration": "Magnetrons emit microwaves that vibrate water molecules, heating them. This rapid vibration creates heat throughout the food.",
-      "image_prompt": "Blue water molecules vibrating rapidly inside a piece of food, shown as animated spheres.",
-      "image_prompt_2": "Cross-section of food heating evenly from microwave energy.",
-      "footage_query": "water molecules animation",
-      "footage_query_2": "molecule vibration",
+      "narration": "Peter Martyr doubted Columbus, writing of a new hemisphere in 1493.",
+      "image_prompt": "Italian scholar Peter Martyr at desk writing letter by candlelight, stacks of papers",
+      "image_prompt_2": "Close-up of quill writing Latin words novo terrarum hemisphaerio on parchment",
+      "footage_query": "writing letter",
+      "footage_query_2": "old manuscript",
       "archive_query": "",
       "graphic": null,
       "pictures": [
-        1,
-        2
+        4,
+        5
       ],
-      "overlay": "WATER MOLECULES",
-      "photo_query": "Water molecule"
+      "overlay": "1493",
+      "photo_query": "Peter Martyr d'Anghiera"
     },
     {
-      "narration": "Raytheon built the first Radarange, a massive commercial oven. It weighed 750 pounds and stood six feet tall.",
-      "image_prompt": "The first Radarange oven, a huge stainless steel box with dials, in a 1940s kitchen.",
-      "image_prompt_2": "Wide shot of the Radarange towering over a chef.",
-      "footage_query": "Radarange oven",
-      "footage_query_2": "commercial microwave",
-      "archive_query": "Raytheon Radarange 1947",
-      "graphic": {
-        "type": "counter",
-        "from": 0.0,
-        "to": 750.0,
-        "label": "pounds",
-        "prefix": "",
-        "suffix": ""
-      },
-      "pictures": [
-        1,
-        2
-      ],
-      "overlay": "750 LBS",
-      "photo_query": "Radarange"
-    },
-    {
-      "narration": "Early models cost $5,000, yet restaurants lined up; today microwaves sit in 90% of homes.",
-      "image_prompt": "A modern kitchen countertop microwave beside a vintage Radarange, showing evolution.",
-      "image_prompt_2": "Split screen of 1947 Radarange and sleek modern microwave.",
-      "footage_query": "modern kitchen microwave",
-      "footage_query_2": "home microwave",
+      "narration": "Vespucci sailed to Brazil in August 1501 and studied the coastline.",
+      "image_prompt": "Caravel ship sailing along green Brazilian coast, palm trees visible, morning light",
+      "image_prompt_2": "Wide aerial view of caravel near South American shoreline, tropical forest",
+      "footage_query": "ship coast",
+      "footage_query_2": "sailing coastline",
       "archive_query": "",
       "graphic": null,
       "pictures": [
-        1,
-        2
+        9,
+        11
       ],
-      "overlay": "$5,000",
-      "photo_query": "Microwave oven"
+      "overlay": "1501",
+      "photo_query": "Brazil coastline"
     },
     {
-      "narration": "Would you have guessed a chocolate bar started it all?",
-      "image_prompt": "A chocolate bar next to a microwave, melting into a microwave icon.",
-      "image_prompt_2": "Looping animation of chocolate bar transforming into microwave symbol.",
-      "footage_query": "chocolate bar microwave",
-      "footage_query_2": "melting chocolate loop",
+      "narration": "He compared the local people and nature to Portuguese accounts of Asia.",
+      "image_prompt": "Vespucci examining Brazilian native feather headdress, comparing to Asian silk drawing",
+      "image_prompt_2": "Split screen: Brazilian tribal people left, Portuguese Asia illustrations right",
+      "footage_query": "indigenous people",
+      "footage_query_2": "tribal village",
       "archive_query": "",
       "graphic": null,
+      "pictures": [],
+      "overlay": "COMPARISON",
+      "photo_query": "Tupi people Brazil"
+    },
+    {
+      "narration": "A chance meeting at Bezeguiche confirmed he was not in Asia.",
+      "image_prompt": "Two caravels anchored at Dakar bay, crews meeting on beach, exchanging charts",
+      "image_prompt_2": "Close-up of sailors comparing coastal charts on sand, pointing at drawings",
+      "footage_query": "beach meeting",
+      "footage_query_2": "sailors talking",
+      "archive_query": "",
+      "graphic": null,
+      "pictures": [],
+      "overlay": "BEZEGUICHE",
+      "photo_query": "Dakar Senegal harbor"
+    },
+    {
+      "narration": "His published letter Mundus Novus declared the lands were a completely new continent entirely.",
+      "image_prompt": "Printed Mundus Novus pamphlet open on table, Latin text visible, woodcut illustrations",
+      "image_prompt_2": "Extreme close-up of printed page showing Mundus Novus title and new continent words",
+      "footage_query": "old book",
+      "footage_query_2": "printed page",
+      "archive_query": "",
+      "graphic": null,
+      "pictures": [],
+      "overlay": "MUNDUS NOVUS",
+      "photo_query": "Mundus Novus pamphlet"
+    },
+    {
+      "narration": "Mapmakers quickly redrew the world to show a fourth continent, America.",
+      "image_prompt": "Cartographer drawing America on large world map, ink quill tracing new coastline",
+      "image_prompt_2": "Wide shot of workshop with multiple updated maps showing new continent labeled America",
+      "footage_query": "map drawing",
+      "footage_query_2": "cartographer work",
+      "archive_query": "",
+      "graphic": null,
+      "pictures": [],
+      "overlay": "AMERICA",
+      "photo_query": "1507 Waldseemüller map"
+    },
+    {
+      "narration": "The new continents were named America in honor of Amerigo Vespucci.",
+      "image_prompt": "Allegorical figure America crowned, Vespucci portrait beside, map background",
+      "image_prompt_2": "Close-up of map label America with Vespucci name in decorative cartouche",
+      "footage_query": "allegorical art",
+      "footage_query_2": "historical painting",
+      "archive_query": "",
+      "graphic": null,
+      "pictures": [],
+      "overlay": "NAMESAKE",
+      "photo_query": "America naming allegory"
+    },
+    {
+      "narration": "Even today we still call these lands the New World.",
+      "image_prompt": "The Blue Marble Earth from space, Americas clearly visible, swirling clouds",
+      "image_prompt_2": "Rotating Earth view centered on Americas, day night terminator moving",
+      "footage_query": "earth space",
+      "footage_query_2": "planet earth",
+      "archive_query": "Apollo 17 Blue Marble",
+      "graphic": null,
       "pictures": [
-        1,
-        2
+        8
       ],
-      "overlay": "CHOCOLATE",
-      "photo_query": "Chocolate"
+      "overlay": "TODAY",
+      "photo_query": "The Blue Marble"
+    }
+  ],
+  "source_text": "The \"New World\" (Latin: Mundus novus) is an early modern term describing the majority of lands in the Western Hemisphere, particularly the Americas, and sometimes Oceania. It was introduced in the early 16th century, during Europe's Age of Discovery, by Italian explorer Amerigo Vespucci, who published the pamphlet Mundus novus, presenting his conclusion that the lands discovered west of the Atlantic Ocean (soon called America after Amerigo's name) constituted new continents. \nThis realization expanded the geographical horizon of earlier European geographers, who had thought that the world included only Africa, Asia, and Europe, which became collectively known as the \"Old World\".\n\n\n== Origin of the term ==\n\nThe Florentine explorer Amerigo Vespucci is usually credited for coming up with the term \"New World\" (Mundus Novus) for the Americas in his 1503 letter, giving it its popular cachet, although similar terms had been used and applied before him.\n\n\n=== Prior usage ===\nThe Venetian explorer Alvise Cadamosto used the term \"un altro mondo\" (\"another world\") to refer to sub-Saharan Africa, which he explored in 1455 and 1456 on behalf of the Portuguese. This was merely a literary flourish, not a suggestion of a new \"fourth\" part of the world. Cadamosto was aware that sub-Saharan Africa was part of the African continent.\nPeter Martyr d'Anghiera, an Italian chronicler at the service of Spain, doubted Christopher Columbus's claims to have reached East Asia (\"the Indies\"), and consequently came up with alternative names to refer to them. Only a few weeks after Columbus's return from his first voyage, Martyr wrote letters referring to Columbus's discovered lands as the \"western antipodes\" (\"antipodibus occiduis\", letter of 14 May 1493), and the \"new hemisphere of the earth\" (\"novo terrarum hemisphaerio\", 13 September 1493). \nIn a letter dated 1 November 1493, he refers to Columbus as the \"discoverer of the new globe\" (\"Colonus ille novi orbis repertor\"). A year later, on 20 October 1494, Peter Martyr again refers to the marvels of the New Globe (\"Novo Orbe\") and the \"Western Hemisphere\" (\"ab occidente hemisphero\").\nIn Columbus's 1499 letter to the Catholic Monarchs of Spain, reporting the results of his third voyage, he relates how the massive waters of South America's Orinoco delta rushing into the Gulf of Paria implied that a previously unknown continent must lie behind it. Columbus proposes that the South American landmass is not a \"fourth\" continent, but rather the terrestrial paradise of Biblical tradition, a land allegedly known, but undiscovered, by Christendom. In another letter to the nurse of Prince John, written 1500, Columbus refers to having reached a \"new heavens and world\" (\"nuevo cielo é mundo\") and that he had placed \"another world\" (\"otro mundo\") under the dominion of the Kings of Spain.\n\n\n=== Mundus Novus ===\n\nThe term \"New World\" (Mundus Novus) was coined in Spring 1503 by Amerigo Vespucci in a letter written to his friend and former patron Lorenzo di Pier Francesco de' Medici, which was published in Latin in 1503–04 under the title Mundus Novus. Vespucci's letter contains the first explicit articulation in print of the hypothesis that the lands discovered by European navigators to the west were not the edges of Asia, as asserted by Christopher Columbus, but rather an entirely different continent that represented a \"New World\".\nAccording to Mundus Novus, Vespucci arrived in Brazil in August 1501. He compared the nature and people of the place with what Portuguese sailors told him about Asia, and realised he was in a new world. A chance meeting between two different expeditions occurred at the watering stop at Bezeguiche in present-day Dakar, Senegal, as Vespucci was on his expedition to chart the coast of newly discovered",
+  "catalog": [
+    {
+      "id": "c:File:Anthony Mackie by Gage Skidmore 2.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Anthony_Mackie_by_Gage_Skidmore_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Anthony Mackie by Gage Skidmore 2.jpg",
+      "desc": "Anthony Mackie speaking at the 2019 San Diego Comic-Con International in San Diego, California.",
+      "text": "file:anthony mackie by gage skidmore 2.jpg anthony mackie speaking at the 2019 san diego comic-con international in san diego, california.",
+      "credit": "Photo: Gage Skidmore / Wikimedia Commons, CC BY-SA 3.0",
+      "source": "Wikimedia Commons",
+      "trusted": true,
+      "n": 1
+    },
+    {
+      "id": "c:File:CaptainAmerica4 ChineseTheatre.png",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/CaptainAmerica4_ChineseTheatre.png/3840px-CaptainAmerica4_ChineseTheatre.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "CaptainAmerica4 ChineseTheatre.png",
+      "desc": "A showing of Captain America: Brave New World at the Chinese Theatre, 2025",
+      "text": "file:captainamerica4 chinesetheatre.png a showing of captain america: brave new world at the chinese theatre, 2025",
+      "credit": "Photo: HAL333 / Wikimedia Commons, CC0",
+      "source": "Wikimedia Commons",
+      "trusted": true,
+      "n": 2
+    },
+    {
+      "id": "c:File:Da Vinci Globe.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Da_Vinci_Globe.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Da Vinci Globe.png",
+      "desc": "The Leonardo da Vinci Globe unfolded.",
+      "text": "file:da vinci globe.png the leonardo da vinci globe unfolded.",
+      "credit": "Photo: Leonardo da Vinci / Wikimedia Commons, Public domain",
+      "source": "Wikimedia Commons",
+      "trusted": true,
+      "n": 3
+    },
+    {
+      "id": "c:File:Giancarlo Esposito by Gage Skidmore 3.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Giancarlo_Esposito_by_Gage_Skidmore_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Giancarlo Esposito by Gage Skidmore 3.jpg",
+      "desc": "Giancarlo Esposito speaking at an event in Phoenix, Arizona.",
+      "text": "file:giancarlo esposito by gage skidmore 3.jpg giancarlo esposito speaking at an event in phoenix, arizona.",
+      "credit": "Photo: Gage Skidmore / Wikimedia Commons, CC BY-SA 3.0",
+      "source": "Wikimedia Commons",
+      "trusted": true,
+      "n": 4
+    },
+    {
+      "id": "c:File:Harrison Ford 2017 crop.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Harrison_Ford_2017_crop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Harrison Ford 2017 crop.jpg",
+      "desc": "Harrison Ford speaking at the 2017 San Diego Comic Con International, for \"Blade Runner 2049\", at the San Diego Convention Center in San Diego, California. Please attribute to Gage Skidmore if used elsewhere.",
+      "text": "file:harrison ford 2017 crop.jpg harrison ford speaking at the 2017 san diego comic con international, for \"blade runner 2049\", at the san diego convention center in san diego, california. please attribute to gage skidmore if used elsewhere.",
+      "credit": "Photo: Gage Skidmore from Peoria, AZ, United St / Wikimedia Commons, CC BY-SA 2.0",
+      "source": "Wikimedia Commons",
+      "trusted": true,
+      "n": 5
+    },
+    {
+      "id": "c:File:Propaganda Map.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Propaganda_Map.jpg/3840px-Propaganda_Map.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Propaganda Map.jpg",
+      "desc": "c. 1887 reproduction on two sheets of the 1529 Propaganda world map, believed to be a reproduction by Diogo Ribeiro of the Spanish Padron Real (Royal Standard Map) held at the Seville Casa de Contratacion (House of Trade). It shows Spanish uncertainty regarding the Pacific Coast of the Americas, the Spice Islands, and the exact details of locations around the Indian Ocean, while adding additional information from the expeditions of Magellan and others. See here for further history and background.",
+      "text": "file:propaganda map.jpg c. 1887 reproduction on two sheets of the 1529 propaganda world map, believed to be a reproduction by diogo ribeiro of the spanish padron real (royal standard map) held at the seville casa de contratacion (house of trade). it shows spanish uncertainty regarding the pacific coast of the americas, the spice islands, and the exact details of locations around the indian ocean, while adding additional information from the expeditions of magellan and others. see here for further history and background.",
+      "credit": "Photo: Diogo Ribeiro (d. 1533)William Griggs (1 / Wikimedia Commons, Public domain",
+      "source": "Wikimedia Commons",
+      "trusted": true,
+      "n": 6
+    },
+    {
+      "id": "c:File:Stradanus America.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Stradanus_America.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Stradanus America.jpg",
+      "desc": "Amerigo Vespucci awakens a sleeping America. Theodor Galle has done a replica after Johannes Stradanus.",
+      "text": "file:stradanus america.jpg amerigo vespucci awakens a sleeping america. theodor galle has done a replica after johannes stradanus.",
+      "credit": "Photo: Stradanus / Wikimedia Commons, Public domain",
+      "source": "Wikimedia Commons",
+      "trusted": true,
+      "n": 7
+    },
+    {
+      "id": "c:File:The Blue Marble, AS17-148-22727.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/The_Blue_Marble%2C_AS17-148-22727.jpg/3840px-The_Blue_Marble%2C_AS17-148-22727.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "The Blue Marble, AS17-148-22727.jpg",
+      "desc": "The Blue Marble, by Apollo 17, AS17-148-22727.",
+      "text": "file:the blue marble, as17-148-22727.jpg the blue marble, by apollo 17, as17-148-22727.",
+      "credit": "Photo: Harrison Schmitt / Apollo 17 / Wikimedia Commons, Public domain",
+      "source": "Wikimedia Commons",
+      "trusted": true,
+      "n": 8
+    },
+    {
+      "id": "c:File:Washington monument and cherry blossoms - Washington DC - 2014-04-10 (13772901163).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Washington_monument_and_cherry_blossoms_-_Washington_DC_-_2014-04-10_%2813772901163%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Washington monument and cherry blossoms - Washington DC - 2014-04-10 (13772901163).jpg",
+      "desc": "Cherry Blossom Festival 2014 Washington Monument - various",
+      "text": "file:washington monument and cherry blossoms - washington dc - 2014-04-10 (13772901163).jpg cherry blossom festival 2014 washington monument - various",
+      "credit": "Photo: Tim Evanson / Wikimedia Commons, CC BY-SA 2.0",
+      "source": "Wikimedia Commons",
+      "trusted": true,
+      "n": 9
+    },
+    {
+      "id": "c:File:Cosmic Consciousness and The New World.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Cosmic_Consciousness_and_The_New_World.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Cosmic Consciousness and The New World.jpg",
+      "desc": "The photo was taken during Cosmic Consciousness and the New World forum on February 5, 2022 at EQ Hotel, Kuala Lumpur, Malaysia.",
+      "text": "file:cosmic consciousness and the new world.jpg the photo was taken during cosmic consciousness and the new world forum on february 5, 2022 at eq hotel, kuala lumpur, malaysia.",
+      "credit": "Photo: HolaraCreative / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 10
+    },
+    {
+      "id": "o:c3624cd3-5803-4147-9e7f-ac402ba0adc8",
+      "url": "https://live.staticflickr.com/3100/3115896878_9f24a26041_b.jpg",
+      "title": "Dell African Design: New World",
+      "text": "dell african design: new world africa african dell design projectred red business computer desktop illustration internet money technology",
+      "credit": "Photo: whiteafrican / flickr, CC BY 2.0",
+      "source": "Openverse",
+      "n": 11,
+      "desc": ""
     }
   ]
 }
