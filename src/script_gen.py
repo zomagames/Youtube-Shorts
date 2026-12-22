@@ -39,8 +39,7 @@ LENGTHS = [
     # (name, scenes, words, seconds, weight)
     ("quick", 5, "55-70", "22-30", 4),
     ("short", 8, "100-120", "35-45", 4),
-    ("medium", 11, "140-165", "55-65", 2),
-    ("long", 14, "190-220", "80-95", 1),
+    ("medium", 11, "140-165", "55-65", 1),
 ]
 
 PROMPT = """Write a script for a YouTube Short that EXPLAINS a story properly (about {secs} seconds when spoken).
@@ -53,6 +52,10 @@ Do NOT reuse these recent topics:
 {recent}
 
 Rules:
+- Structure every script as HOOK (shocking payoff-promise in line 1), PROOF (concrete evidence), TURN (a twist or
+  reversal), ENDING (a line that loops back to the hook). Every scene must change what we see AND advance the story;
+  cut any sentence that only explains without something new to show.
+- Scene 1 MUST have an overlay of 2-4 words that states the hook (e.g. 'IT WAS A LIE', 'STOPPED BY SEAWATER').
 - Narration style: a calm, authoritative BBC / Discovery Channel nature-documentary narrator. Measured, vivid,
   dramatic but never shouting; concrete scene-setting ('In 1932, on the plains of Western Australia...').
 - Pick a NARROW, specific story (one named event, object, person-free mystery or experiment), not a broad subject:
