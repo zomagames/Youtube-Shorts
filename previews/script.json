@@ -1,72 +1,120 @@
 {
-  "topic": "Tunguska Event 1908",
-  "title": "Forest Flattened in Perfect Butterfly Pattern, No Crater Found",
-  "description": "In 1908, a massive explosion flattened 2,000 square kilometers of Siberian forest in a perfect radial pattern. Over a century later, scientists still debate exactly what caused the Tunguska event and why no impact crater was ever found.",
+  "topic": "Vela 1979 Double Flash Mystery",
+  "title": "Satellite Saw a Double Flash No One Can Explain",
+  "description": "In 1979 a U.S. Vela satellite recorded a mysterious double flash over the Indian Ocean. Decades later the cause remains unproven.",
   "tags": [
-    "Tunguska",
-    "Mystery",
-    "Siberia",
-    "Meteor",
-    "Science",
-    "History",
-    "Unexplained",
-    "Nature"
+    "Vela satellite",
+    "1979 mystery",
+    "double flash",
+    "unexplained",
+    "Cold War",
+    "space detection",
+    "nuclear test",
+    "declassified"
   ],
   "scenes": [
     {
-      "narration": "A vast Siberian forest fell in a perfect radial pattern.",
-      "image_prompt": "A vast Siberian taiga forest with millions of trees fallen in a radial butterfly pattern from a central point, aerial view, morning light",
-      "image_prompt_2": "Ground-level view inside the fallen forest, trunks radiating outward like spokes, moss and undergrowth reclaiming the site",
-      "footage_query": "fallen trees forest",
-      "footage_query_2": "forest destruction aerial",
-      "archive_query": "",
+      "narration": "A satellite saw a double flash over the Indian Ocean.",
+      "image_prompt": "A Vela satellite, a cylindrical spacecraft with solar panels, observing a bright double flash over a dark Indian Ocean, low Earth orbit perspective",
+      "image_prompt_2": "Close-up of the satellite's optical sensor array lighting up as the double flash occurs",
+      "footage_query": "satellite space",
+      "footage_query_2": "earth orbit",
+      "archive_query": "Vela satellite 1979 double flash",
       "graphic": null,
-      "overlay": "RADIAL FOREST FALL",
-      "photo_query": "Tunguska blast pattern"
+      "overlay": "DOUBLE FLASH MYSTERY",
+      "photo_query": "Vela satellite"
     },
     {
-      "narration": "June 1908, remote Siberia, a fireball streaked the dawn sky.",
-      "image_prompt": "A bright fireball streaking across a pale dawn sky over remote Siberian wilderness, low angle view showing vast forest below",
-      "image_prompt_2": "Wide epic view of the fireball trail stretching across the horizon, taiga stretching to infinity, dramatic lighting",
-      "footage_query": "fireball meteor sky",
-      "footage_query_2": "meteor streak dawn",
-      "archive_query": "",
+      "narration": "On 22 September 1979, a U.S. Vela satellite in orbit recorded the anomaly.",
+      "image_prompt": "A 1970s satellite control room, rows of consoles with glowing monitors displaying '22 SEP 1979' and Vela telemetry",
+      "image_prompt_2": "Extreme close-up of a monitor showing the raw light curve spike",
+      "footage_query": "control room",
+      "footage_query_2": "monitor screens",
+      "archive_query": "Vela 1979 data printout",
       "graphic": null,
-      "overlay": "JUNE 1908",
-      "photo_query": "Tunguska event"
+      "overlay": "22 SEP 1979",
+      "photo_query": "Vela satellite control room"
     },
     {
-      "narration": "Witnesses sixty kilometers away felt heat, then the ground shook.",
-      "image_prompt": "A wooden trading post in a clearing surrounded by dense taiga forest, distant smoke rising, early morning, eye-level view",
-      "image_prompt_2": "Close-up of a weathered log cabin window, reflection showing the distant fireball trail in the sky",
-      "footage_query": "siberian taiga forest",
-      "footage_query_2": "russian wilderness",
-      "archive_query": "",
-      "graphic": null,
-      "overlay": "60 KM AWAY",
-      "photo_query": "Vanavara trading post"
+      "narration": "The flash lasted two milliseconds, producing two distinct bright pulses in space detected by sensors.",
+      "image_prompt": "A scientific visualization: two sharp, bright light spikes on a black background, labeled with microsecond timestamps",
+      "image_prompt_2": "Zoom into the waveform showing the two distinct pulses separated by a few microseconds",
+      "footage_query": "light pulse",
+      "footage_query_2": "oscilloscope wave",
+      "archive_query": "Vela light curve",
+      "graphic": {
+        "type": "counter",
+        "from": 0.0,
+        "to": 2.0,
+        "label": "pulses",
+        "prefix": "",
+        "suffix": ""
+      },
+      "overlay": "2 MS FLASH",
+      "photo_query": "Vela light curve"
     },
     {
-      "narration": "Yet no crater exists, and no large meteorite was found.",
-      "image_prompt": "A scientific expedition camp in cleared Tunguska forest, researchers examining soil where trees once stood, wide angle",
-      "image_prompt_2": "Low angle close-up of a researcher's hand holding a soil sample with tiny metallic spherules visible",
-      "footage_query": "scientist field research",
-      "footage_query_2": "geologist soil sample",
-      "archive_query": "",
+      "narration": "No known nuclear test matched the signature, puzzling analysts worldwide still today despite extensive analysis.",
+      "image_prompt": "Analysts in a dim lab comparing a nuclear test signature chart with the Vela flash chart, shaking heads",
+      "image_prompt_2": "Close-up of the two overlaid graphs showing mismatch",
+      "footage_query": "scientists lab",
+      "footage_query_2": "data analysis",
+      "archive_query": "Vela analysis report",
       "graphic": null,
-      "overlay": "NO CRATER",
-      "photo_query": "Leonid Kulik expedition"
+      "overlay": "NO MATCH",
+      "photo_query": "Vela analysis report"
     },
     {
-      "narration": "A space rock exploded overhead, leaving only microscopic dust today. What caused that pattern?",
-      "image_prompt": "Microscopic view of tiny spherical particles embedded in peat layers, illuminated, extreme close-up, scientific visualization",
-      "image_prompt_2": "Animated cross-section of peat layers showing particle concentration at 1908 stratum, labeled depth markers",
-      "footage_query": "microscope particles",
-      "footage_query_2": "particle analysis lab",
+      "narration": "Leading theories include a secret nuclear test, a meteoroid impact, or a sensor glitch.",
+      "image_prompt": "A split-screen graphic showing three panels: a mushroom cloud, a meteoroid streaking through atmosphere, and a satellite sensor glitch symbol",
+      "image_prompt_2": "Close-up of each panel with subtle animation",
+      "footage_query": "nuclear explosion",
+      "footage_query_2": "meteor sky",
+      "archive_query": "Vela incident theories document",
+      "graphic": {
+        "type": "list",
+        "items": [
+          "Secret nuclear test",
+          "Meteoroid impact",
+          "Sensor glitch"
+        ],
+        "title": "Theories"
+      },
+      "overlay": "THEORIES",
+      "photo_query": "Vela incident theories"
+    },
+    {
+      "narration": "Decades later, declassified files still leave the cause unproven and debated by experts and independent researchers.",
+      "image_prompt": "Stacks of declassified government archive boxes, some folders marked 'TOP SECRET' with redacted pages visible",
+      "image_prompt_2": "Extreme close-up of a redacted page with black bars covering text",
+      "footage_query": "archive boxes",
+      "footage_query_2": "redacted document",
+      "archive_query": "Vela declassified files",
+      "graphic": null,
+      "overlay": "STILL UNKNOWN",
+      "photo_query": "Vela declassified documents"
+    },
+    {
+      "narration": "The double flash remains the only unexplained Vela event ever recorded in history since the program began.",
+      "image_prompt": "A Vela satellite silhouette against Earth, a single flash icon marked on the Indian Ocean region",
+      "image_prompt_2": "Wide view of Earth from space highlighting the lone flash point",
+      "footage_query": "satellite silhouette",
+      "footage_query_2": "earth from space",
+      "archive_query": "Vela event record",
+      "graphic": null,
+      "overlay": "ONLY ONE",
+      "photo_query": "Vela satellite silhouette"
+    },
+    {
+      "narration": "Could a secret test still hide in plain sight today for decades?",
+      "image_prompt": "A stylized glowing question mark hovering over a calm night-time Indian Ocean under starry sky",
+      "image_prompt_2": "Close-up of the question mark with subtle pulse animation",
+      "footage_query": "night ocean",
+      "footage_query_2": "question mark animation",
       "archive_query": "",
       "graphic": null,
-      "overlay": "MICROSCOPIC DUST",
-      "photo_query": "Tunguska peat samples"
+      "overlay": "",
+      "photo_query": "Indian Ocean night"
     }
   ]
 }
