@@ -5,7 +5,7 @@ import re
 import requests
 
 GENERIC = {"the", "a", "an", "of", "in", "on", "at", "and", "with", "view", "footage", "video", "close", "up", "shot"}
-HEADERS = {"User-Agent": "nexxocaps-shorts/1.0 (https://github.com/zomagames/Youtube-Shorts; educational shorts bot)"}
+HEADERS = {"User-Agent": "UntoldMomentsShorts/1.0 (https://github.com/zomagames/Youtube-Shorts; educational Shorts channel) python-requests"}
 
 
 def _tokens(q):

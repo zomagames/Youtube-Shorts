@@ -5,8 +5,20 @@ import random
 import requests
 
 API = "https://en.wikipedia.org/w/api.php"
-HEADERS = {"User-Agent": "UntoldMomentsShorts/1.0 (educational Shorts channel)"}
+HEADERS = {"User-Agent": "UntoldMomentsShorts/1.0 (https://github.com/zomagames/Youtube-Shorts; educational Shorts channel) python-requests"}
 LISTS = ["Wikipedia:Unusual articles"]
+
+
+def _get(url, **kw):
+    """GET with backoff: Wikimedia answers 429 to busy shared runner IPs."""
+    import time
+
+    for n in range(5):
+        r = requests.get(url, headers=HEADERS, timeout=30, **kw)
+        if r.status_code != 429:
+            return r
+        time.sleep(6 * (n + 1))
+    return r
 
 
 def _candidates():
@@ -14,7 +26,7 @@ def _candidates():
     for page in LISTS:
         params = {"action": "query", "format": "json", "titles": page, "prop": "links", "pllimit": "max", "plnamespace": 0}
         while True:
-            resp = requests.get(API, params=params, headers=HEADERS, timeout=30)
+            resp = _get(API, params=params)
             if resp.status_code != 200 or not resp.text.lstrip().startswith("{"):
                 raise RuntimeError(f"Wikipedia API HTTP {resp.status_code}: {resp.text[:150]!r}")
             r = resp.json()
@@ -74,8 +86,8 @@ def pick(used_topics, min_pictures=14):
         cands = [c for c in _candidates() if c.lower() not in used and not c.lower().startswith(("list of", "timeline of", "index of"))]
         random.shuffle(cands)
         for title in cands[:14]:
-            r = requests.get(API, params={"action": "query", "format": "json", "prop": "extracts|pageprops", "explaintext": 1,
-                                          "exchars": 3800, "titles": title, "redirects": 1}, headers=HEADERS, timeout=30).json()
+            r = _get(API, params={"action": "query", "format": "json", "prop": "extracts|pageprops", "explaintext": 1,
+                                  "exchars": 3800, "titles": title, "redirects": 1}).json()
             for p in (r.get("query") or {}).get("pages", {}).values():
                 text = (p.get("extract") or "").strip()
                 if len(text) > 1500 and "disambiguation" not in str(p.get("pageprops", {})):

@@ -5,7 +5,7 @@ import time
 import requests
 
 API = "https://commons.wikimedia.org/w/api.php"
-HEADERS = {"User-Agent": "nexxocaps-shorts/1.0 (https://github.com/zomagames/Youtube-Shorts; educational shorts bot)"}
+HEADERS = {"User-Agent": "UntoldMomentsShorts/1.0 (https://github.com/zomagames/Youtube-Shorts; educational Shorts channel) python-requests"}
 BAD_WORDS = ("logo", "diagram", "map of", "map-", "chart", "screenshot", "poster", "flag of", "icon",
              "coat of arms", "flag", "emblem", "seal of", "banner", "scan", "text", "table", "graph", "infographic", "drawing")
 GENERIC = {"view", "photo", "aerial", "close", "up", "from", "of", "the", "a", "an", "in", "on", "at", "and",
