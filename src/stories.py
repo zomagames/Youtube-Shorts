@@ -79,12 +79,14 @@ def pick(used_topics, min_pictures=10):
     try:
         used = " ".join(t.lower() for t in used_topics)
         cands = [c for c in _candidates() if c.lower() not in used and not c.lower().startswith(("list of", "timeline of", "index of"))]
+        bad = ("sex", "nut november", "underwear", "dragon", "lesbian", "gay", "porn", "trump", "nazi", "rape", "suicide", "erotic", "fetish", "penis", "vagin", "kill", "murder", "syndrome")
+        cands = [c for c in cands if not any(b in c.lower() for b in bad)]
         random.shuffle(cands)
         for title in cands[:30]:
             r = _get(API, params={"action": "query", "format": "json", "prop": "extracts|pageprops", "explaintext": 1,
-                                  "exchars": 3800, "titles": title, "redirects": 1}).json()
+                                  "titles": title, "redirects": 1}).json()
             for p in (r.get("query") or {}).get("pages", {}).values():
-                text = (p.get("extract") or "").strip()
+                text = (p.get("extract") or "").strip()[:3800]
                 print(f"[story] try '{title}': extract {len(text)} chars", flush=True)
                 if len(text) > 1500 and "disambiguation" not in str(p.get("pageprops", {})):
                     cat = catalog(title)
