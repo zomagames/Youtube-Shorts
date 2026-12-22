@@ -79,7 +79,7 @@ def pick(used_topics, min_pictures=10):
     try:
         used = " ".join(t.lower() for t in used_topics)
         cands = [c for c in _candidates() if c.lower() not in used and not c.lower().startswith(("list of", "timeline of", "index of"))]
-        bad = ("sex", "nut november", "underwear", "dragon", "lesbian", "gay", "porn", "trump", "nazi", "rape", "suicide", "erotic", "fetish", "penis", "vagin", "kill", "murder", "syndrome")
+        bad = ("wikipedia", "wiki", "sex", "nut november", "underwear", "dragon", "lesbian", "gay", "porn", "trump", "nazi", "rape", "suicide", "erotic", "fetish", "penis", "vagin", "kill", "murder", "syndrome")
         cands = [c for c in cands if not any(b in c.lower() for b in bad)]
         random.shuffle(cands)
         for title in cands[:30]:
