@@ -74,17 +74,18 @@ def catalog(title):
     return items
 
 
-def pick(used_topics, min_pictures=14):
+def pick(used_topics, min_pictures=10):
     """Returns (title, extract) of an unused, story-like article, or None."""
     try:
         used = " ".join(t.lower() for t in used_topics)
         cands = [c for c in _candidates() if c.lower() not in used and not c.lower().startswith(("list of", "timeline of", "index of"))]
         random.shuffle(cands)
-        for title in cands[:14]:
+        for title in cands[:30]:
             r = _get(API, params={"action": "query", "format": "json", "prop": "extracts|pageprops", "explaintext": 1,
                                   "exchars": 3800, "titles": title, "redirects": 1}).json()
             for p in (r.get("query") or {}).get("pages", {}).values():
                 text = (p.get("extract") or "").strip()
+                print(f"[story] try '{title}': extract {len(text)} chars", flush=True)
                 if len(text) > 1500 and "disambiguation" not in str(p.get("pageprops", {})):
                     cat = catalog(title)
                     print(f"[story] '{title}': {len(cat)} captioned pictures available", flush=True)
