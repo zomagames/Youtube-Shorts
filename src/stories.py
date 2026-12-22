@@ -24,17 +24,12 @@ def _get(url, **kw):
 def _candidates():
     out = []
     for page in LISTS:
-        params = {"action": "query", "format": "json", "titles": page, "prop": "links", "pllimit": "max", "plnamespace": 0}
-        while True:
-            resp = _get(API, params=params)
-            if resp.status_code != 200 or not resp.text.lstrip().startswith("{"):
-                raise RuntimeError(f"Wikipedia API HTTP {resp.status_code}: {resp.text[:150]!r}")
-            r = resp.json()
-            for p in (r.get("query") or {}).get("pages", {}).values():
-                out += [l["title"] for l in p.get("links", [])]
-            if "continue" not in r:
-                break
-            params.update(r["continue"])
+        resp = _get(API, params={"action": "parse", "format": "json", "page": page, "prop": "links", "redirects": 1})
+        if resp.status_code != 200 or not resp.text.lstrip().startswith("{"):
+            raise RuntimeError(f"Wikipedia API HTTP {resp.status_code}: {resp.text[:150]!r}")
+        links = (resp.json().get("parse") or {}).get("links") or []
+        out += [l["*"] for l in links if l.get("ns") == 0 and "exists" in l]
+    print(f"[story] {len(out)} candidate articles on the unusual-articles list", flush=True)
     return out
 
 
