@@ -305,7 +305,7 @@ def post(dry):
         "id": vid,
         "topic": script["topic"],
         "title": script["title"],
-        "date": datetime.datetime.utcnow().strftime("%Y-%m-%d"),
+        "date": (os.environ.get("PUBLISH_AT") or datetime.datetime.utcnow().strftime("%Y-%m-%d"))[:10],
         "seconds": round(dur, 1),
         "status": "live",
     })

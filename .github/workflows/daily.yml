@@ -12,6 +12,10 @@ on:
         type: choice
         default: dry-run
         options: [post, dry-run, repost, delete-last, delete-old, branding]
+      publish_at:
+        description: "Schedule the upload for this UTC time, e.g. 2026-12-23T15:00:00Z (video stays private until then)"
+        required: false
+        default: ""
       topic:
         description: "Optional: force this topic (test runs)"
         type: string
@@ -66,6 +70,7 @@ jobs:
           YT_PRIVACY: ${{ inputs.privacy || vars.YT_PRIVACY }}
           FORCE_3D: ${{ inputs.force_3d && '1' || '' }}
           FORCE_TOPIC: ${{ inputs.topic }}
+          PUBLISH_AT: ${{ inputs.publish_at }}
         run: python main.py ${{ inputs.action || 'post' }}
 
       - name: Keep the video file for 3 days

@@ -307,6 +307,14 @@ def generate_script(recent_topics, hint=""):
     recent = "\n".join(f"- {t}" for t in recent_topics[-60:]) or "- (none yet)"
     name, nscenes, nwords, nsecs, _w = random.choices(LENGTHS, weights=[x[4] for x in LENGTHS])[0]
     print(f"[script] target length: {name} ({nsecs}s, {nscenes} scenes)")
+    src = None
+    if "MUST be" not in hint and os.environ.get("STORY_SOURCE", "1") == "1" and random.random() < 0.85:
+        from . import stories
+        src = stories.pick(recent_topics)
+    if src:
+        hint += (f"\nWrite about this specific story: '{src[0]}'. Use ONLY facts stated in this encyclopedia text (do not invent or "
+                 f"add details), pick its most surprising, concrete moments, and set \"topic\" to exactly '{src[0]}'.\n"
+                 f"--- SOURCE TEXT ---\n{src[1]}\n--- END ---")
     prompt = PROMPT.format(recent=recent, hint=(hint + "\n") if hint else "", fmt=random.choice(FORMATS),
                            scenes=nscenes, words=nwords, secs=nsecs)
     err = None
@@ -316,6 +324,9 @@ def generate_script(recent_topics, hint=""):
         )
         try:
             d = _validate(_json_from(text))
+            if src:
+                d["topic"] = src[0]
+                d["source_text"] = src[1]
             print(f"[script] '{d['title']}' written by {model}")
             return d
         except Exception as e:
@@ -327,6 +338,8 @@ def generate_script(recent_topics, hint=""):
 def verify_facts(script):
     """Second pass: ask a model to find objectively false claims. Returns (ok, issues)."""
     text = script["title"] + "\n" + "\n".join(s["narration"] for s in script["scenes"])
+    if script.get("source_text"):
+        text = "REFERENCE (trusted encyclopedia text; claims that match it are TRUE):\n" + script["source_text"] + "\n\nSCRIPT TO CHECK:\n" + text
     try:
         for _ in range(2):
             _, reply = _chat([{"role": "user", "content": VERIFY.format(text=text)}], temperature=0.1)

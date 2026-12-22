@@ -37,7 +37,8 @@ def upload(path, title, description, tags):
             "defaultLanguage": "en",
         },
         "status": {
-            "privacyStatus": (os.environ.get("YT_PRIVACY") or "public"),
+            "privacyStatus": ("private" if os.environ.get("PUBLISH_AT") else (os.environ.get("YT_PRIVACY") or "public")),
+            **({"publishAt": os.environ["PUBLISH_AT"]} if os.environ.get("PUBLISH_AT") else {}),
             "selfDeclaredMadeForKids": False,
             "containsSyntheticMedia": True,  # AI-generated visuals disclosure
         },
