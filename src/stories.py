@@ -7,6 +7,10 @@ import requests
 API = "https://en.wikipedia.org/w/api.php"
 HEADERS = {"User-Agent": "UntoldMomentsShorts/1.0 (https://github.com/zomagames/Youtube-Shorts; educational Shorts channel) python-requests"}
 LISTS = ["Wikipedia:Unusual articles"]
+# mysteries and disasters get the most views on this channel (Vela flash 771, Tunguska 367), so lean on them
+MYSTERY_LISTS = ["List of unexplained disappearances", "List of unexplained sounds", "List of industrial disasters",
+                 "List of archaeological hoaxes", "List of lost ships", "List of ghost ships", "List of missing aircraft",
+                 "List of mysterious deaths", "List of unsolved problems in physics", "List of historical anomalies"]
 
 
 def _get(url, **kw):
@@ -23,12 +27,21 @@ def _get(url, **kw):
 
 def _candidates():
     out = []
-    for page in LISTS:
-        resp = _get(API, params={"action": "parse", "format": "json", "page": page, "prop": "links", "redirects": 1})
-        if resp.status_code != 200 or not resp.text.lstrip().startswith("{"):
-            raise RuntimeError(f"Wikipedia API HTTP {resp.status_code}: {resp.text[:150]!r}")
-        links = (resp.json().get("parse") or {}).get("links") or []
-        out += [l["*"] for l in links if l.get("ns") == 0 and "exists" in l]
+    pages = random.sample(MYSTERY_LISTS, 3) if random.random() < 0.7 else []
+    for page in pages + LISTS:
+        try:
+            resp = _get(API, params={"action": "parse", "format": "json", "page": page, "prop": "links", "redirects": 1})
+            if resp.status_code != 200 or not resp.text.lstrip().startswith("{"):
+                raise RuntimeError(f"HTTP {resp.status_code}")
+            links = (resp.json().get("parse") or {}).get("links") or []
+            got = [l["*"] for l in links if l.get("ns") == 0 and "exists" in l]
+        except Exception as e:
+            if page in LISTS:
+                raise
+            print(f"[story] list '{page}' skipped: {str(e)[:80]}", flush=True)
+            continue
+        print(f"[story] list '{page}': {len(got)} links", flush=True)
+        out += got
     print(f"[story] {len(out)} candidate articles on the unusual-articles list", flush=True)
     return out
 
@@ -79,7 +92,7 @@ def pick(used_topics, min_pictures=18):
     try:
         used = " ".join(t.lower() for t in used_topics)
         cands = [c for c in _candidates() if c.lower() not in used and not c.lower().startswith(("list of", "timeline of", "index of"))]
-        bad = ("wikipedia", "wiki", "sex", "nut november", "underwear", "dragon", "lesbian", "gay", "porn", "trump", "nazi", "rape", "suicide", "erotic", "fetish", "penis", "vagin", "kill", "murder", "syndrome")
+        bad = ("wikipedia", "wiki", "sex", "nut november", "underwear", "dragon", "lesbian", "gay", "porn", "trump", "nazi", "rape", "suicide", "erotic", "fetish", "penis", "vagin", "kill", "murder", "syndrome", "list of", "country", "united states", "world war")
         cands = [c for c in cands if not any(b in c.lower() for b in bad)]
         random.shuffle(cands)
         for title in cands[:45]:
