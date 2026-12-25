@@ -1,0 +1,25 @@
+name: Blender style test
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender and ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y blender ffmpeg libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6 libxfixes3 && blender --version | head -1
+      - name: Render clay diorama
+        run: |
+          mkdir -p work/bl blender-previews; rm -f blender-previews/*
+          ( time blender -b -P tools/blender/clay_diorama.py -- work/bl 72 540 960 24 ) 2>&1 | tail -25
+          ls work/bl | wc -l
+          ffmpeg -y -v error -framerate 24 -i work/bl/f_%04d.png -vf scale=540:960 -c:v libx264 -crf 22 -pix_fmt yuv420p blender-previews/clay.mp4
+          for f in 10 30 40 55; do ffmpeg -y -v error -i work/bl/f_$(printf %04d $f).png -q:v 3 blender-previews/clay_$f.jpg; done
+      - name: Save previews
+        if: always()
+        run: |
+          git config user.name shorts-bot; git config user.email bot@users.noreply.github.com
+          git add -f blender-previews; git commit -m "blender style preview" || true
+          git pull --rebase origin main; git push || true
