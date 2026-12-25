@@ -1,0 +1,335 @@
+{
+  "topic": "Aberfan disaster",
+  "title": "A mountain of waste buried a school in seconds",
+  "description": "In 1966 a massive spoil tip collapsed, burying a school and killing 116 children and 28 adults. The disaster revealed dangerous mining practices and left lasting trauma.",
+  "tags": [
+    "Aberfan",
+    "disaster",
+    "coal mining",
+    "Wales",
+    "memorial",
+    "safety",
+    "history"
+  ],
+  "scenes": [
+    {
+      "narration": "In 1966 a massive spoil tip collapsed, burying a school in seconds",
+      "image_prompt": "aerial view of a large spoil heap on a hillside",
+      "image_prompt_2": "close-up of the same spoil heap showing its height",
+      "footage_query": "spoil heap",
+      "footage_query_2": "mountain slope",
+      "archive_query": "Lord Justice Davies inquiry",
+      "graphic": null,
+      "pictures": [
+        2,
+        3
+      ],
+      "overlay": "1966",
+      "photo_query": "Merthyr Vale Aberfan Aberdare Blog"
+    },
+    {
+      "narration": "Heavy rain filled the tip with water from a hidden spring, turning spoil into sliding mud",
+      "image_prompt": "wide shot of a cemetery with rows of graves and a memorial garden",
+      "image_prompt_2": "close-up of a burial plot showing many headstones",
+      "footage_query": "cemetery",
+      "footage_query_2": "graveyard",
+      "archive_query": "Lord Justice Davies report",
+      "graphic": {
+        "type": "counter",
+        "from": 0.0,
+        "to": 144.0,
+        "label": "people killed",
+        "prefix": "",
+        "suffix": ""
+      },
+      "pictures": [
+        8,
+        9
+      ],
+      "overlay": "111 ft",
+      "photo_query": "Aberfan disaster burial site"
+    },
+    {
+      "narration": "The tip sat on a spring, breaking safety rules and caused the collapse",
+      "image_prompt": "Welsh hillside showing a burial mound with gravestones and surrounding trees",
+      "image_prompt_2": "close-up of a wall with graffiti 'Cofiwch Aberfan'",
+      "footage_query": "hillside",
+      "footage_query_2": "wall",
+      "archive_query": "National Coal Board",
+      "graphic": null,
+      "pictures": [
+        4,
+        5
+      ],
+      "overlay": "NCB",
+      "photo_query": "Mynwent Aberfan"
+    },
+    {
+      "narration": "The disaster led to a fund, compensation and lasting trauma for survivors",
+      "image_prompt": "garden with rose bushes and a memorial plaque",
+      "image_prompt_2": "four rose bushes being planted in a field",
+      "footage_query": "garden",
+      "footage_query_2": "field",
+      "archive_query": "Aberfan Disaster Memorial Fund",
+      "graphic": null,
+      "pictures": [
+        1,
+        11
+      ],
+      "overlay": "£1.75M",
+      "photo_query": "Aberfan Disaster Memorial Fund"
+    },
+    {
+      "narration": "Would you have guessed such a quiet village faced such horror",
+      "image_prompt": "wall with graffiti on a roadside near a highway",
+      "image_prompt_2": "four rose bushes planted in a field as a memorial",
+      "footage_query": "wall",
+      "footage_query_2": "field",
+      "archive_query": "Aberfan disaster",
+      "graphic": null,
+      "pictures": [
+        6,
+        12
+      ],
+      "overlay": "",
+      "photo_query": "Aberfan disaster"
+    }
+  ],
+  "source_text": "The Aberfan disaster (/ˌabɛrˈvan/, Welsh: Trychineb Aberfan) was the catastrophic collapse of a colliery spoil tip on 21 October 1966. The tip had been created on a mountain slope above the Welsh village of Aberfan, near Merthyr Tydfil, and overlaid a natural spring. Heavy rain led to a build-up of water within the tip which caused it to suddenly slide downhill as a slurry, killing 116 children and 28 adults as it engulfed Pantglas Junior School and a row of houses. The tip was the responsibility of the National Coal Board (NCB), and the subsequent inquiry placed the blame for the disaster on the organisation and nine named employees.\nThere were seven spoil tips on the hills above Aberfan; Tip 7—the one that slipped onto the village—was started in 1958 and, at the time of the disaster, was 111 feet (34 m) high. In contravention of the NCB's procedures, the tip was partly on ground from which springs emerged. After three weeks of heavy rain the tip was saturated and approximately 140,000 cubic yards (110,000 m3) of spoil slipped down the side of the hill and onto the Pantglas area of the village. The main building hit was the local junior school, where lessons had just begun; 5 teachers and 109 children were killed.\nAn official inquiry was chaired by Lord Justice Edmund Davies. The report placed the blame squarely on the NCB. The organisation's chairman, Lord Robens, was criticised for making misleading statements and for not providing clarity as to the NCB's knowledge of the presence of water springs on the hillside. Neither the NCB nor any of its employees were prosecuted and the organisation was not fined.\nThe Aberfan Disaster Memorial Fund (ADMF) was established on the day of the disaster. It received nearly 88,000 contributions, totalling £1.75 million. The remaining tips were removed only after a lengthy fight by Aberfan residents against resistance from the NCB and the government on the grounds of cost. The site's clearance was paid for by a government grant and a forced contribution of £150,000 taken from the memorial fund. In 1997 the British government paid back the £150,000 to the ADMF, and in 2007 the Welsh Government donated £1.5 million to the fund and £500,000 to the Aberfan Education Charity as recompense for the money wrongly taken. Many of the village's residents developed medical problems as a result of the disaster, and half the survivors have experienced post-traumatic stress disorder at some time in their lives.\n\n\n== Background ==\n\nAberfan is situated toward the bottom of the western valley slope of the Taff Valley, on the eastern slope of Mynydd Merthyr, approximately four miles (6 km) south of Merthyr Tydfil. When the Merthyr Vale Colliery was sunk on 23 August 1869 by John Nixon and partners, Aberfan consisted of two cottages and an inn frequented by local farmers and bargemen. By 1966 its population had grown to approximately 5,000, most of whom were employed in the coal industry. Since the nationalisation of the British coal industry in 1947, Aberfan's colliery had been under the control of the National Coal Board (NCB). Regulation in the coal industry was provided by HM Inspectorate of Mines. The inspectors had worked as engineers in the coal industry and were former employees of the NCB. The River Taff runs north-to-south through the village; at the upper side of the settlement, on the western outskirts, the bed of the disused Glamorganshire Canal and a disused railway embankment run parallel to the river.\nThe first spoil from the coal mine was deposited on the valley's lower slopes, east of the canal, but during the 1910s the first tip was started on the western slopes, above the canal line and the village. By 1966 there were seven spoil heaps, comprising approximately 2.6 million cu yd (2.0 million m3",
+  "catalog": [
+    {
+      "id": "c:File:Aberfan Memorial Garden, Pantglas 3.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Aberfan_Memorial_Garden%2C_Pantglas_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Aberfan Memorial Garden, Pantglas 3.jpg",
+      "desc": "pantglas gardens",
+      "text": "file:aberfan memorial garden, pantglas 3.jpg pantglas gardens",
+      "credit": "Photo: Angela llewellyn / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "trusted": true,
+      "n": 1
+    },
+    {
+      "id": "c:File:Aberfan spoil heaps pre disaster.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Aberfan_spoil_heaps_pre_disaster.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Aberfan spoil heaps pre disaster.jpg",
+      "desc": "Aerial photograph of the spoil tips on the above Aberfan",
+      "text": "file:aberfan spoil heaps pre disaster.jpg aerial photograph of the spoil tips on the above aberfan",
+      "credit": "Photo: Unknown government photographer / Wikimedia Commons, Public domain",
+      "source": "Wikimedia Commons",
+      "trusted": true,
+      "n": 2
+    },
+    {
+      "id": "c:File:Merthyr Vale Aberfan Aberdare Blog.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Merthyr_Vale_Aberfan_Aberdare_Blog.jpg/3840px-Merthyr_Vale_Aberfan_Aberdare_Blog.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Merthyr Vale Aberfan Aberdare Blog.jpg",
+      "desc": "View of Merthyr Vale &amp; Aberfan. Aberfan cemetery can be seen on the hillside towards the middle of the photo.",
+      "text": "file:merthyr vale aberfan aberdare blog.jpg view of merthyr vale &amp; aberfan. aberfan cemetery can be seen on the hillside towards the middle of the photo.",
+      "credit": "Photo: Darren Wyn Rees at Aberdare Blog / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "trusted": true,
+      "n": 3
+    },
+    {
+      "id": "c:File:Mynwent Aberfan.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Mynwent_Aberfan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Mynwent Aberfan.jpg",
+      "desc": "Mynwent pentref Aberfan, gyda bwau gwynion carreg uwch pob bedd y plant a laddwyd. 2010.",
+      "text": "file:mynwent aberfan.jpg mynwent pentref aberfan, gyda bwau gwynion carreg uwch pob bedd y plant a laddwyd. 2010.",
+      "credit": "Photo: Llywelyn2000 at Welsh Wikipedia / Wikimedia Commons, CC BY 3.0",
+      "source": "Wikimedia Commons",
+      "trusted": true,
+      "n": 4
+    },
+    {
+      "id": "c:File:Cofiwch Dryweryn, Cofiwch Aberfan 1966.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Cofiwch_Dryweryn%2C_Cofiwch_Aberfan_1966.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Cofiwch Dryweryn, Cofiwch Aberfan 1966.jpg",
+      "desc": "Cofiwch Dryweryn / Cofiwch Aberfan 1966",
+      "text": "file:cofiwch dryweryn, cofiwch aberfan 1966.jpg cofiwch dryweryn / cofiwch aberfan 1966",
+      "credit": "Photo: Hywel72 / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 5
+    },
+    {
+      "id": "c:File:Cofiwch Dryweryn ac Aberfan, Awst 2017.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Cofiwch_Dryweryn_ac_Aberfan%2C_Awst_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Cofiwch Dryweryn ac Aberfan, Awst 2017.jpg",
+      "desc": "Cofiwch Dryweryn - Remember Tryweryn, graffiti on a wall next to the A487 near Llanrhystud, Aberystwyth. It was originally painted in the 1960s and has been repainted and altered several times since. A recent addition is the text underneath to remember the Aberfan disaster in 1966.",
+      "text": "file:cofiwch dryweryn ac aberfan, awst 2017.jpg cofiwch dryweryn - remember tryweryn, graffiti on a wall next to the a487 near llanrhystud, aberystwyth. it was originally painted in the 1960s and has been repainted and altered several times since. a recent addition is the text underneath to remember the aberfan disaster in 1966.",
+      "credit": "Photo: Dafydd Tomos / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 6
+    },
+    {
+      "id": "c:File:Elizabeth II greets families after Aberfan disaster.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Elizabeth_II_greets_families_after_Aberfan_disaster.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Elizabeth II greets families after Aberfan disaster.jpg",
+      "desc": "Elizabeth II talks with families who lost relatives in the Aberfan disaster",
+      "text": "file:elizabeth ii greets families after aberfan disaster.jpg elizabeth ii talks with families who lost relatives in the aberfan disaster",
+      "credit": "Photo: Associated Press / Wikimedia Commons, Public domain",
+      "source": "Wikimedia Commons",
+      "n": 7
+    },
+    {
+      "id": "c:File:Aberfan disaster burial site (Aberfan Cemetery).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Aberfan_disaster_burial_site_%28Aberfan_Cemetery%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Aberfan disaster burial site (Aberfan Cemetery).jpg",
+      "desc": "Aberfan Park Memorial",
+      "text": "file:aberfan disaster burial site (aberfan cemetery).jpg aberfan park memorial",
+      "credit": "Photo: The original uploader was USW15 at Engli / Wikimedia Commons, CC0",
+      "source": "Wikimedia Commons",
+      "n": 8
+    },
+    {
+      "id": "c:File:Aberfan disaster victims' burial plot.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Aberfan_disaster_victims%27_burial_plot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Aberfan disaster victims' burial plot.jpg",
+      "desc": "Aberfan Memorial Garden and Cemetery, Aberfan",
+      "text": "file:aberfan disaster victims' burial plot.jpg aberfan memorial garden and cemetery, aberfan",
+      "credit": "Photo: USW15 (talk) (Uploads) / Wikimedia Commons, CC0",
+      "source": "Wikimedia Commons",
+      "n": 9
+    },
+    {
+      "id": "o:316f4415-ee0b-4329-95e1-ba16f3a161fd",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Aberfan_disaster_victims%27_burial_plot.jpg",
+      "title": "Aberfan disaster victims' burial plot",
+      "text": "aberfan disaster victims' burial plot ",
+      "credit": "Photo: USW15 (talk) (Uploads) / wikimedia, CC0",
+      "source": "Openverse",
+      "n": 10,
+      "desc": ""
+    },
+    {
+      "id": "o:ff3cb4d4-2fe3-4ba7-801d-6f46b362aa62",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Planting_four_rose_bushes_at_Porthaethwy_to_remember_the_children_that_died_in_the_Aberfan_disaster_%281485540%29.jpg",
+      "title": "Planting four rose bushes at Porthaethwy to remember the children that died in the Aberfan disaster (1485540)",
+      "text": "planting four rose bushes at porthaethwy to remember the children that died in the aberfan disaster (1485540) ",
+      "credit": "Photo: Geoff Charles / wikimedia, CC BY-SA 4.0",
+      "source": "Openverse",
+      "n": 11,
+      "desc": ""
+    },
+    {
+      "id": "o:be3a1587-ac24-4261-92ab-61b84f89ef61",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Planting_four_rose_bushes_at_Porthaethwy_to_remember_the_children_that_died_in_the_Aberfan_disaster_%281485539%29.jpg",
+      "title": "Planting four rose bushes at Porthaethwy to remember the children that died in the Aberfan disaster (1485539)",
+      "text": "planting four rose bushes at porthaethwy to remember the children that died in the aberfan disaster (1485539) ",
+      "credit": "Photo: Geoff Charles / wikimedia, CC BY-SA 4.0",
+      "source": "Openverse",
+      "n": 12,
+      "desc": ""
+    },
+    {
+      "id": "o:c9615df7-92f8-4785-86db-8f503c4aac72",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Planting_four_rose_bushes_at_Porthaethwy_to_remember_the_children_that_died_in_the_Aberfan_disaster_%281485552%29.jpg",
+      "title": "Planting four rose bushes at Porthaethwy to remember the children that died in the Aberfan disaster (1485552)",
+      "text": "planting four rose bushes at porthaethwy to remember the children that died in the aberfan disaster (1485552) ",
+      "credit": "Photo: Geoff Charles / wikimedia, CC BY-SA 4.0",
+      "source": "Openverse",
+      "n": 13,
+      "desc": ""
+    },
+    {
+      "id": "o:1843115b-0c8d-4f67-9e78-77a2861f24bb",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Planting_four_rose_bushes_at_Porthaethwy_to_remember_the_children_that_died_in_the_Aberfan_disaster_%281485542%29.jpg",
+      "title": "Planting four rose bushes at Porthaethwy to remember the children that died in the Aberfan disaster (1485542)",
+      "text": "planting four rose bushes at porthaethwy to remember the children that died in the aberfan disaster (1485542) ",
+      "credit": "Photo: Geoff Charles / wikimedia, CC BY-SA 4.0",
+      "source": "Openverse",
+      "n": 14,
+      "desc": ""
+    },
+    {
+      "id": "o:5169e20c-7d05-4bc4-b6a2-fc3c1f7d4613",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Planting_four_rose_bushes_at_Porthaethwy_to_remember_the_children_that_died_in_the_Aberfan_disaster_%281485547%29.jpg",
+      "title": "Planting four rose bushes at Porthaethwy to remember the children that died in the Aberfan disaster (1485547)",
+      "text": "planting four rose bushes at porthaethwy to remember the children that died in the aberfan disaster (1485547) ",
+      "credit": "Photo: Geoff Charles / wikimedia, CC BY-SA 4.0",
+      "source": "Openverse",
+      "n": 15,
+      "desc": ""
+    },
+    {
+      "id": "o:61f02ea0-2e2a-472c-916f-387f311a8ad6",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Planting_four_rose_bushes_at_Porthaethwy_to_remember_the_children_that_died_in_the_Aberfan_disaster_%281485553%29.jpg",
+      "title": "Planting four rose bushes at Porthaethwy to remember the children that died in the Aberfan disaster (1485553)",
+      "text": "planting four rose bushes at porthaethwy to remember the children that died in the aberfan disaster (1485553) ",
+      "credit": "Photo: Geoff Charles / wikimedia, CC BY-SA 4.0",
+      "source": "Openverse",
+      "n": 16,
+      "desc": ""
+    },
+    {
+      "id": "o:2b87080a-bd6e-4408-980c-e2374e581dd2",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Planting_four_rose_bushes_at_Porthaethwy_to_remember_the_children_that_died_in_the_Aberfan_disaster_%281485546%29.jpg",
+      "title": "Planting four rose bushes at Porthaethwy to remember the children that died in the Aberfan disaster (1485546)",
+      "text": "planting four rose bushes at porthaethwy to remember the children that died in the aberfan disaster (1485546) ",
+      "credit": "Photo: Geoff Charles / wikimedia, CC BY-SA 4.0",
+      "source": "Openverse",
+      "n": 17,
+      "desc": ""
+    },
+    {
+      "id": "o:f5d8ad29-66b3-4991-a28f-7fad7058212c",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Planting_four_rose_bushes_at_Porthaethwy_to_remember_the_children_that_died_in_the_Aberfan_disaster_%281485543%29.jpg",
+      "title": "Planting four rose bushes at Porthaethwy to remember the children that died in the Aberfan disaster (1485543)",
+      "text": "planting four rose bushes at porthaethwy to remember the children that died in the aberfan disaster (1485543) ",
+      "credit": "Photo: Geoff Charles / wikimedia, CC BY-SA 4.0",
+      "source": "Openverse",
+      "n": 18,
+      "desc": ""
+    },
+    {
+      "id": "o:e1b0b3b1-7c07-4bfb-927e-901ab5ef039c",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Planting_four_rose_bushes_at_Porthaethwy_to_remember_the_children_that_died_in_the_Aberfan_disaster_%281485551%29.jpg",
+      "title": "Planting four rose bushes at Porthaethwy to remember the children that died in the Aberfan disaster (1485551)",
+      "text": "planting four rose bushes at porthaethwy to remember the children that died in the aberfan disaster (1485551) ",
+      "credit": "Photo: Geoff Charles / wikimedia, CC BY-SA 4.0",
+      "source": "Openverse",
+      "n": 19,
+      "desc": ""
+    },
+    {
+      "id": "o:cc3e6762-5c7a-4846-9b2d-65d2c534945f",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Planting_four_rose_bushes_at_Porthaethwy_to_remember_the_children_that_died_in_the_Aberfan_disaster_%281485554%29.jpg",
+      "title": "Planting four rose bushes at Porthaethwy to remember the children that died in the Aberfan disaster (1485554)",
+      "text": "planting four rose bushes at porthaethwy to remember the children that died in the aberfan disaster (1485554) ",
+      "credit": "Photo: Geoff Charles / wikimedia, CC BY-SA 4.0",
+      "source": "Openverse",
+      "n": 20,
+      "desc": ""
+    },
+    {
+      "id": "o:0104a55c-9333-420b-8d5e-874287aa1c16",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Planting_four_rose_bushes_at_Porthaethwy_to_remember_the_children_that_died_in_the_Aberfan_disaster_%281485544%29.jpg",
+      "title": "Planting four rose bushes at Porthaethwy to remember the children that died in the Aberfan disaster (1485544)",
+      "text": "planting four rose bushes at porthaethwy to remember the children that died in the aberfan disaster (1485544) ",
+      "credit": "Photo: Geoff Charles / wikimedia, CC BY-SA 4.0",
+      "source": "Openverse",
+      "n": 21,
+      "desc": ""
+    },
+    {
+      "id": "o:584f8a69-6fa5-48b4-9c36-09d55d161c99",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Planting_four_rose_bushes_at_Porthaethwy_to_remember_the_children_that_died_in_the_Aberfan_disaster_%281485545%29.jpg",
+      "title": "Planting four rose bushes at Porthaethwy to remember the children that died in the Aberfan disaster (1485545)",
+      "text": "planting four rose bushes at porthaethwy to remember the children that died in the aberfan disaster (1485545) ",
+      "credit": "Photo: Geoff Charles / wikimedia, CC BY-SA 4.0",
+      "source": "Openverse",
+      "n": 22,
+      "desc": ""
+    },
+    {
+      "id": "o:c43a37f0-b447-49ac-b46c-a47fe655c04e",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Planting_four_rose_bushes_at_Porthaethwy_to_remember_the_children_that_died_in_the_Aberfan_disaster_%281485548%29.jpg",
+      "title": "Planting four rose bushes at Porthaethwy to remember the children that died in the Aberfan disaster (1485548)",
+      "text": "planting four rose bushes at porthaethwy to remember the children that died in the aberfan disaster (1485548) ",
+      "credit": "Photo: Geoff Charles / wikimedia, CC BY-SA 4.0",
+      "source": "Openverse",
+      "n": 23,
+      "desc": ""
+    }
+  ]
+}
