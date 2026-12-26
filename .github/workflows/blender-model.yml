@@ -23,7 +23,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y blender ffmpeg libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6 libxfixes3 python3-numpy
       - name: Official Blender (Ubuntu's build lacks the glTF draco library)
         run: |
-          curl -sL https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz | tar -xJ -C $HOME
+          curl -fL --retry 6 --retry-delay 8 --retry-all-errors -o /tmp/b.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz || curl -fL --retry 6 --retry-delay 8 --retry-all-errors -o /tmp/b.tar.xz https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz
+          tar -xJf /tmp/b.tar.xz -C $HOME
           echo "$HOME/blender-4.2.3-linux-x64" >> $GITHUB_PATH
           $HOME/blender-4.2.3-linux-x64/blender --version | head -1
       - name: Fetch assets
