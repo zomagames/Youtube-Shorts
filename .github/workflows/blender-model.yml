@@ -3,8 +3,8 @@ on:
   workflow_dispatch:
     inputs:
       model:
-        description: "NASA model path under '3D Models/'"
-        default: "Spitzer Space Telescope/Spitzer Space Telescope.glb"
+        description: "NASA model path under '3D Models/', or polyhaven:<id>"
+        default: "Stardust/Stardust.glb"
       hdri:
         description: "Poly Haven HDRI id"
         default: "kloppenheim_06_puresky"
@@ -29,14 +29,22 @@ jobs:
       - name: Fetch assets
         run: |
           mkdir -p work blender-previews; rm -f blender-previews/*
-          curl -sL -o work/model.glb "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "${{ inputs.model }}")"
-          ls -la work/model.glb
+          M="${{ inputs.model }}"
+          if [[ "$M" == polyhaven:* ]]; then
+            pip install -q requests
+            python3 tools/fetch_polyhaven.py "${M#polyhaven:}" work/ph > work/path.txt; cp "$(cat work/path.txt)" work/ph_model.gltf; echo "$(dirname "$(cat work/path.txt)")" > work/dir.txt
+            MODEL="$(cat work/path.txt)"
+          else
+            curl -sL -o work/model.glb "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$M")"
+            MODEL=work/model.glb
+          fi
+          echo "$MODEL" > work/model_path.txt; ls -la "$MODEL"
           U=$(curl -s "https://api.polyhaven.com/files/${{ inputs.hdri }}" | python3 -c "import sys,json;print(json.load(sys.stdin)['hdri']['2k']['hdr']['url'])")
           curl -sL -o work/sky.hdr "$U"; ls -la work/sky.hdr
       - name: Render
         run: |
           mkdir -p work/bl
-          ( time blender -b -P tools/blender/model_shot.py -- work/model.glb work/sky.hdr work/bl 60 540 960 32 ${{ inputs.style }} ) > work/log.txt 2>&1 || true
+          ( time blender -b -P tools/blender/model_shot.py -- "$(cat work/model_path.txt)" work/sky.hdr work/bl 60 540 960 32 ${{ inputs.style }} ) > work/log.txt 2>&1 || true
           grep -vE "Saved|Fra:" work/log.txt | tail -14 | grep -E "Error|error|rror:|No module|AttributeError|Key" | cut -c1-300; grep -c . work/log.txt; grep -n "Error\|Exception\|has no attribute\|No module" work/log.txt | tail -5 | cut -c1-300
           ls work/bl | wc -l
           ffmpeg -y -v error -framerate 24 -i work/bl/f_%04d.png -c:v libx264 -crf 20 -pix_fmt yuv420p blender-previews/model.mp4

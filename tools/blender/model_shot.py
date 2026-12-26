@@ -37,7 +37,7 @@ for o in bpy.context.scene.objects:
     if o.parent is None and o is not root:
         o.parent = root
 ext = hi - lo
-k = 3.2 / max(ext.x, ext.y, ext.z * 0.9, 0.001)
+k = 3.0 / max(math.hypot(ext.x, ext.y), ext.z, 0.001)
 root.scale = (k, k, k); root.location = -ctr * k
 bpy.context.view_layer.update()
 pivot = bpy.data.objects.new("pivot", None); sc.collection.objects.link(pivot)
@@ -85,17 +85,24 @@ for nm, loc, col, en, sz in (("rim", (-6, 5, 4), (0.5, 0.7, 1.0), 900, 3), ("fil
 
 # camera: slow orbit + push-in, DOF on the model
 tgt = bpy.data.objects.new("tgt", None); sc.collection.objects.link(tgt)
-cd = bpy.data.cameras.new("c"); cd.lens = 65; cd.dof.use_dof = True; cd.dof.focus_object = tgt; cd.dof.aperture_fstop = 3.2
+cd = bpy.data.cameras.new("c"); cd.lens = 65
+hr = 1.5 * 1.0  # normalised horizontal radius (model fits in a 3.0 wide circle)
+hfov = 2 * math.atan((36 * W / H) / (2 * 65))
+base = hr / math.tan(hfov / 2) * 1.2; cd.dof.use_dof = True; cd.dof.focus_object = tgt; cd.dof.aperture_fstop = 3.2
 cam = bpy.data.objects.new("c", cd); sc.collection.objects.link(cam); sc.camera = cam
 tc = cam.constraints.new("TRACK_TO"); tc.target = tgt; tc.track_axis = "TRACK_NEGATIVE_Z"; tc.up_axis = "UP_Y"
 for f in (1, N):
     t = (f - 1) / (N - 1)
-    ang = math.radians(-40 + 80 * t); dist = 12.5 - 4.5 * t
-    cam.location = (dist * math.sin(ang), -dist * math.cos(ang), 2.2 - 1.4 * t)
+    ang = math.radians(-40 + 80 * t); dist = base * (1.15 - 0.4 * t)
+    cam.location = (dist * math.sin(ang), -dist * math.cos(ang), dist * (0.2 - 0.12 * t))
     cam.keyframe_insert("location", frame=f)
 pivot.rotation_euler = (0, 0, 0); pivot.keyframe_insert("rotation_euler", frame=1)
 pivot.rotation_euler = (0, 0, math.radians(35)); pivot.keyframe_insert("rotation_euler", frame=N)
 
+sc.use_nodes = True
+cn = sc.node_tree; cn.nodes.clear()
+rl = cn.nodes.new("CompositorNodeRLayers"); gl = cn.nodes.new("CompositorNodeGlare"); gl.glare_type = "FOG_GLOW"; gl.threshold = 0.9; gl.quality = "MEDIUM"
+co = cn.nodes.new("CompositorNodeComposite"); cn.links.new(rl.outputs["Image"], gl.inputs["Image"]); cn.links.new(gl.outputs["Image"], co.inputs["Image"])
 os.makedirs(out, exist_ok=True)
 sc.render.filepath = out + "/f_"
 bpy.ops.render.render(animation=True)
