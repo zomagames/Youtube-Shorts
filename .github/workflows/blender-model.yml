@@ -1,0 +1,43 @@
+name: Blender model shot test
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "NASA model path under '3D Models/'"
+        default: "Spitzer Space Telescope/Spitzer Space Telescope.glb"
+      hdri:
+        description: "Poly Haven HDRI id"
+        default: "kloppenheim_06_puresky"
+      style:
+        description: "studio or space"
+        default: "space"
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender and ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y blender ffmpeg libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6 libxfixes3
+      - name: Fetch assets
+        run: |
+          mkdir -p work blender-previews; rm -f blender-previews/*
+          curl -sL -o work/model.glb "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "${{ inputs.model }}")"
+          ls -la work/model.glb
+          U=$(curl -s "https://api.polyhaven.com/files/${{ inputs.hdri }}" | python3 -c "import sys,json;print(json.load(sys.stdin)['hdri']['2k']['hdr']['url'])")
+          curl -sL -o work/sky.hdr "$U"; ls -la work/sky.hdr
+      - name: Render
+        run: |
+          mkdir -p work/bl
+          ( time blender -b -P tools/blender/model_shot.py -- work/model.glb work/sky.hdr work/bl 60 540 960 32 ${{ inputs.style }} ) 2>&1 | grep -vE "Saved|Fra:" | tail -25
+          ls work/bl | wc -l
+          ffmpeg -y -v error -framerate 24 -i work/bl/f_%04d.png -c:v libx264 -crf 20 -pix_fmt yuv420p blender-previews/model.mp4
+          for f in 5 30 55; do ffmpeg -y -v error -i work/bl/f_$(printf %04d $f).png -q:v 3 blender-previews/model_$f.jpg; done
+      - name: Save previews
+        if: always()
+        run: |
+          git config user.name shorts-bot; git config user.email bot@users.noreply.github.com
+          git add -f blender-previews; git commit -m "blender model preview" || true
+          git pull --rebase origin main; git push || true
