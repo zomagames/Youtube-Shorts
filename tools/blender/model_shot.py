@@ -67,11 +67,11 @@ if STYLE == "space":
     # dark space look: HDRI only reflected, camera sees black
     lp = nt.nodes.new("ShaderNodeLightPath"); mix = nt.nodes.new("ShaderNodeMixShader")
     blk = nt.nodes.new("ShaderNodeBackground")
-    tc2 = nt.nodes.new("ShaderNodeTexCoord"); nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 900
-    nz.inputs["Detail"].default_value = 0; ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].position = 0.74; ramp.color_ramp.elements[1].position = 0.78
-    ramp.color_ramp.elements[1].color = (30, 30, 34, 1); ramp.color_ramp.elements[0].color = (0.003, 0.005, 0.014, 1)
-    nt.links.new(tc2.outputs["Generated"], nz.inputs["Vector"]); nt.links.new(nz.outputs["Fac"], ramp.inputs["Fac"])
+    tc2 = nt.nodes.new("ShaderNodeTexCoord"); nz = nt.nodes.new("ShaderNodeTexVoronoi")
+    nz.feature = "F1"; nz.inputs["Scale"].default_value = 140; ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = 0.0; ramp.color_ramp.elements[0].color = (25, 25, 30, 1)
+    ramp.color_ramp.elements[1].position = 0.045; ramp.color_ramp.elements[1].color = (0.003, 0.005, 0.014, 1)
+    nt.links.new(tc2.outputs["Window"] if False else tc2.outputs["Generated"], nz.inputs["Vector"]); nt.links.new(nz.outputs["Distance"], ramp.inputs["Fac"])
     nt.links.new(ramp.outputs["Color"], blk.inputs[0])
     nt.links.new(lp.outputs["Is Camera Ray"], mix.inputs[0]); nt.links.new(bgn.outputs[0], mix.inputs[1])
     nt.links.new(blk.outputs[0], mix.inputs[2]); nt.links.new(mix.outputs[0], outn.inputs[0])
