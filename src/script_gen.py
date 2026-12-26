@@ -317,6 +317,11 @@ def generate_script(recent_topics, hint=""):
                  f"add details) and set \"topic\" to exactly '{src[0]}'.\n"
                  "EXPLAIN IT PROPERLY: say who/where/when, what exactly happened, WHY it happened (the cause or mechanism, in plain words), "
                  "what happened afterwards and what is known today. At least two scenes must explain the cause. No unexplained jargon.\n"
+                 "PAYOFF IS MANDATORY. The script must (1) open ONE concrete question or mystery in the first two scenes, "
+                 "(2) build evidence, (3) deliver the ANSWER in the last third: the real cause, who or what was responsible, what was hidden or "
+                 "discovered, and what changed because of it. If the case is genuinely unsolved, say so plainly and give the two leading explanations "
+                 "and the specific reason neither is proven. Never end on sadness, a vague moral or 'we will never know' without those specifics. "
+                 "For disasters: the exact cause, who knew about the danger, and the law, rule or design that changed afterwards.\n"
                  "REAL PICTURES: below is the list of real pictures we have. Write the story so it can be SHOWN with them. For every scene add "
                  "\"pictures\": [2 or 3 numbers] of pictures that literally show what that scene's narration says; use each picture at most once "
                  "in the whole video; never use a picture that does not fit.\n"
@@ -334,12 +339,35 @@ def generate_script(recent_topics, hint=""):
                 d["topic"] = src[0]
                 d["source_text"] = src[1]
                 d["catalog"] = _assign_pictures(d, src[2])
+            if src and not _has_payoff(d):
+                raise ValueError("no clear question and answer (payoff)")
             print(f"[script] '{d['title']}' written by {model}")
             return d
         except Exception as e:
             err = e
             print(f"[script] bad output ({e}), retrying")
     raise RuntimeError(f"Could not get a valid script: {err}")
+
+
+JUDGE = """You are a strict YouTube Shorts editor. Read this script.
+Answer with JSON only: {{"question": "<the one open question the video raises>", "answer": "<the specific answer or explanation it gives, or 'none'>", "has_payoff": true|false, "boring": true|false}}
+has_payoff is true ONLY if the video raises a clear question AND gives a concrete answer (a cause, a culprit, a discovery, a consequence) or states exactly why the case is unsolved.
+boring is true if it is a bland recap of facts with no tension.
+
+{text}"""
+
+
+def _has_payoff(d):
+    text = d["title"] + "\n" + "\n".join(s["narration"] for s in d["scenes"])
+    try:
+        _, reply = _chat([{"role": "user", "content": JUDGE.format(text=text)}], temperature=0.1)
+        j = _json_from(reply)
+        ok = bool(j.get("has_payoff")) and not j.get("boring") and str(j.get("answer", "none")).lower() != "none"
+        print(f"[script] editor check: payoff={ok} q={str(j.get('question'))[:90]!r} a={str(j.get('answer'))[:90]!r}", flush=True)
+        return ok
+    except Exception as e:
+        print(f"[script] editor check unavailable ({e}); continuing", flush=True)
+        return True
 
 
 def _assign_pictures(d, cat):
