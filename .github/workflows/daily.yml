@@ -2,9 +2,10 @@ name: Daily Short
 
 on:
   # Daily upload with real stock footage (Pixabay). To pause it, put a "#" in front of the next two lines.
-  schedule:
-    - cron: "0 15 * * *"   # once a day, 15:00 UTC (16:00 Albania winter / 17:00 summer)
-    - cron: "0 17,19,21,23 * * *"  # backups: GitHub often delays or drops scheduled runs; main.py skips if already posted today
+  # PAUSED 2026-12-26 while quality is reworked. To resume, restore:
+  #   schedule:
+  #     - cron: "0 15 * * *"
+  #     - cron: "0 17,19,21,23 * * *"
   workflow_dispatch:
     inputs:
       action:

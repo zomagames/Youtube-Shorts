@@ -1,0 +1,21 @@
+name: Blender asset probe
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe free 3D sources
+        run: |
+          set +e
+          echo "--- polyhaven models"; curl -s "https://api.polyhaven.com/assets?t=models" | python3 -c "import sys,json;d=json.load(sys.stdin);print(len(d));print(sorted(d)[:400])"
+          echo "--- polyhaven hdris"; curl -s "https://api.polyhaven.com/assets?t=hdris" | python3 -c "import sys,json;d=json.load(sys.stdin);print(len(d));print(sorted(d)[:60])"
+          echo "--- polyhaven files for one model"; curl -s "https://api.polyhaven.com/files/rock_boulder_dry" | python3 -c "import sys,json;d=json.load(sys.stdin);print(list(d.keys()));print(json.dumps(d.get('gltf',{}))[:600])"
+          echo "--- NASA 3D repo tree"; curl -s "https://api.github.com/repos/nasa/NASA-3D-Resources/git/trees/master?recursive=1" | python3 -c "
+          import sys,json
+          d=json.load(sys.stdin)
+          t=[x['path'] for x in d.get('tree',[]) if x['path'].lower().endswith(('.glb','.gltf','.obj','.fbx','.stl','.3ds','.blend'))]
+          print(len(t)); print('\n'.join(t[:250]))"
