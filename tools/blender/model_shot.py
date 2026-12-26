@@ -62,6 +62,15 @@ env = nt.nodes.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load
 bgn = nt.nodes.new("ShaderNodeBackground"); outn = nt.nodes.new("ShaderNodeOutputWorld")
 bgn.inputs[1].default_value = 1.0 if STYLE == "studio" else 1.6
 nt.links.new(env.outputs[0], bgn.inputs[0]); nt.links.new(bgn.outputs[0], outn.inputs[0])
+if STYLE == "studio":
+    lp = nt.nodes.new("ShaderNodeLightPath"); mix = nt.nodes.new("ShaderNodeMixShader"); blk = nt.nodes.new("ShaderNodeBackground")
+    blk.inputs[0].default_value = (0.012, 0.014, 0.02, 1)
+    nt.links.new(lp.outputs["Is Camera Ray"], mix.inputs[0]); nt.links.new(bgn.outputs[0], mix.inputs[1])
+    nt.links.new(blk.outputs[0], mix.inputs[2]); nt.links.new(mix.outputs[0], outn.inputs[0])
+    for nm, loc, col, en, sz in (("key", (5, -6, 5), (1.0, 0.82, 0.62), 1400, 3), ("rim", (-6, 5, 4), (0.5, 0.7, 1.0), 1100, 3)):
+        L = bpy.data.lights.new(nm, "AREA"); L.energy = en; L.color = col; L.size = sz
+        Lo = bpy.data.objects.new(nm, L); sc.collection.objects.link(Lo); Lo.location = loc
+        c = Lo.constraints.new("TRACK_TO"); c.target = pivot; c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
 if STYLE == "space":
     sc.render.film_transparent = False
     # dark space look: HDRI only reflected, camera sees black
@@ -88,7 +97,7 @@ tgt = bpy.data.objects.new("tgt", None); sc.collection.objects.link(tgt)
 cd = bpy.data.cameras.new("c"); cd.lens = 65
 hr = 1.5 * 1.0  # normalised horizontal radius (model fits in a 3.0 wide circle)
 hfov = 2 * math.atan((36 * W / H) / (2 * 65))
-base = hr / math.tan(hfov / 2) * 1.2; cd.dof.use_dof = True; cd.dof.focus_object = tgt; cd.dof.aperture_fstop = 3.2
+base = hr / math.tan(hfov / 2) * 0.78; cd.dof.use_dof = True; cd.dof.focus_object = tgt; cd.dof.aperture_fstop = 3.2
 cam = bpy.data.objects.new("c", cd); sc.collection.objects.link(cam); sc.camera = cam
 tc = cam.constraints.new("TRACK_TO"); tc.target = tgt; tc.track_axis = "TRACK_NEGATIVE_Z"; tc.up_axis = "UP_Y"
 for f in (1, N):
