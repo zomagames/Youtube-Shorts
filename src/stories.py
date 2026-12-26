@@ -1,5 +1,6 @@
 """Real, specific stories instead of generic AI trivia: articles from Wikipedia's curated 'Unusual articles' list,
 with the encyclopedia text handed to the writer as the only source (more specific AND more accurate)."""
+import os
 import random
 
 import requests
@@ -96,7 +97,17 @@ def catalog(title):
 
 def pick(used_topics, min_pictures=18):
     """Returns (title, extract) of an unused, story-like article, or None."""
+    forced = os.environ.get("STORY_TITLE", "").strip()
     try:
+        if forced:
+            r = _get(API, params={"action": "query", "format": "json", "prop": "extracts", "explaintext": 1, "titles": forced, "redirects": 1}).json()
+            for p in (r.get("query") or {}).get("pages", {}).values():
+                text = (p.get("extract") or "").strip()[:3800]
+                cat = catalog(forced)
+                print(f"[story] forced '{forced}': extract {len(text)} chars, {len(cat)} pictures", flush=True)
+                if len(text) > 800 and len(cat) >= 8:
+                    return forced, text, cat
+            return None
         used = " ".join(t.lower() for t in used_topics)
         cands = [c for c in _candidates() if c.lower() not in used and not c.lower().startswith(("list of", "timeline of", "index of"))]
         bad = ("wikipedia", "wiki", "sex", "nut november", "underwear", "dragon", "lesbian", "gay", "porn", "trump", "nazi", "rape", "suicide", "erotic", "fetish", "penis", "vagin", "kill", "murder", "syndrome", "list of", "country", "united states", "world war")

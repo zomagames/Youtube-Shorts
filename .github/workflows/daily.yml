@@ -21,6 +21,10 @@ on:
         description: "Optional: force this topic (test runs)"
         type: string
         default: ""
+      story:
+        description: "Optional: force this exact Wikipedia article as the story (test runs)"
+        type: string
+        default: ""
       force_3d:
         description: "Make the 3D height-comparison format"
         type: boolean
@@ -41,7 +45,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v4
 
@@ -52,6 +56,11 @@ jobs:
 
       - name: System packages
         run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core blender libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6 libxfixes3
+
+      - name: Official Blender (3D shots)
+        run: |
+          curl -fL --retry 6 --retry-delay 8 --retry-all-errors -o /tmp/b.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz || curl -fL --retry 6 --retry-delay 8 --retry-all-errors -o /tmp/b.tar.xz https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz || true
+          tar -xJf /tmp/b.tar.xz -C $HOME && echo "BLENDER_BIN=$HOME/blender-4.2.3-linux-x64/blender" >> $GITHUB_ENV || echo "Blender unavailable: 3D shots will be skipped"
 
       - name: Python packages
         run: pip install -r requirements.txt
@@ -71,6 +80,7 @@ jobs:
           YT_PRIVACY: ${{ inputs.privacy || vars.YT_PRIVACY }}
           FORCE_3D: ${{ inputs.force_3d && '1' || '' }}
           FORCE_TOPIC: ${{ inputs.topic }}
+          STORY_TITLE: ${{ inputs.story }}
           PUBLISH_AT: ${{ inputs.publish_at }}
         run: python main.py ${{ inputs.action || 'post' }}
 

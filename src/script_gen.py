@@ -308,7 +308,7 @@ def generate_script(recent_topics, hint=""):
     name, nscenes, nwords, nsecs, _w = random.choices(LENGTHS, weights=[x[4] for x in LENGTHS])[0]
     print(f"[script] target length: {name} ({nsecs}s, {nscenes} scenes)")
     src = None
-    if "MUST be" not in hint and os.environ.get("STORY_SOURCE", "1") == "1" and random.random() < 0.85:
+    if "MUST be" not in hint and os.environ.get("STORY_SOURCE", "1") == "1" and (os.environ.get("STORY_TITLE") or random.random() < 0.85):
         from . import stories
         src = stories.pick(recent_topics)
     if src:
@@ -329,7 +329,7 @@ def generate_script(recent_topics, hint=""):
     prompt = PROMPT.format(recent=recent, hint=(hint + "\n") if hint else "", fmt=random.choice(FORMATS),
                            scenes=nscenes, words=nwords, secs=nsecs)
     err = None
-    for _ in range(3):
+    for attempt in range(4):
         model, text = _chat(
             [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]
         )
@@ -339,7 +339,7 @@ def generate_script(recent_topics, hint=""):
                 d["topic"] = src[0]
                 d["source_text"] = src[1]
                 d["catalog"] = _assign_pictures(d, src[2])
-            if src and not _has_payoff(d):
+            if src and not _has_payoff(d) and attempt < 3:
                 raise ValueError("no clear question and answer (payoff)")
             if src:
                 d = _polish(d)

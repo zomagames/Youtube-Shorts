@@ -24,6 +24,7 @@ except Exception:
 sc.view_settings.look = "None"
 
 bpy.ops.import_scene.gltf(filepath=model)
+bpy.context.view_layer.update()
 objs = [o for o in bpy.context.scene.objects if o.type == "MESH"]
 # normalise: centre and scale to ~4 units
 lo = Vector((1e9,) * 3); hi = Vector((-1e9,) * 3)
@@ -93,7 +94,7 @@ for nm, loc, col, en, sz in (("rim", (-6, 5, 4), (0.5, 0.7, 1.0), 900, 3), ("fil
     c = Lo.constraints.new("TRACK_TO"); c.target = pivot; c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
 
 # camera: slow orbit + push-in, DOF on the model
-tgt = bpy.data.objects.new("tgt", None); sc.collection.objects.link(tgt)
+tgt = bpy.data.objects.new("tgt", None); sc.collection.objects.link(tgt); tgt.location = (0, 0, -0.05)
 cd = bpy.data.cameras.new("c"); cd.lens = 65
 hr = 1.5 * 1.0  # normalised horizontal radius (model fits in a 3.0 wide circle)
 hfov = 2 * math.atan((36 * W / H) / (2 * 65))

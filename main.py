@@ -13,7 +13,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from src import graphics, pool as pictures, verify, footage, images, scale3d, script_gen, stock, video, voice
+from src import model3d, graphics, pool as pictures, verify, footage, images, scale3d, script_gen, stock, video, voice
 from src.config import MAX_SECONDS, MIN_SECONDS
 
 ROOT = Path(__file__).parent
@@ -122,6 +122,9 @@ def make_short(hist):
         used_pool = set()
         pool = [] if script.get("catalog") else pictures.build(script["topic"], [x.get("photo_query", "") for x in script["scenes"] if x.get("photo_query")], WORK)
         by_n = {c["n"]: c for c in script.get("catalog", [])}
+        m3 = model3d.match(script) if by_n and os.environ.get("MODEL3D", "1") == "1" else None
+        if m3:
+            print(f"[3d] '{m3[0]['name']}' fits scene {m3[1] + 1}", flush=True)
         for i, s in enumerate(script["scenes"]):
             shots = []
             img = WORK / f"scene{i}.jpg"
@@ -133,6 +136,10 @@ def make_short(hist):
                         shots.append(("photo", pth))
                         if _needs_credit(it["credit"]):
                             credits.append(it["credit"])
+                if m3 and m3[1] == i and shots:
+                    mp = model3d.render(m3[0], WORK / f"model3d{i}.mp4", scenes[i]["dur"] / 2 + 0.4, WORK)
+                    if mp:
+                        shots = [("clip", mp)] + shots[:1]
                 if s.get("graphic"):
                     try:
                         gp = WORK / f"graphic{i}.mp4"
