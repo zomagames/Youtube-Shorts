@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir -p work/bl
           ( time blender -b -P tools/blender/model_shot.py -- work/model.glb work/sky.hdr work/bl 60 540 960 32 ${{ inputs.style }} ) > work/log.txt 2>&1 || true
-          grep -vE "Saved|Fra:" work/log.txt | tail -6 | cut -c1-240
+          grep -vE "Saved|Fra:" work/log.txt | tail -14 | grep -E "Error|error|rror:|No module|AttributeError|Key" | cut -c1-300; grep -c . work/log.txt; grep -n "Error\|Exception\|has no attribute\|No module" work/log.txt | tail -5 | cut -c1-300
           ls work/bl | wc -l
           ffmpeg -y -v error -framerate 24 -i work/bl/f_%04d.png -c:v libx264 -crf 20 -pix_fmt yuv420p blender-previews/model.mp4
           for f in 5 30 55; do ffmpeg -y -v error -i work/bl/f_$(printf %04d $f).png -q:v 3 blender-previews/model_$f.jpg; done
