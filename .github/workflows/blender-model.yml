@@ -21,6 +21,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install Blender and ffmpeg
         run: sudo apt-get update && sudo apt-get install -y blender ffmpeg libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6 libxfixes3 python3-numpy
+      - name: Official Blender (Ubuntu's build lacks the glTF draco library)
+        run: |
+          curl -sL https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz | tar -xJ -C $HOME
+          echo "$HOME/blender-4.2.3-linux-x64" >> $GITHUB_PATH
+          $HOME/blender-4.2.3-linux-x64/blender --version | head -1
       - name: Fetch assets
         run: |
           mkdir -p work blender-previews; rm -f blender-previews/*
