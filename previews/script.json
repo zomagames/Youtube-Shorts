@@ -1,0 +1,680 @@
+{
+  "topic": "Vajont Dam",
+  "title": "Italy's Silent Flood: Vajont Dam's Hidden Catastrophe",
+  "description": "In 1963 a massive landslide triggered a 250‑meter wave that flooded the Piave Valley, killing over two thousand people. The disaster revealed hidden geological risks and led Italy to overhaul dam safety rules.",
+  "tags": [
+    "Vajont Dam",
+    "1963",
+    "landslide",
+    "Italy",
+    "flood",
+    "engineering",
+    "disaster",
+    "ENEL"
+  ],
+  "scenes": [
+    {
+      "narration": "A hidden landslide threatened the Vajont Dam in 1963, creating a deadly wave",
+      "image_prompt": "Wide shot of the Vajont Dam, a massive concrete arch across a green valley, with water filling the reservoir behind it, taken from a low angle on the opposite bank",
+      "image_prompt_2": "Close-up of the dam's concrete arch, highlighting its height and texture, with the reservoir water visible in the background",
+      "footage_query": "dam disaster",
+      "footage_query_2": "river water",
+      "archive_query": "Vajont Dam disaster",
+      "graphic": null,
+      "pictures": [
+        1,
+        9
+      ],
+      "overlay": "DAM DISASTER",
+      "photo_query": "Vajont Dam"
+    },
+    {
+      "narration": "Built by Carlo Semenza between 1957 and 1960 in Erto e Casso valley",
+      "image_prompt": "Medium shot of the Vajont Dam under construction in 1959, showing concrete sections being placed and workers on scaffolding, taken from a slightly elevated side view",
+      "image_prompt_2": "Close-up of the freshly poured concrete wall of the dam, with dust and construction tools visible",
+      "footage_query": "construction site",
+      "footage_query_2": "building concrete",
+      "archive_query": "Vajont Dam construction",
+      "graphic": null,
+      "pictures": [
+        3,
+        4
+      ],
+      "overlay": "BUILT 1957",
+      "photo_query": "La diga del Vajont"
+    },
+    {
+      "narration": "Warnings emerged in 1959 as engineers noted ground cracks on Monte Toc",
+      "image_prompt": "High-angle aerial view of the Monte Toc mountainside, showing visible cracks and fissures in the rock, taken from above the valley",
+      "image_prompt_2": "Close-up of a fissure in the rock, with loose stones and soil indicating instability",
+      "footage_query": "ground cracks",
+      "footage_query_2": "rock fissure",
+      "archive_query": "Vajont warnings 1959",
+      "graphic": null,
+      "pictures": [
+        30,
+        31
+      ],
+      "overlay": "CRACKS 1959",
+      "photo_query": "Casso sopra la diga"
+    },
+    {
+      "narration": "On 9 October 1963 a massive landslide plunged into the reservoir, creating a 250‑meter wave",
+      "image_prompt": "Dramatic wide shot of a towering 250‑meter wave surging over the Vajont Dam, with water spraying high into the air, captured at the moment of impact",
+      "image_prompt_2": "Close-up of the turbulent water surface just after the wave crashes, showing foam and spray",
+      "footage_query": "wave crash",
+      "footage_query_2": "flood water",
+      "archive_query": "Vajont flood wave",
+      "graphic": null,
+      "pictures": [
+        5,
+        44
+      ],
+      "overlay": "TSUNAMI 250m",
+      "photo_query": "Vajont reservoir"
+    },
+    {
+      "narration": "Water seeped into the rock, reducing friction and causing the mountain to collapse",
+      "image_prompt": "Side view of water seeping into the rocky slope of Monte Toc, with moisture visible on the surface and a small slide beginning",
+      "image_prompt_2": "Close-up of the wet rock, showing water droplets and a crack forming",
+      "footage_query": "water seepage",
+      "footage_query_2": "rock slide",
+      "archive_query": "Water seepage",
+      "graphic": null,
+      "pictures": [
+        32,
+        39
+      ],
+      "overlay": "SLIDE CAUSE",
+      "photo_query": "Vajont mountain"
+    },
+    {
+      "narration": "The wave flooded the Piave Valley, destroying villages and killing over two thousand people",
+      "image_prompt": "Panoramic view of the Piave Valley after the flood, showing submerged houses and debris, taken from a high viewpoint",
+      "image_prompt_2": "Close-up of a ruined building with water reaching its windows, illustrating the flood's impact",
+      "footage_query": "flooded valley",
+      "footage_query_2": "destroyed houses",
+      "archive_query": "Piave Valley flood",
+      "graphic": null,
+      "pictures": [
+        11,
+        12
+      ],
+      "overlay": "FLOOD TRAGEDY",
+      "photo_query": "Longarone town"
+    },
+    {
+      "narration": "The disaster led Italy to ban dam construction on unstable slopes and improve safety regulations",
+      "image_prompt": "Wide shot of the new steel tube bridge (ponte tubo) spanning the Vajont river, built in 1964, with the dam visible in the background",
+      "image_prompt_2": "Close-up of the steel bridge structure, highlighting its bolts and beams",
+      "footage_query": "steel bridge",
+      "footage_query_2": "construction bridge",
+      "archive_query": "Italian dam safety laws",
+      "graphic": null,
+      "pictures": [
+        19,
+        20
+      ],
+      "overlay": "NEW RULES",
+      "photo_query": "Ponte tubo Vajont"
+    },
+    {
+      "narration": "Would you have guessed the dam’s own water helped cause the flood?",
+      "image_prompt": "Low angle view from the bottom of the Vajont reservoir looking up at the dam wall, with water surrounding the base",
+      "image_prompt_2": "Close-up of the dam's base where water meets the concrete, showing the reservoir edge",
+      "footage_query": "reservoir view",
+      "footage_query_2": "dam base",
+      "archive_query": "",
+      "graphic": null,
+      "pictures": [
+        27,
+        28
+      ],
+      "overlay": "WHAT IF",
+      "photo_query": "Vajont dam bank"
+    }
+  ],
+  "source_text": "The Vajont Dam or Vaiont Dam is a disused hydro-electric dam in the valley of the Vajont river under Monte Toc, in the municipality of Erto e Casso, 100 kilometres (60 mi) north of Venice, Italy. It is one of the tallest dams in the world, with a height of 262 m (860 ft). \nThe dam was conceived in the 1920s and eventually built between 1957 and 1960 by Società Adriatica di Elettricità, at the time the electricity supply and distribution monopoly in northeastern Italy. The engineer was Carlo Semenza (1893–1961). In 1962, the dam was nationalized and came under the control of ENEL as part of the Italian Ministry of Public Works.\nOn 9 October 1963, during initial filling of the lake, a landslide caused a megatsunami in which 50,000,000 m3 (1.8×109 cu ft) of water overtopped the dam in a wave of 250 m (820 ft), bringing massive flooding and destruction to the Piave Valley below, destroying several villages and towns, causing  an estimated 1,900 to 2,500 deaths. The dam remained almost intact and two-thirds of the water was retained behind it.\nThis event occurred after ENEL and the Italian government concealed reports and dismissed evidence that Monte Toc, on the southern side of the lake, was geologically unstable. They had disregarded numerous warnings, danger signals, and adverse appraisals. Underestimating the size of the landslide, ENEL's attempt to safely mitigate any landslide by lowering the level of the lake came too late, when disaster was almost imminent.\n\n\n== Geography ==\nThe dam is located in the valley of the Vajont river under Monte Toc, in the municipality of Erto e Casso, 100 kilometres (60 mi) north of Venice, Northern Italy.\n\n\n== Construction ==\nThe dam was built by Società Adriatica di Elettricità (SADE), the electricity supply and distribution monopoly in northeastern Italy. The owner, Giuseppe Volpi di Misurata, had been Mussolini's minister of finance for several years. The \"tallest dam in the world\", across the Vajont Gorge, was conceived in the 1920s to harness the Piave, Maè, and Boite Rivers, to meet the growing demand for power generation and industrialization. The project was not authorized until 15 October 1943, after the confusion following Mussolini's fall during World War II was resolved.\nThe dam wall had a volume of 360,000 m3 (13×10^6 cu ft) and held up to 168.7×10^6 m3 (5.96×10^9 cu ft)  of water. The dam and basin were intended to be at the centre of a complex water-management system in which water would have been channeled from nearby valleys and artificial basins at higher levels. Tens of kilometres of concrete pipes and pipe bridges across valleys were planned.\nIn the 1950s, SADE's monopoly was confirmed by post-fascist governments, and it bought the land despite opposition from the communities of Erto and Casso in the valley, which was overcome by government and police support. SADE stated that the geology of the gorge had been studied, including analysis of previous landslides, and that the mountain was held to be sufficiently stable.\nConstruction work on the dam started in 1957. By 1959, shifts and fractures in the ground were noticed while building a new road on the side of Monte Toc. This led to further studies in which three experts separately told SADE that the entire side of Monte Toc was unstable and was likely to collapse into the basin if the filling were completed, due to the raised water level increasing the instability. SADE took no notice and construction was completed in October 1959. In February 1960, SADE was authorised to start filling the lake. In 1962, the dam was nationalized and came under the control of ENEL as part of the Italian Ministry for Public Works.\n\n\n== Early signs of disaster ==\nOn 22 March 1959, during construction of the Vajont Dam, a landslide at the nearby Po",
+  "catalog": [
+    {
+      "id": "c:File:Diga Vajont.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Diga_Vajont.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Diga Vajont.jpg",
+      "desc": "Diga del Vajont.",
+      "text": "file:diga vajont.jpg diga del vajont.",
+      "credit": "Photo: Tor91 at it.wikipedia - Riccardo Sartor / Wikimedia Commons, Public domain",
+      "source": "Wikimedia Commons",
+      "n": 1
+    },
+    {
+      "id": "c:File:Diga del Vajont (PN) Il bacino vuoto. 23 Febbraio 2014 - panoramio.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Diga_del_Vajont_%28PN%29_Il_bacino_vuoto._23_Febbraio_2014_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Diga del Vajont (PN) Il bacino vuoto. 23 Febbraio 2014 - panoramio.jpg",
+      "desc": "Diga del Vajont (PN) Il bacino vuoto. 23 Febbraio 2014",
+      "text": "file:diga del vajont (pn) il bacino vuoto. 23 febbraio 2014 - panoramio.jpg diga del vajont (pn) il bacino vuoto. 23 febbraio 2014",
+      "credit": "Photo: Lamberto Zannotti / Wikimedia Commons, CC BY-SA 3.0",
+      "source": "Wikimedia Commons",
+      "n": 2
+    },
+    {
+      "id": "c:File:Diga del Vajont - panoramio.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Diga_del_Vajont_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Diga del Vajont - panoramio.jpg",
+      "desc": "Diga del Vajont",
+      "text": "file:diga del vajont - panoramio.jpg diga del vajont",
+      "credit": "Photo: Stefano Petri / Wikimedia Commons, CC BY 3.0",
+      "source": "Wikimedia Commons",
+      "n": 3
+    },
+    {
+      "id": "c:File:Diga del Vajont .jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Diga_del_Vajont_.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Diga del Vajont .jpg",
+      "desc": "La diga del Vajont, vista dal belvedere sulla S.R 251.",
+      "text": "file:diga del vajont .jpg la diga del vajont, vista dal belvedere sulla s.r 251.",
+      "credit": "Photo: VENET01 / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 4
+    },
+    {
+      "id": "c:File:Diga del Vajont Pasqua 2013.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Diga_del_Vajont_Pasqua_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Diga del Vajont Pasqua 2013.jpg",
+      "desc": "Vista della diga del Vajont dal bacino a monte",
+      "text": "file:diga del vajont pasqua 2013.jpg vista della diga del vajont dal bacino a monte",
+      "credit": "Photo: Jonathan.astolfi / Wikimedia Commons, CC BY-SA 3.0",
+      "source": "Wikimedia Commons",
+      "n": 5
+    },
+    {
+      "id": "c:File:Diga del Vajont vista da Erto.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Diga_del_Vajont_vista_da_Erto.jpg/3840px-Diga_del_Vajont_vista_da_Erto.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Diga del Vajont vista da Erto.jpg",
+      "desc": "La diga del Vajont, vista dal belvedere sulla strada S.R 251. A valle, il ponte canale ricostruito nel 1964, in sostituzione del precedente in calcestruzzo distrutto dall'onda. Il suddetto ponte canale verrà dismesso nel 1981. In basso a sinistra, la cascata d'uscita del torrente Vajont che bypassa la frana. In basso a destra: si intravede la vecchia strada carrozzabile, usata dopo la costruzione della diga, per l'ingresso alla centrale del Colomber posta in caverna, e lo scarico di mezzofondo, ripristinato come drenaggio per la falda acquifera della frana.",
+      "text": "file:diga del vajont vista da erto.jpg la diga del vajont, vista dal belvedere sulla strada s.r 251. a valle, il ponte canale ricostruito nel 1964, in sostituzione del precedente in calcestruzzo distrutto dall'onda. il suddetto ponte canale verrà dismesso nel 1981. in basso a sinistra, la cascata d'uscita del torrente vajont che bypassa la frana. in basso a destra: si intravede la vecchia strada carrozzabile, usata dopo la costruzione della diga, per l'ingresso alla centrale del colomber posta in caverna, e lo scarico di mezzofondo, ripristinato come drenaggio per la falda acquifera della frana.",
+      "credit": "Photo: VENET01 / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 6
+    },
+    {
+      "id": "c:File:Diga del vajont.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Diga_del_vajont.jpg/1920px-Diga_del_vajont.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Diga del vajont.jpg",
+      "desc": "Diga del Vajont",
+      "text": "file:diga del vajont.jpg diga del vajont",
+      "credit": "Photo: VENET01 / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 7
+    },
+    {
+      "id": "c:File:Diga vajont.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Diga_vajont.jpg/1920px-Diga_vajont.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Diga vajont.jpg",
+      "desc": "Diga del Vajont",
+      "text": "file:diga vajont.jpg diga del vajont",
+      "credit": "Photo: VENET01 / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 8
+    },
+    {
+      "id": "c:File:FiVajontStausee5.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/FiVajontStausee5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "FiVajontStausee5.jpg",
+      "desc": "Vajont-Staudamm, links oben am Berg die Abrutschstelle",
+      "text": "file:fivajontstausee5.jpg vajont-staudamm, links oben am berg die abrutschstelle",
+      "credit": "Photo: Ziegler175 / Wikimedia Commons, CC BY-SA 3.0",
+      "source": "Wikimedia Commons",
+      "n": 9
+    },
+    {
+      "id": "c:File:Impianto provvisorio pompe lago Vajont.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Impianto_provvisorio_pompe_lago_Vajont.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Impianto provvisorio pompe lago Vajont.jpg",
+      "desc": "L'impianto di pompaggio provvisorio in riva al lago del Vajont, usato nel 1964.",
+      "text": "file:impianto provvisorio pompe lago vajont.jpg l'impianto di pompaggio provvisorio in riva al lago del vajont, usato nel 1964.",
+      "credit": "Photo: Progetto dighe / Wikimedia Commons, Public domain",
+      "source": "Wikimedia Commons",
+      "n": 10
+    },
+    {
+      "id": "c:File:Longarone Vajont-Staumauer 1.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Longarone_Vajont-Staumauer_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Longarone Vajont-Staumauer 1.jpg",
+      "desc": "Blick über die Vajont-Staumauer nach Longarone.",
+      "text": "file:longarone vajont-staumauer 1.jpg blick über die vajont-staumauer nach longarone.",
+      "credit": "Photo: Thilo Parg / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 11
+    },
+    {
+      "id": "c:File:Longarone Vajont-Staumauer 2.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Longarone_Vajont-Staumauer_2.jpg/3840px-Longarone_Vajont-Staumauer_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Longarone Vajont-Staumauer 2.jpg",
+      "desc": "Blick über die Vajont-Staumauer nach Longarone.",
+      "text": "file:longarone vajont-staumauer 2.jpg blick über die vajont-staumauer nach longarone.",
+      "credit": "Photo: Thilo Parg / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 12
+    },
+    {
+      "id": "c:File:Longarone Vajont-Staumauer 3.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Longarone_Vajont-Staumauer_3.jpg/3840px-Longarone_Vajont-Staumauer_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Longarone Vajont-Staumauer 3.jpg",
+      "desc": "Die Vajont-Staumauer bei Longarone.",
+      "text": "file:longarone vajont-staumauer 3.jpg die vajont-staumauer bei longarone.",
+      "credit": "Photo: Thilo Parg / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 13
+    },
+    {
+      "id": "c:File:Longarone Vajont-Staumauer 4.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Longarone_Vajont-Staumauer_4.jpg/3840px-Longarone_Vajont-Staumauer_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Longarone Vajont-Staumauer 4.jpg",
+      "desc": "Die Vajont-Staumauer bei Longarone.",
+      "text": "file:longarone vajont-staumauer 4.jpg die vajont-staumauer bei longarone.",
+      "credit": "Photo: Thilo Parg / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 14
+    },
+    {
+      "id": "c:File:Longarone Vajont-Staumauer 5.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Longarone_Vajont-Staumauer_5.jpg/3840px-Longarone_Vajont-Staumauer_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Longarone Vajont-Staumauer 5.jpg",
+      "desc": "Die Vajont-Staumauer bei Longarone.",
+      "text": "file:longarone vajont-staumauer 5.jpg die vajont-staumauer bei longarone.",
+      "credit": "Photo: Thilo Parg / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 15
+    },
+    {
+      "id": "c:File:Longarone Vajont-Staumauer 6.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Longarone_Vajont-Staumauer_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Longarone Vajont-Staumauer 6.jpg",
+      "desc": "Die Vajont-Staumauer bei Longarone.",
+      "text": "file:longarone vajont-staumauer 6.jpg die vajont-staumauer bei longarone.",
+      "credit": "Photo: Thilo Parg / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 16
+    },
+    {
+      "id": "c:File:Medaglia celebrativa costruzione diga del Vajont. Proprietà di Simone Aime.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Medaglia_celebrativa_costruzione_diga_del_Vajont._Propriet%C3%A0_di_Simone_Aime.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Medaglia celebrativa costruzione diga del Vajont. Proprietà di Simone Aime.jpg",
+      "desc": "Medaglia celebrativa costruzione diga del Vajont. Proprietà di Simone Aime",
+      "text": "file:medaglia celebrativa costruzione diga del vajont. proprietà di simone aime.jpg medaglia celebrativa costruzione diga del vajont. proprietà di simone aime",
+      "credit": "Photo: Simone Aime / Wikimedia Commons, CC0",
+      "source": "Wikimedia Commons",
+      "n": 17
+    },
+    {
+      "id": "c:File:Medaglia celebrativa della costruzione della diga del Vajont. Proprietà di Simone Aime.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Medaglia_celebrativa_della_costruzione_della_diga_del_Vajont._Propriet%C3%A0_di_Simone_Aime.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Medaglia celebrativa della costruzione della diga del Vajont. Proprietà di Simone Aime.jpg",
+      "desc": "Medaglia celebrativa della costruzione della diga del Vajont. Proprietà di Simone Aime",
+      "text": "file:medaglia celebrativa della costruzione della diga del vajont. proprietà di simone aime.jpg medaglia celebrativa della costruzione della diga del vajont. proprietà di simone aime",
+      "credit": "Photo: Simone Aime / Wikimedia Commons, CC0",
+      "source": "Wikimedia Commons",
+      "n": 18
+    },
+    {
+      "id": "c:File:PONTE TUBO VAJONT 1964.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/PONTE_TUBO_VAJONT_1964.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "PONTE TUBO VAJONT 1964.jpg",
+      "desc": "Il nuovo ponte canale in acciaio quasi ultimato, in sostituzione del precedente in cemento armato distrutto dall'onda del 9 ottobre 1963.",
+      "text": "file:ponte tubo vajont 1964.jpg il nuovo ponte canale in acciaio quasi ultimato, in sostituzione del precedente in cemento armato distrutto dall'onda del 9 ottobre 1963.",
+      "credit": "Photo: Unknown photographer / Wikimedia Commons, Public domain",
+      "source": "Wikimedia Commons",
+      "n": 19
+    },
+    {
+      "id": "c:File:Panorama della diga del Vajont.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Panorama_della_diga_del_Vajont.jpg/3840px-Panorama_della_diga_del_Vajont.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Panorama della diga del Vajont.jpg",
+      "desc": "Panorama della diga del Vajont",
+      "text": "file:panorama della diga del vajont.jpg panorama della diga del vajont",
+      "credit": "Photo: Davide Mauro / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 20
+    },
+    {
+      "id": "c:File:SETAF-AF remembers Vajont Dam (8062151).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/SETAF-AF_remembers_Vajont_Dam_%288062151%29.jpg/3840px-SETAF-AF_remembers_Vajont_Dam_%288062151%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "SETAF-AF remembers Vajont Dam (8062151).jpg",
+      "desc": "U.S. Army Lt. Col. Leah Sanchez, director of emergency services, U.S. Army Southern European Task Force, Africa (SETAF-AF), U.S. Army Garrison Italy, attends a service held during the observance of the 60th anniversary of the Vajont Dam disaster in Longarone, Italy, on October 8th, 2023. On October 9th, 1963, a mega-tsunami at the Vajont Dam caused by landslides resulted in one of the worst man-made disasters in history. U.S. Army Southern European Task Force, Africa (SETAF-AF) provided the first helicopters to assist with recovery efforts, as well as medical supplies and personnel. (U.S. Army photo by Sgt. Bobbi-Jo McGinley)",
+      "text": "file:setaf-af remembers vajont dam (8062151).jpg u.s. army lt. col. leah sanchez, director of emergency services, u.s. army southern european task force, africa (setaf-af), u.s. army garrison italy, attends a service held during the observance of the 60th anniversary of the vajont dam disaster in longarone, italy, on october 8th, 2023. on october 9th, 1963, a mega-tsunami at the vajont dam caused by landslides resulted in one of the worst man-made disasters in history. u.s. army southern european task force, africa (setaf-af) provided the first helicopters to assist with recovery efforts, as well as medical supplies and personnel. (u.s. army photo by sgt. bobbi-jo mcginley)",
+      "credit": "Photo: U.S. Army photo by Sgt. Bobbi-Jo McGinle / Wikimedia Commons, Public domain",
+      "source": "Wikimedia Commons",
+      "n": 21
+    },
+    {
+      "id": "c:File:SETAF-AF remembers Vajont Dam (8062152).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/SETAF-AF_remembers_Vajont_Dam_%288062152%29.jpg/3840px-SETAF-AF_remembers_Vajont_Dam_%288062152%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "SETAF-AF remembers Vajont Dam (8062152).jpg",
+      "desc": "U.S. Army Lt. Col. Leah Sanchez assigned to U.S. Army Southern European Task Force, Africa (SETAF-AF), represents SETAF-AF during a street dedication ceremony at the observance of the 60th anniversary of the Vajont Dam disaster in Longarone, Italy, on October 8th, 2023. On October 9th, 1963, a mega-tsunami at the Vajont Dam caused by landslides, resulted in one of the worst man-made disasters in history. SETAF-AF provided the first helicopters to assist with recovery efforts, as well as medical supplies and personnel. (U.S. Army photo by Sgt. Bobbi-Jo McGinley)",
+      "text": "file:setaf-af remembers vajont dam (8062152).jpg u.s. army lt. col. leah sanchez assigned to u.s. army southern european task force, africa (setaf-af), represents setaf-af during a street dedication ceremony at the observance of the 60th anniversary of the vajont dam disaster in longarone, italy, on october 8th, 2023. on october 9th, 1963, a mega-tsunami at the vajont dam caused by landslides, resulted in one of the worst man-made disasters in history. setaf-af provided the first helicopters to assist with recovery efforts, as well as medical supplies and personnel. (u.s. army photo by sgt. bobbi-jo mcginley)",
+      "credit": "Photo: U.S. Army photo by Sgt. Bobbi-Jo McGinle / Wikimedia Commons, Public domain",
+      "source": "Wikimedia Commons",
+      "n": 22
+    },
+    {
+      "id": "c:File:SETAF-AF remembers Vajont Dam (8062153).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/SETAF-AF_remembers_Vajont_Dam_%288062153%29.jpg/3840px-SETAF-AF_remembers_Vajont_Dam_%288062153%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "SETAF-AF remembers Vajont Dam (8062153).jpg",
+      "desc": "The observance of the 60th anniversary of the Vajont Dam disaster starts off with the raising of the Italian flag in Longarone, Italy, on October 8th, 2023. On October 9th, 1963, a mega-tsunami at the Vajont Dam caused by landslides resulted in one of the worst man-made disasters in history. U.S. Army Southern European Task Force, Africa (SETAF-AF) provided the first helicopters to assist with recovery efforts, as well as medical supplies and personnel. (U.S. Army photo by Sgt. Bobbi-Jo McGinley)",
+      "text": "file:setaf-af remembers vajont dam (8062153).jpg the observance of the 60th anniversary of the vajont dam disaster starts off with the raising of the italian flag in longarone, italy, on october 8th, 2023. on october 9th, 1963, a mega-tsunami at the vajont dam caused by landslides resulted in one of the worst man-made disasters in history. u.s. army southern european task force, africa (setaf-af) provided the first helicopters to assist with recovery efforts, as well as medical supplies and personnel. (u.s. army photo by sgt. bobbi-jo mcginley)",
+      "credit": "Photo: U.S. Army photo by Sgt. Bobbi-Jo McGinle / Wikimedia Commons, Public domain",
+      "source": "Wikimedia Commons",
+      "n": 23
+    },
+    {
+      "id": "c:File:SETAF-AF remembers Vajont Dam (8062176).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/SETAF-AF_remembers_Vajont_Dam_%288062176%29.jpg/3840px-SETAF-AF_remembers_Vajont_Dam_%288062176%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "SETAF-AF remembers Vajont Dam (8062176).jpg",
+      "desc": "U.S. Army Lt. Col. Leah Sanchez and Capt. Emilie Anderson, both assigned to U.S. Army Southern European Task Force, Africa (SETAF-AF), participate in the Vajont Dam memorial parade during the observances of the 60th anniversary of the disaster in Longarone, Italy, on October 8th, 2023. On October 9, 1963, a mega-tsunami at the Vajont Dam caused by landslides resulted in one of the worst man-made disasters in history. SETAF-AF provided the first helicopters to assist with recovery efforts, as well as medical supplies and personnel. (U.S. Army photo by Sgt. Bobbi-Jo McGinley)",
+      "text": "file:setaf-af remembers vajont dam (8062176).jpg u.s. army lt. col. leah sanchez and capt. emilie anderson, both assigned to u.s. army southern european task force, africa (setaf-af), participate in the vajont dam memorial parade during the observances of the 60th anniversary of the disaster in longarone, italy, on october 8th, 2023. on october 9, 1963, a mega-tsunami at the vajont dam caused by landslides resulted in one of the worst man-made disasters in history. setaf-af provided the first helicopters to assist with recovery efforts, as well as medical supplies and personnel. (u.s. army photo by sgt. bobbi-jo mcginley)",
+      "credit": "Photo: U.S. Army photo by Sgt. Bobbi-Jo McGinle / Wikimedia Commons, Public domain",
+      "source": "Wikimedia Commons",
+      "n": 24
+    },
+    {
+      "id": "c:File:SETAF-AF remembers Vajont Dam (8062916).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/SETAF-AF_remembers_Vajont_Dam_%288062916%29.jpg/3840px-SETAF-AF_remembers_Vajont_Dam_%288062916%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "SETAF-AF remembers Vajont Dam (8062916).jpg",
+      "desc": "U.S. Army 1st Lt. Katherine Sibilla, left, and Lt. Col. Leah Sanchez, right, both representing U.S. Army Southern European Task Force, Africa (SETAF-AF), talk to an Alpini veteran, center, who participated in the rescue efforts of the 1963 Vajont Dam disaster, in Longarone, Italy, on October 8th, 2023. On October 9, 1963, a mega-tsunami at the Vajont Dam caused by landslides resulted in one of the worst man-made disasters in history. SETAF-AF provided the first helicopters to assist with recovery efforts, as well as medical supplies and personnel. (U.S. Army photo by Sgt. Bobbi-Jo McGinley)",
+      "text": "file:setaf-af remembers vajont dam (8062916).jpg u.s. army 1st lt. katherine sibilla, left, and lt. col. leah sanchez, right, both representing u.s. army southern european task force, africa (setaf-af), talk to an alpini veteran, center, who participated in the rescue efforts of the 1963 vajont dam disaster, in longarone, italy, on october 8th, 2023. on october 9, 1963, a mega-tsunami at the vajont dam caused by landslides resulted in one of the worst man-made disasters in history. setaf-af provided the first helicopters to assist with recovery efforts, as well as medical supplies and personnel. (u.s. army photo by sgt. bobbi-jo mcginley)",
+      "credit": "Photo: U.S. Army photo by Sgt. Bobbi-Jo McGinle / Wikimedia Commons, Public domain",
+      "source": "Wikimedia Commons",
+      "n": 25
+    },
+    {
+      "id": "c:File:SETAF-AF remembers Vajont Dam (8062917).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/SETAF-AF_remembers_Vajont_Dam_%288062917%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "SETAF-AF remembers Vajont Dam (8062917).jpg",
+      "desc": "The observance of the 60th anniversary of the Vajont Dam disaster ends with the unvailing of a new street sign renamed in honor of the first responders who in Longarone, Italy, on October 8th, 2023. On October 9th, 1963, a mega-tsunami at the Vajont Dam caused by landslides resulted in one of the worst man-made disasters in history. U.S. Army Southern European Task Force, Africa (SETAF-AF) provided the first helicopters to assist with recovery efforts, as well as medical supplies and personnel. (U.S. Army photo by Sgt. Bobbi-Jo McGinley)",
+      "text": "file:setaf-af remembers vajont dam (8062917).jpg the observance of the 60th anniversary of the vajont dam disaster ends with the unvailing of a new street sign renamed in honor of the first responders who in longarone, italy, on october 8th, 2023. on october 9th, 1963, a mega-tsunami at the vajont dam caused by landslides resulted in one of the worst man-made disasters in history. u.s. army southern european task force, africa (setaf-af) provided the first helicopters to assist with recovery efforts, as well as medical supplies and personnel. (u.s. army photo by sgt. bobbi-jo mcginley)",
+      "credit": "Photo: U.S. Army photo by Sgt. Bobbi-Jo McGinle / Wikimedia Commons, Public domain",
+      "source": "Wikimedia Commons",
+      "n": 26
+    },
+    {
+      "id": "c:File:V04 Diga del Vajont vista dalla sponda del bacino.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/V04_Diga_del_Vajont_vista_dalla_sponda_del_bacino.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "V04 Diga del Vajont vista dalla sponda del bacino.jpg",
+      "desc": "Vajont dam seen from the bank of the reservoir",
+      "text": "file:v04 diga del vajont vista dalla sponda del bacino.jpg vajont dam seen from the bank of the reservoir",
+      "credit": "Photo: Im Fokus / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 27
+    },
+    {
+      "id": "c:File:V05 Diga del Vajont vista dalla sponda del bacino.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/V05_Diga_del_Vajont_vista_dalla_sponda_del_bacino.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "V05 Diga del Vajont vista dalla sponda del bacino.jpg",
+      "desc": "Vajont dam seen from the bank of the reservoir",
+      "text": "file:v05 diga del vajont vista dalla sponda del bacino.jpg vajont dam seen from the bank of the reservoir",
+      "credit": "Photo: Im Fokus / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 28
+    },
+    {
+      "id": "c:File:V09 Longarone.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/V09_Longarone.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "V09 Longarone.jpg",
+      "desc": "Longarone",
+      "text": "file:v09 longarone.jpg longarone",
+      "credit": "Photo: Im Fokus / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 29
+    },
+    {
+      "id": "c:File:V13 Casso sopra la diga del Vajont.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/V13_Casso_sopra_la_diga_del_Vajont.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "V13 Casso sopra la diga del Vajont.jpg",
+      "desc": "Casso above Vajont dam",
+      "text": "file:v13 casso sopra la diga del vajont.jpg casso above vajont dam",
+      "credit": "Photo: Im Fokus / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 30
+    },
+    {
+      "id": "c:File:V17 Crinale della montagna sopra Casso.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/V17_Crinale_della_montagna_sopra_Casso.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "V17 Crinale della montagna sopra Casso.jpg",
+      "desc": "Crest above Casso",
+      "text": "file:v17 crinale della montagna sopra casso.jpg crest above casso",
+      "credit": "Photo: Im Fokus / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 31
+    },
+    {
+      "id": "c:File:V18 Crinale della montagna sopra la diga del Vajont.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/V18_Crinale_della_montagna_sopra_la_diga_del_Vajont.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "V18 Crinale della montagna sopra la diga del Vajont.jpg",
+      "desc": "Crests above Vajont dam",
+      "text": "file:v18 crinale della montagna sopra la diga del vajont.jpg crests above vajont dam",
+      "credit": "Photo: Im Fokus / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 32
+    },
+    {
+      "id": "c:File:V19 Diga del Vajont.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/V19_Diga_del_Vajont.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "V19 Diga del Vajont.jpg",
+      "desc": "Vajont dam",
+      "text": "file:v19 diga del vajont.jpg vajont dam",
+      "credit": "Photo: Im Fokus / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 33
+    },
+    {
+      "id": "c:File:V20 Diga del Vajont.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/V20_Diga_del_Vajont.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "V20 Diga del Vajont.jpg",
+      "desc": "Vajont dam",
+      "text": "file:v20 diga del vajont.jpg vajont dam",
+      "credit": "Photo: Im Fokus / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 34
+    },
+    {
+      "id": "c:File:V21 Diga del Vajont.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/V21_Diga_del_Vajont.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "V21 Diga del Vajont.jpg",
+      "desc": "Vajont dam",
+      "text": "file:v21 diga del vajont.jpg vajont dam",
+      "credit": "Photo: Im Fokus / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 35
+    },
+    {
+      "id": "c:File:V22 Diga del Vajont.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/V22_Diga_del_Vajont.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "V22 Diga del Vajont.jpg",
+      "desc": "Vajont dam",
+      "text": "file:v22 diga del vajont.jpg vajont dam",
+      "credit": "Photo: Im Fokus / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 36
+    },
+    {
+      "id": "c:File:V23 Diga del Vajont.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/V23_Diga_del_Vajont.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "V23 Diga del Vajont.jpg",
+      "desc": "Vajont dam",
+      "text": "file:v23 diga del vajont.jpg vajont dam",
+      "credit": "Photo: Im Fokus / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 37
+    },
+    {
+      "id": "c:File:V24 Diga del Vajont.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/V24_Diga_del_Vajont.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "V24 Diga del Vajont.jpg",
+      "desc": "Vajont dam",
+      "text": "file:v24 diga del vajont.jpg vajont dam",
+      "credit": "Photo: Im Fokus / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 38
+    },
+    {
+      "id": "c:File:V25 Diga del Vajont.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/V25_Diga_del_Vajont.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "V25 Diga del Vajont.jpg",
+      "desc": "Vajont dam",
+      "text": "file:v25 diga del vajont.jpg vajont dam",
+      "credit": "Photo: Im Fokus / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 39
+    },
+    {
+      "id": "c:File:V26 Diga del Vajont.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/V26_Diga_del_Vajont.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "V26 Diga del Vajont.jpg",
+      "desc": "Vajont dam",
+      "text": "file:v26 diga del vajont.jpg vajont dam",
+      "credit": "Photo: Im Fokus / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 40
+    },
+    {
+      "id": "c:File:V27 Diga del Vajont.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/V27_Diga_del_Vajont.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "V27 Diga del Vajont.jpg",
+      "desc": "Vajont dam",
+      "text": "file:v27 diga del vajont.jpg vajont dam",
+      "credit": "Photo: Im Fokus / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 41
+    },
+    {
+      "id": "c:File:V28 Diga del Vajont.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/V28_Diga_del_Vajont.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "V28 Diga del Vajont.jpg",
+      "desc": "Vajont dam",
+      "text": "file:v28 diga del vajont.jpg vajont dam",
+      "credit": "Photo: Im Fokus / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 42
+    },
+    {
+      "id": "c:File:V29 Diga del Vajont.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/V29_Diga_del_Vajont.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "V29 Diga del Vajont.jpg",
+      "desc": "Vajont dam, on the right the dam's crown is damaged by the disaster of 10/09/1963.",
+      "text": "file:v29 diga del vajont.jpg vajont dam, on the right the dam's crown is damaged by the disaster of 10/09/1963.",
+      "credit": "Photo: Im Fokus / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 43
+    },
+    {
+      "id": "c:File:V30 Diga del Vajont.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/V30_Diga_del_Vajont.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "V30 Diga del Vajont.jpg",
+      "desc": "Vajont dam",
+      "text": "file:v30 diga del vajont.jpg vajont dam",
+      "credit": "Photo: Im Fokus / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 44
+    },
+    {
+      "id": "c:File:V56 Diga del Vajont vista dal fondo del bacino.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/V56_Diga_del_Vajont_vista_dal_fondo_del_bacino.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "V56 Diga del Vajont vista dal fondo del bacino.jpg",
+      "desc": "Vajont Dam seen from todays bottom of the reservoir",
+      "text": "file:v56 diga del vajont vista dal fondo del bacino.jpg vajont dam seen from todays bottom of the reservoir",
+      "credit": "Photo: Im Fokus / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 45
+    },
+    {
+      "id": "c:File:V57 Diga del Vajont vista dal fondo del bacino.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/V57_Diga_del_Vajont_vista_dal_fondo_del_bacino.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "V57 Diga del Vajont vista dal fondo del bacino.jpg",
+      "desc": "Vajont Dam seen from todays bottom of the reservoir",
+      "text": "file:v57 diga del vajont vista dal fondo del bacino.jpg vajont dam seen from todays bottom of the reservoir",
+      "credit": "Photo: Im Fokus / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 46
+    },
+    {
+      "id": "c:File:V58 Diga del Vajont vista dalla sponda del bacino.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/V58_Diga_del_Vajont_vista_dalla_sponda_del_bacino.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "V58 Diga del Vajont vista dalla sponda del bacino.jpg",
+      "desc": "Vajont dam seen from the bank of the reservoir",
+      "text": "file:v58 diga del vajont vista dalla sponda del bacino.jpg vajont dam seen from the bank of the reservoir",
+      "credit": "Photo: Im Fokus / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 47
+    },
+    {
+      "id": "c:File:V59 Diga del Vajont vista dal fondo del bacino.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/V59_Diga_del_Vajont_vista_dal_fondo_del_bacino.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "V59 Diga del Vajont vista dal fondo del bacino.jpg",
+      "desc": "Vajont Dam seen from todays bottom of the reservoir",
+      "text": "file:v59 diga del vajont vista dal fondo del bacino.jpg vajont dam seen from todays bottom of the reservoir",
+      "credit": "Photo: Im Fokus / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 48
+    },
+    {
+      "id": "c:File:V60 Diga del Vajont vista dal fondo del bacino.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/V60_Diga_del_Vajont_vista_dal_fondo_del_bacino.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "V60 Diga del Vajont vista dal fondo del bacino.jpg",
+      "desc": "Vajont Dam seen from todays bottom of the reservoir",
+      "text": "file:v60 diga del vajont vista dal fondo del bacino.jpg vajont dam seen from todays bottom of the reservoir",
+      "credit": "Photo: Im Fokus / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 49
+    },
+    {
+      "id": "o:ab84791f-f706-4b5e-8658-e97ee4aa84d9",
+      "url": "https://live.staticflickr.com/2528/4074589627_35c2f3eaf3_b.jpg",
+      "title": "Angels of Mercy - Vajont Dam, Piave Valley Rescue Mission - 1963 - United States Army Southern European Task Force (SETAF) Historical Photo",
+      "text": "angels of mercy - vajont dam, piave valley rescue mission - 1963 - united states army southern european task force (setaf) historical photo adult cavalry group group together man military people print skirmish transportation system vehicle war",
+      "credit": "Photo: US Army Africa / flickr, CC BY 2.0",
+      "source": "Openverse",
+      "n": 50,
+      "desc": ""
+    },
+    {
+      "id": "o:95b97b3b-e628-4e91-9872-77db75ef4036",
+      "url": "https://live.staticflickr.com/1316/1438377889_bf90e71ed2_b.jpg",
+      "title": "La grande frana",
+      "text": "la grande frana catastrofe dam disastro frana monte toc vajont",
+      "credit": "Photo: mauro742 / flickr, CC BY-SA 2.0",
+      "source": "Openverse",
+      "n": 51,
+      "desc": ""
+    },
+    {
+      "id": "o:689dedd9-7ceb-4145-a8a8-e951b9f3dfdc",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/V15_Casso_sopra_la_diga_del_Vajont.jpg",
+      "title": "V15 Casso sopra la diga del Vajont",
+      "text": "v15 casso sopra la diga del vajont ",
+      "credit": "Photo: Im Fokus / wikimedia, CC BY-SA 4.0",
+      "source": "Openverse",
+      "n": 52,
+      "desc": ""
+    },
+    {
+      "id": "o:42afee9d-8569-420a-ac14-e58aea483729",
+      "url": "https://live.staticflickr.com/1242/1215185836_bc8b3cea0a_b.jpg",
+      "title": "La grande diga",
+      "text": "la grande diga dam diga disaster disastro frana landslide monte toc vajont",
+      "credit": "Photo: mauro742 / flickr, CC BY-SA 2.0",
+      "source": "Openverse",
+      "n": 53,
+      "desc": ""
+    },
+    {
+      "id": "o:346e7bd8-22ee-474d-ac13-8e45dfb902cc",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Auffahrt_zur_Diga_del_Vajont%2C_Alfa_Romeo_Giulietta_%28Tipo_750%29_Berlina_%28prima_serie%29.jpg",
+      "title": "Auffahrt zur Diga del Vajont, Alfa Romeo Giulietta (Tipo 750) Berlina (prima serie)",
+      "text": "auffahrt zur diga del vajont, alfa romeo giulietta (tipo 750) berlina (prima serie) ",
+      "credit": "Photo: Im Fokus / wikimedia, CC BY-SA 4.0",
+      "source": "Openverse",
+      "n": 54,
+      "desc": ""
+    }
+  ]
+}
