@@ -46,9 +46,13 @@ for o in objs:
     for m in o.data.materials:
         if m and m.use_nodes:
             b = m.node_tree.nodes.get("Principled BSDF")
-            if b and not b.inputs["Base Color"].links:
-                b.inputs["Metallic"].default_value = min(b.inputs["Metallic"].default_value, 0.55)
-                b.inputs["Roughness"].default_value = min(b.inputs["Roughness"].default_value, 0.45)
+            if b:
+                bc = b.inputs["Base Color"]
+                lum = sum(bc.default_value[:3]) / 3
+                if not bc.links and lum < 0.2:
+                    bc.default_value = (0.62, 0.62, 0.66, 1)   # model came out black: give it a neutral metal/foil colour
+                b.inputs["Metallic"].default_value = min(b.inputs["Metallic"].default_value, 0.4)
+                b.inputs["Roughness"].default_value = min(max(b.inputs["Roughness"].default_value, 0.25), 0.5)
 
 # HDRI world + a dark backdrop option
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
