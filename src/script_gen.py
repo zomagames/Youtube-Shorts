@@ -341,6 +341,8 @@ def generate_script(recent_topics, hint=""):
                 d["catalog"] = _assign_pictures(d, src[2])
             if src and not _has_payoff(d):
                 raise ValueError("no clear question and answer (payoff)")
+            if src:
+                d = _polish(d)
             print(f"[script] '{d['title']}' written by {model}")
             return d
         except Exception as e:
@@ -368,6 +370,41 @@ def _has_payoff(d):
     except Exception as e:
         print(f"[script] editor check unavailable ({e}); continuing", flush=True)
         return True
+
+
+POLISH = """You are a documentary scriptwriter. Rewrite this YouTube Short script so it is read aloud by a calm, gripping narrator.
+Rules: keep EXACTLY {n} narrations in the same order with the same facts (add NO new facts, change no numbers or names).
+Each narration is 1-2 spoken sentences, 12-22 words, full sentences with a subject and verb (never a bullet fragment like 'Built by X in 1957').
+Use tension and plain cause-and-effect words (because, so, but, until). Open with a gripping, specific first line.
+The final line must land the real twist or consequence, not a generic question.
+Also give a punchy title of at most 7 words that promises the payoff.
+Example of the voice: 'They knew the mountain was moving. They filled the reservoir anyway. And on one October night, it fell.'
+
+TITLE: {title}
+NARRATIONS:
+{lines}
+
+Reply with JSON only: {{"title": "...", "narrations": ["...", ...]}}"""
+
+
+def _polish(d):
+    n = len(d["scenes"])
+    lines = "\n".join(f"{i + 1}. {s['narration']}" for i, s in enumerate(d["scenes"]))
+    try:
+        _, reply = _chat([{"role": "user", "content": POLISH.format(n=n, title=d["title"], lines=lines)}], temperature=0.7)
+        j = _json_from(reply)
+        nar = [str(x).strip() for x in j.get("narrations", [])]
+        if len(nar) != n or any(len(x.split()) < 8 or len(x.split()) > 32 for x in nar):
+            raise ValueError("rewrite had wrong shape")
+        for sc, t in zip(d["scenes"], nar):
+            sc["narration"] = t
+        t = str(j.get("title", "")).strip()
+        if 2 <= len(t.split()) <= 10:
+            d["title"] = t
+        print("[script] narration polished", flush=True)
+    except Exception as e:
+        print(f"[script] polish skipped ({str(e)[:80]})", flush=True)
+    return d
 
 
 def _assign_pictures(d, cat):
