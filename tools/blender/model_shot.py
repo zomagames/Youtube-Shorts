@@ -47,7 +47,7 @@ for o in objs:
         if m and m.use_nodes:
             b = m.node_tree.nodes.get("Principled BSDF")
             if b and not b.inputs["Base Color"].links:
-                b.inputs["Metallic"].default_value = max(b.inputs["Metallic"].default_value, 0.6)
+                b.inputs["Metallic"].default_value = min(b.inputs["Metallic"].default_value, 0.55)
                 b.inputs["Roughness"].default_value = min(b.inputs["Roughness"].default_value, 0.45)
 
 # HDRI world + a dark backdrop option
@@ -55,7 +55,7 @@ w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
 nt = w.node_tree; nt.nodes.clear()
 env = nt.nodes.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(hdri)
 bgn = nt.nodes.new("ShaderNodeBackground"); outn = nt.nodes.new("ShaderNodeOutputWorld")
-bgn.inputs[1].default_value = 1.0 if STYLE == "studio" else 0.35
+bgn.inputs[1].default_value = 1.0 if STYLE == "studio" else 1.6
 nt.links.new(env.outputs[0], bgn.inputs[0]); nt.links.new(bgn.outputs[0], outn.inputs[0])
 if STYLE == "space":
     sc.render.film_transparent = False
@@ -64,10 +64,13 @@ if STYLE == "space":
     blk = nt.nodes.new("ShaderNodeBackground"); blk.inputs[0].default_value = (0.002, 0.003, 0.008, 1)
     nt.links.new(lp.outputs["Is Camera Ray"], mix.inputs[0]); nt.links.new(bgn.outputs[0], mix.inputs[1])
     nt.links.new(blk.outputs[0], mix.inputs[2]); nt.links.new(mix.outputs[0], outn.inputs[0])
-    sun = bpy.data.lights.new("sun", "SUN"); sun.energy = 6; sun.angle = math.radians(2)
+    sun = bpy.data.lights.new("sun", "SUN"); sun.energy = 9; sun.angle = math.radians(2)
     so = bpy.data.objects.new("sun", sun); sc.collection.objects.link(so); so.rotation_euler = (math.radians(55), 0, math.radians(-40))
-else:
-    ground = bpy.data.objects.new("g", None)
+# warm key + cool rim for shape and gloss on the metal
+for nm, loc, col, en, sz in (("rim", (-6, 5, 4), (0.5, 0.7, 1.0), 900, 3), ("fill", (6, -6, 2), (1.0, 0.85, 0.7), 500, 4)):
+    L = bpy.data.lights.new(nm, "AREA"); L.energy = en; L.color = col; L.size = sz
+    Lo = bpy.data.objects.new(nm, L); sc.collection.objects.link(Lo); Lo.location = loc
+    c = Lo.constraints.new("TRACK_TO"); c.target = pivot; c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
 
 # camera: slow orbit + push-in, DOF on the model
 tgt = bpy.data.objects.new("tgt", None); sc.collection.objects.link(tgt)
