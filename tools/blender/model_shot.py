@@ -36,7 +36,8 @@ root = bpy.data.objects.new("root", None); sc.collection.objects.link(root)
 for o in bpy.context.scene.objects:
     if o.parent is None and o is not root:
         o.parent = root
-k = 4.0 / size
+ext = hi - lo
+k = 3.2 / max(ext.x, ext.y, ext.z * 0.9, 0.001)
 root.scale = (k, k, k); root.location = -ctr * k
 bpy.context.view_layer.update()
 pivot = bpy.data.objects.new("pivot", None); sc.collection.objects.link(pivot)
@@ -65,7 +66,13 @@ if STYLE == "space":
     sc.render.film_transparent = False
     # dark space look: HDRI only reflected, camera sees black
     lp = nt.nodes.new("ShaderNodeLightPath"); mix = nt.nodes.new("ShaderNodeMixShader")
-    blk = nt.nodes.new("ShaderNodeBackground"); blk.inputs[0].default_value = (0.002, 0.003, 0.008, 1)
+    blk = nt.nodes.new("ShaderNodeBackground")
+    tc2 = nt.nodes.new("ShaderNodeTexCoord"); nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 900
+    nz.inputs["Detail"].default_value = 0; ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = 0.74; ramp.color_ramp.elements[1].position = 0.78
+    ramp.color_ramp.elements[1].color = (30, 30, 34, 1); ramp.color_ramp.elements[0].color = (0.003, 0.005, 0.014, 1)
+    nt.links.new(tc2.outputs["Generated"], nz.inputs["Vector"]); nt.links.new(nz.outputs["Fac"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], blk.inputs[0])
     nt.links.new(lp.outputs["Is Camera Ray"], mix.inputs[0]); nt.links.new(bgn.outputs[0], mix.inputs[1])
     nt.links.new(blk.outputs[0], mix.inputs[2]); nt.links.new(mix.outputs[0], outn.inputs[0])
     sun = bpy.data.lights.new("sun", "SUN"); sun.energy = 9; sun.angle = math.radians(2)
@@ -78,13 +85,13 @@ for nm, loc, col, en, sz in (("rim", (-6, 5, 4), (0.5, 0.7, 1.0), 900, 3), ("fil
 
 # camera: slow orbit + push-in, DOF on the model
 tgt = bpy.data.objects.new("tgt", None); sc.collection.objects.link(tgt)
-cd = bpy.data.cameras.new("c"); cd.lens = 55; cd.dof.use_dof = True; cd.dof.focus_object = tgt; cd.dof.aperture_fstop = 3.2
+cd = bpy.data.cameras.new("c"); cd.lens = 65; cd.dof.use_dof = True; cd.dof.focus_object = tgt; cd.dof.aperture_fstop = 3.2
 cam = bpy.data.objects.new("c", cd); sc.collection.objects.link(cam); sc.camera = cam
 tc = cam.constraints.new("TRACK_TO"); tc.target = tgt; tc.track_axis = "TRACK_NEGATIVE_Z"; tc.up_axis = "UP_Y"
 for f in (1, N):
     t = (f - 1) / (N - 1)
-    ang = math.radians(-35 + 70 * t); dist = 11 - 3.2 * t
-    cam.location = (dist * math.sin(ang), -dist * math.cos(ang), 1.6 + 1.2 * t)
+    ang = math.radians(-40 + 80 * t); dist = 12.5 - 4.5 * t
+    cam.location = (dist * math.sin(ang), -dist * math.cos(ang), 2.2 - 1.4 * t)
     cam.keyframe_insert("location", frame=f)
 pivot.rotation_euler = (0, 0, 0); pivot.keyframe_insert("rotation_euler", frame=1)
 pivot.rotation_euler = (0, 0, math.radians(35)); pivot.keyframe_insert("rotation_euler", frame=N)
