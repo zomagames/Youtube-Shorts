@@ -1,1 +1,25 @@
 == 1. Commons clips from the Wikipedia article / category
+5
+ - 1937-05-10 Special Release - Zeppelin Explodes Scores Dead.ogv 294 s
+ - Footage of the Hindenburg disaster paired with Herb Morrison's report.webm 80 s
+ - Hindenberg explodes.ogv 326 s
+ - Hindenburg Explodes.webm 326 s
+ - Hindenburg Explodes (audio extracted).webm 326 s
+== 2. Internet Archive (public-domain movies)
+8
+ - hindenberg_explodes | Hindenburg Explodes
+ - SF145 | Hindenburg Disaster With Sound (Herb Morrison, WLS Radio) (Standard 4:
+ - Despotis1946 | Despotism
+ - how-2-picku-up-chicks-1995 | How To Score With Chicks (1995)
+ - VisittoS1963 | Visit to Santa, A
+ - HearandN1958 | Hear and Now
+ - heres_flash_casey | Here's Flash Casey
+ - xxxxxx_511 | xxxxxx
+   sampling hindenberg_explodes hindenberg_explodes.mp4
+[footage] download too slow/large, skipped
+[archive] download failed
+== 3. NASA image & video library
+0
+== 4. Pixabay stock video
+1
+ - storm, thunderstorm, aviation, clouds, outlook, grim, gorgeous, hinden
