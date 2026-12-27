@@ -1,0 +1,300 @@
+{
+  "topic": "Cheddar Man",
+  "title": "When Cheddar Man Lived",
+  "description": "Meet Cheddar Man, the oldest nearly complete human skeleton found in Great Britain. He lived around 8300 BC and his remains have been the subject of much debate and analysis.",
+  "tags": [
+    "Cheddar Man",
+    "Mesolithic era",
+    "hunter-gatherer",
+    "ancient DNA",
+    "British prehistory"
+  ],
+  "scenes": [
+    {
+      "narration": "Who was Cheddar Man?",
+      "image_prompt": "the Cheddar Gorge in Somerset, UK, a deep limestone gorge with a river",
+      "image_prompt_2": "a close-up of the gorge's rock face",
+      "footage_query": "cave entrance",
+      "footage_query_2": "gorge landscape",
+      "archive_query": "",
+      "graphic": null,
+      "pictures": [
+        1,
+        11
+      ],
+      "overlay": "10,300 years old",
+      "photo_query": "Cheddar Gorge"
+    },
+    {
+      "narration": "He lived in Cheddar Gorge, Somerset, England, around 8300 BC.",
+      "image_prompt": "a goat in Cheddar Gorge, representing the wildlife of the area",
+      "image_prompt_2": "a wide shot of the gorge from above",
+      "footage_query": "wildlife habitat",
+      "footage_query_2": "Somerset landscape",
+      "archive_query": "",
+      "graphic": null,
+      "pictures": [
+        2,
+        5
+      ],
+      "overlay": "8300 BC",
+      "photo_query": "Cheddar Gorge goat"
+    },
+    {
+      "narration": "His skeleton was found in Gough's Cave, with signs of a deliberate burial.",
+      "image_prompt": "the skeleton of Cheddar Man, with his limbs bent",
+      "image_prompt_2": "a close-up of Cheddar Man's skull",
+      "footage_query": "cave excavation",
+      "footage_query_2": "skeleton discovery",
+      "archive_query": "",
+      "graphic": null,
+      "pictures": [
+        3,
+        6
+      ],
+      "overlay": "deliberate burial",
+      "photo_query": "Cheddar Man skeleton"
+    },
+    {
+      "narration": "Ancient DNA analysis reveals he had blue-green eyes, dark hair, and dark skin.",
+      "image_prompt": "a facial reconstruction of Cheddar Man, created using skull scans and genetic evidence",
+      "image_prompt_2": "a side-by-side comparison of the reconstruction and the skull",
+      "footage_query": "DNA analysis",
+      "footage_query_2": "facial reconstruction",
+      "archive_query": "",
+      "graphic": null,
+      "pictures": [
+        9,
+        7
+      ],
+      "overlay": "blue-green eyes",
+      "photo_query": "Cheddar Man facial reconstruction"
+    },
+    {
+      "narration": "What do you think is the most surprising fact about Cheddar Man?",
+      "image_prompt": "the Cheddar Man exhibit at the Natural History Museum in London",
+      "image_prompt_2": "a visitor looking at the exhibit",
+      "footage_query": "museum exhibit",
+      "footage_query_2": "London museum",
+      "archive_query": "",
+      "graphic": null,
+      "pictures": [
+        10,
+        4
+      ],
+      "overlay": "",
+      "photo_query": "Cheddar Man exhibit"
+    }
+  ],
+  "source_text": "Cheddar Man is the name given to the nearly complete skeleton of a Mesolithic-era hunter-gatherer discovered in December 1903 in Gough's Cave, in Cheddar Gorge, Somerset, England. He lived around 8300 BC, approximately 10,300 years ago, and probably died in his early twenties. His remains constitute the oldest nearly complete human skeleton found in Great Britain.\nThe skeleton was uncovered during drainage work near the cave entrance. Its position has been interpreted as evidence of a deliberate burial with the limbs bent, although the circumstances of deposition remain debated. His cause of death is unknown. Skull damage once considered evidence of fatal injuries is now thought more likely to have occurred after death, while a lesion above his right eye socket suggests a possible bone infection.\nAncient DNA analysis indicates that he belonged to the Western European hunter-gatherer population. Genetic evidence suggests that he most likely had blue-green eyes, dark brown or black hair, and dark or dark-to-black skin, although these predictions are limited by incomplete genetic data. He lacked the genetic adaptation associated with the ability to digest milk in adulthood. His ancestry and reconstructed appearance have attracted widespread public attention and debate about British prehistory, race and national identity.\nHis skeleton is displayed in the Human Evolution Gallery at the Natural History Museum in London, on loan from the Longleat Estate. Beside it is a facial reconstruction created in 2018 by Dutch artists Adrie and Alfons Kennis using skull scans and genetic evidence.\n\n\n== Discovery ==\nThe individual who became known as Cheddar Man was discovered in December 1903 in Gough's Cave, in Cheddar Gorge, Somerset, in south-west England. The cave had been developed as a tourist attraction by Richard Cox Gough and his family during the late 19th century. Excavation of its downward-sloping entrance led to regular flooding after heavy rain, and Gough began digging a drainage trench to carry the water away. After his death in February 1902, management of the cave passed to his widow, Frances, and their eldest son, Arthur.\nThe drainage work continued. In December 1903, workmen extending the trench into a recess near the cave entrance uncovered a human skeleton beneath a layer of stalagmite. The recess later became known as Cheddar Man Fissure. The discovery was unexpected, and some information about the original position of the remains was lost during their recovery. The workmen removed the skull before the skeleton could be properly recorded.\nSoon afterwards, geologist and physician Henry Nathaniel Davies visited the cave. In April 1904, four months after the discovery, he published the first detailed account of the skeleton and how it had been found. Davies recorded that the skull had lain slightly lower than the pelvis and legs. The legs were drawn up, while one arm was bent with the hand near the back of the head.\n\n\n== Condition ==\nCheddar Man was found as a nearly complete skeleton. Most of the major bones were present, including the skull and much of the skeleton of the torso, arms and legs, although some bones were missing or damaged. No soft tissue survived; what remained was an unusually complete skeleton.\n\n\n== Grave goods and associated items ==\nNo objects can be securely identified as grave goods, or objects deliberately placed with Cheddar Man's body. The only other find considered certainly associated with the skeleton is a lower canine tooth from a wildcat (Felis silvestris). It is not known whether the tooth was deliberately placed with the body.\nNumerous worked flints were also recovered from the area of the fissure. Early accounts associated some of these finds with Cheddar Man, but material from different periods o",
+  "catalog": [
+    {
+      "id": "c:File:Cheddar Gorge, Somerset, UK - Diliff.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Cheddar_Gorge%2C_Somerset%2C_UK_-_Diliff.jpg/3840px-Cheddar_Gorge%2C_Somerset%2C_UK_-_Diliff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Cheddar Gorge, Somerset, UK - Diliff.jpg",
+      "desc": "A panoramic view of Cheddar Gorge in Somerset, UK.",
+      "text": "file:cheddar gorge, somerset, uk - diliff.jpg a panoramic view of cheddar gorge in somerset, uk.",
+      "credit": "Photo: Diliff / Wikimedia Commons, CC BY-SA 3.0",
+      "source": "Wikimedia Commons",
+      "trusted": true,
+      "n": 1
+    },
+    {
+      "id": "c:File:Cheddar Gorge goat.JPG",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Cheddar_Gorge_goat.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Cheddar Gorge goat.JPG",
+      "desc": "Goat in Cheddar Gorge",
+      "text": "file:cheddar gorge goat.jpg goat in cheddar gorge",
+      "credit": "Photo: Rodw / Wikimedia Commons, CC0",
+      "source": "Wikimedia Commons",
+      "trusted": true,
+      "n": 2
+    },
+    {
+      "id": "c:File:Cheddar Man, National History Museum, London.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Cheddar_Man%2C_National_History_Museum%2C_London.jpg/3840px-Cheddar_Man%2C_National_History_Museum%2C_London.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Cheddar Man, National History Museum, London.jpg",
+      "desc": "Cheddar Man, National History Museum, London 7Artisans manual lens 35mm F1.2 wide open, ambient light. Natural History Museum, London. This charming reconstruction is based on hard DNA evidence (dark hair, brown skin, blue eyes). Cheddar Man represents the first wave of modern man (homo sapiens) colonising Britain after the Ice Ages. They were Mesolithic hunter-gatherers. Then, about 6000 years ago, a new population moved in, and they were farmers (\"Neolithic Revolution\"), who almost wholly replaced the Mesolithic people. The model is by the Kennis brothers",
+      "text": "file:cheddar man, national history museum, london.jpg cheddar man, national history museum, london 7artisans manual lens 35mm f1.2 wide open, ambient light. natural history museum, london. this charming reconstruction is based on hard dna evidence (dark hair, brown skin, blue eyes). cheddar man represents the first wave of modern man (homo sapiens) colonising britain after the ice ages. they were mesolithic hunter-gatherers. then, about 6000 years ago, a new population moved in, and they were farmers (\"neolithic revolution\"), who almost wholly replaced the mesolithic people. the model is by the kennis brothers",
+      "credit": "Photo: Werner Ustorf / Wikimedia Commons, CC BY-SA 2.0",
+      "source": "Wikimedia Commons",
+      "trusted": true,
+      "n": 3
+    },
+    {
+      "id": "c:File:Cheddar Man upper body.JPG",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Cheddar_Man_upper_body.JPG/3840px-Cheddar_Man_upper_body.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Cheddar Man upper body.JPG",
+      "desc": "Photo of the upper body of the cheddar man",
+      "text": "file:cheddar man upper body.jpg photo of the upper body of the cheddar man",
+      "credit": "Photo: Geni / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "trusted": true,
+      "n": 4
+    },
+    {
+      "id": "c:File:Cheddar gorge from aircraft arp.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Cheddar_gorge_from_aircraft_arp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Cheddar gorge from aircraft arp.jpg",
+      "desc": "Part of Cheddar Gorge, Somerset, England, seen from a light aircraft.",
+      "text": "file:cheddar gorge from aircraft arp.jpg part of cheddar gorge, somerset, england, seen from a light aircraft.",
+      "credit": "Photo: Adrian Pingstone (Arpingstone) / Wikimedia Commons, Public domain",
+      "source": "Wikimedia Commons",
+      "trusted": true,
+      "n": 5
+    },
+    {
+      "id": "c:File:Cheddar man 2024.JPG",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Cheddar_man_2024.JPG/3840px-Cheddar_man_2024.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Cheddar man 2024.JPG",
+      "desc": "Photo of the skeleton of cheddar man photographed from the side",
+      "text": "file:cheddar man 2024.jpg photo of the skeleton of cheddar man photographed from the side",
+      "credit": "Photo: Geni / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "trusted": true,
+      "n": 6
+    },
+    {
+      "id": "c:File:Cheddar man skull.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Cheddar_man_skull.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Cheddar man skull.jpg",
+      "desc": "Cheddar man skull",
+      "text": "file:cheddar man skull.jpg cheddar man skull",
+      "credit": "Photo: Photo by user:geni / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "trusted": true,
+      "n": 7
+    },
+    {
+      "id": "c:File:Cheddargorge01.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Cheddargorge01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Cheddargorge01.jpg",
+      "desc": "The visitor centre and restaurant below the cliffs., Cheader Gorge.",
+      "text": "file:cheddargorge01.jpg the visitor centre and restaurant below the cliffs., cheader gorge.",
+      "credit": "Photo: LincsPaul (talk) (Uploads) / Wikimedia Commons, Public domain",
+      "source": "Wikimedia Commons",
+      "trusted": true,
+      "n": 8
+    },
+    {
+      "id": "c:File:Em - Cheddar Man - 1.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Em_-_Cheddar_Man_-_1.jpg/3840px-Em_-_Cheddar_Man_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "Em - Cheddar Man - 1.jpg",
+      "desc": "The Cheddar Man at the Natural History Museum in London, England. At about 10,000 years old, this is the oldest nearly complete human skeleton ever found in Britain. He was about 166 centimetres tall. The hole in his forehad was the site of an infection, which may have killed him.",
+      "text": "file:em - cheddar man - 1.jpg the cheddar man at the natural history museum in london, england. at about 10,000 years old, this is the oldest nearly complete human skeleton ever found in britain. he was about 166 centimetres tall. the hole in his forehad was the site of an infection, which may have killed him.",
+      "credit": "Photo: Emőke Dénes / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 9
+    },
+    {
+      "id": "c:File:Em - Cheddar Man - 2.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Em_-_Cheddar_Man_-_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "Em - Cheddar Man - 2.jpg",
+      "desc": "The Cheddar Man at the Natural History Museum in London, England. At about 10,000 years old, this is the oldest nearly complete human skeleton ever found in Britain. He was about 166 centimetres tall. The hole in his forehad was the site of an infection, which may have killed him.",
+      "text": "file:em - cheddar man - 2.jpg the cheddar man at the natural history museum in london, england. at about 10,000 years old, this is the oldest nearly complete human skeleton ever found in britain. he was about 166 centimetres tall. the hole in his forehad was the site of an infection, which may have killed him.",
+      "credit": "Photo: Emőke Dénes / Wikimedia Commons, CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "n": 10
+    },
+    {
+      "id": "o:a70e77d6-6cc5-4458-ae26-b740ac34be40",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Cheddar_Man%2C_National_History_Museum%2C_London.jpg",
+      "title": "Cheddar Man, National History Museum, London",
+      "text": "cheddar man, national history museum, london ",
+      "credit": "Photo: Werner Ustorf / wikimedia, CC BY-SA 2.0",
+      "source": "Openverse",
+      "n": 11,
+      "desc": ""
+    },
+    {
+      "id": "o:fbd461b1-fd43-444e-88a1-7bda12863146",
+      "url": "https://live.staticflickr.com/2531/3840725524_13ee82907d_b.jpg",
+      "title": "Cave man sheepskins - Cheddar Man & The Cannibals",
+      "text": "cave man sheepskins - cheddar man & the cannibals cheddar cheddarcavesandgorge cheddargorge cheddarmanthecannibals england greatbritain mendiphills somerset unitedkingdom",
+      "credit": "Photo: ell brown / flickr, CC BY 2.0",
+      "source": "Openverse",
+      "n": 12,
+      "desc": ""
+    },
+    {
+      "id": "o:63f692aa-9353-4f1b-a032-12f191460412",
+      "url": "https://live.staticflickr.com/2596/3839934387_fa8e4657c1_b.jpg",
+      "title": "Cave man hut - Cheddar Man & The Cannibals",
+      "text": "cave man hut - cheddar man & the cannibals cheddar cheddarcavesandgorge cheddargorge cheddarmanthecannibals england greatbritain mendiphills somerset unitedkingdom",
+      "credit": "Photo: ell brown / flickr, CC BY 2.0",
+      "source": "Openverse",
+      "n": 13,
+      "desc": ""
+    },
+    {
+      "id": "o:e66a560b-1da4-45f7-893f-2007a8c35471",
+      "url": "https://live.staticflickr.com/3575/3840722518_e499893d56_b.jpg",
+      "title": "Cave man living - Cheddar Man & The Cannibals",
+      "text": "cave man living - cheddar man & the cannibals cheddar cheddarcavesandgorge cheddargorge cheddarmanthecannibals england greatbritain mendiphills somerset unitedkingdom",
+      "credit": "Photo: ell brown / flickr, CC BY 2.0",
+      "source": "Openverse",
+      "n": 14,
+      "desc": ""
+    },
+    {
+      "id": "o:af3a3327-fbdf-47a1-967b-f66f82348546",
+      "url": "https://live.staticflickr.com/3566/3839935835_8bb3e4dcf5_b.jpg",
+      "title": "Inside cave man hut - Cheddar Man & The Cannibals",
+      "text": "inside cave man hut - cheddar man & the cannibals cheddar cheddarcavesandgorge cheddargorge cheddarmanthecannibals england greatbritain mendiphills somerset unitedkingdom",
+      "credit": "Photo: ell brown / flickr, CC BY 2.0",
+      "source": "Openverse",
+      "n": 15,
+      "desc": ""
+    },
+    {
+      "id": "o:6e573fe1-7826-46e3-bd03-88f6a8c15a4f",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Cheddar_man_skull.jpg",
+      "title": "Cheddar man skull",
+      "text": "cheddar man skull ",
+      "credit": "Photo: Photo by user:geni / wikimedia, CC BY-SA 4.0",
+      "source": "Openverse",
+      "n": 16,
+      "desc": ""
+    },
+    {
+      "id": "o:72426021-52b8-450c-bc54-e9e472fc442e",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Cheddar-Man-reconstruction.jpg",
+      "title": "Cheddar-Man-reconstruction",
+      "text": "cheddar-man-reconstruction ",
+      "credit": "Photo: Wx8 / wikimedia, CC BY-SA 4.0",
+      "source": "Openverse",
+      "n": 17,
+      "desc": ""
+    },
+    {
+      "id": "o:99021a78-193a-4ee7-81be-c5b6c9d9d225",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Em_-_Cheddar_Man_-_1.jpg",
+      "title": "Em - Cheddar Man - 1",
+      "text": "em - cheddar man - 1 ",
+      "credit": "Photo: Emőke Dénes / wikimedia, CC BY-SA 4.0",
+      "source": "Openverse",
+      "n": 18,
+      "desc": ""
+    },
+    {
+      "id": "o:aa8a51d6-81e2-446c-9c20-ca34d033beae",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Cheddar_man_2024.JPG",
+      "title": "Cheddar man 2024",
+      "text": "cheddar man 2024 ",
+      "credit": "Photo: Geni / wikimedia, CC BY-SA 4.0",
+      "source": "Openverse",
+      "n": 19,
+      "desc": ""
+    },
+    {
+      "id": "o:898747e7-29f9-4704-b43f-8c06261cf29b",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Em_-_Cheddar_Man_-_2.jpg",
+      "title": "Em - Cheddar Man - 2",
+      "text": "em - cheddar man - 2 ",
+      "credit": "Photo: Emőke Dénes / wikimedia, CC BY-SA 4.0",
+      "source": "Openverse",
+      "n": 20,
+      "desc": ""
+    }
+  ]
+}
