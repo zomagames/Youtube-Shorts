@@ -23,6 +23,25 @@ OUT = ROOT / "out" / "short.mp4"
 MUSIC = next(iter(sorted((ROOT / "assets" / "music").glob("*.mp3"))), None) if (ROOT / "assets" / "music").exists() else None
 
 
+def _story_clip(it, base):
+    """Downloads one real clip from the story's own Commons file and cuts a 4.5 s piece as mp4."""
+    import subprocess
+    from src import footage
+    raw = Path(str(base) + ".src"); out = Path(str(base) + ".mp4")
+    try:
+        if not footage._save(it["url"], raw, pictures.HEADERS, 150):
+            return None
+        d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(raw)],
+                                 capture_output=True, text=True, timeout=30).stdout.strip() or 0)
+        start = min(max(d * 0.15, 0), max(d - 5, 0), 25)
+        r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{start:.1f}", "-i", str(raw), "-t", "4.5", "-an",
+                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", str(out)], timeout=180)
+        return out if r.returncode == 0 and out.exists() else None
+    except Exception as e:
+        print(f"[video] clip skipped: {str(e)[:100]}", flush=True)
+        return None
+
+
 def load_history():
     return json.loads(HISTORY.read_text()) if HISTORY.exists() else {"videos": []}
 
@@ -132,6 +151,14 @@ def make_short(hist):
                 for k, n in enumerate(s["pictures"]):
                     it = by_n[n]
                     pth = WORK / f"story{i}_{k}.jpg"
+                    if it.get("kind") == "video":
+                        vp = _story_clip(it, WORK / f"vid{i}_{k}")
+                        if vp:
+                            shots.insert(0, ("clip", vp))
+                            if _needs_credit(it["credit"]):
+                                credits.append(it["credit"])
+                            print(f"[video] scene {i + 1}: real footage '{it['title'][:60]}'", flush=True)
+                        continue
                     if pictures._download(it["url"], pth):
                         shots.append(("photo", pth))
                         if _needs_credit(it["credit"]):

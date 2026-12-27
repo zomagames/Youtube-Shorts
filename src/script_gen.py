@@ -312,7 +312,7 @@ def generate_script(recent_topics, hint=""):
         from . import stories
         src = stories.pick(recent_topics)
     if src:
-        lines = "\n".join(f"[{c['n']}] {c['title'][:70]} - {c['desc'][:110]}" for c in src[2][:45])
+        lines = "\n".join(f"[{c['n']}]{' (REAL VIDEO CLIP, ' + str(int(c['duration'])) + 's)' if c.get('kind') == 'video' else ''} {c['title'][:70]} - {c['desc'][:110]}" for c in src[2][:60])
         hint += (f"\nWrite about this specific story: '{src[0]}'. Use ONLY facts stated in this encyclopedia text (do not invent or "
                  f"add details) and set \"topic\" to exactly '{src[0]}'.\n"
                  "EXPLAIN IT PROPERLY: say who/where/when, what exactly happened, WHY it happened (the cause or mechanism, in plain words), "
@@ -322,6 +322,9 @@ def generate_script(recent_topics, hint=""):
                  "discovered, and what changed because of it. If the case is genuinely unsolved, say so plainly and give the two leading explanations "
                  "and the specific reason neither is proven. Never end on sadness, a vague moral or 'we will never know' without those specifics. "
                  "For disasters: the exact cause, who knew about the danger, and the law, rule or design that changed afterwards.\n"
+                 "REAL VIDEO CLIPS: items marked REAL VIDEO CLIP are genuine moving footage of this story. Bind one to a scene (as one of its "
+                 "numbers in `pictures`, listed FIRST) ONLY if its title/caption shows exactly what that scene's narration describes. Use at most 3 clips, "
+                 "never invent a match, and skip them if none fits.\n"
                  "REAL PICTURES: below is the list of real pictures we have. Write the story so it can be SHOWN with them. For every scene add "
                  "\"pictures\": [2 or 3 numbers] of pictures that literally show what that scene's narration says; use each picture at most once "
                  "in the whole video; never use a picture that does not fit.\n"
@@ -425,7 +428,7 @@ def _assign_pictures(d, cat):
     words = lambda x: {w.lower() for w in re.findall(r"[A-Za-z]{4,}", x)}
     for s in d["scenes"]:
         while len(s["pictures"]) < 2:
-            rest = [c for c in cat if c["n"] not in used]
+            rest = [c for c in cat if c["n"] not in used and c.get("kind") != "video"]
             if not rest:
                 break
             nar = words(s["narration"])

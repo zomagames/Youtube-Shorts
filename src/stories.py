@@ -60,6 +60,46 @@ def _tokens(s):
     return {w.lower() for w in re.findall(r"[A-Za-z]{4,}", s)} - {"file", "with", "from", "that", "this", "and", "the"}
 
 
+VIDEO_EXT = (".webm", ".ogv", ".mp4", ".mpg", ".mpeg", ".mov")
+
+
+def _videos(title):
+    """Real moving footage that belongs to the story itself: video files used in its Wikipedia article or filed in its Commons category."""
+    names = []
+    try:
+        r = _get(API, params={"action": "query", "format": "json", "prop": "images", "imlimit": 200, "titles": title, "redirects": 1}).json()
+        for p in (r.get("query") or {}).get("pages", {}).values():
+            names += [i["title"] for i in p.get("images", []) if i["title"].lower().endswith(VIDEO_EXT)]
+        r = requests.get("https://commons.wikimedia.org/w/api.php", headers=HEADERS, timeout=30,
+                         params={"action": "query", "format": "json", "list": "categorymembers", "cmtitle": "Category:" + title,
+                                 "cmtype": "file", "cmlimit": 60}).json()
+        names += [m["title"] for m in (r.get("query") or {}).get("categorymembers", []) if m["title"].lower().endswith(VIDEO_EXT)]
+    except Exception:
+        return []
+    out = []
+    for i in range(0, len(names[:30]), 20):
+        try:
+            r = requests.get("https://commons.wikimedia.org/w/api.php", headers=HEADERS, timeout=30,
+                             params={"action": "query", "format": "json", "titles": "|".join(names[i:i + 20]), "prop": "imageinfo",
+                                     "iiprop": "url|size|mime|extmetadata"}).json()
+        except Exception:
+            continue
+        for p in (r.get("query") or {}).get("pages", {}).values():
+            info = (p.get("imageinfo") or [{}])[0]
+            dur = float(info.get("duration") or 0)
+            if not info.get("url") or dur < 4 or dur > 900 or info.get("size", 0) > 120_000_000:
+                continue
+            if any(b in p.get("title", "").lower() for b in ("animation", "diagram", "simulation", "trailer", "interview", "lecture")):
+                continue
+            from . import stock
+            if stock._meta(info, "NonFree").lower() == "true":
+                continue
+            out.append({"id": "v:" + p["title"], "kind": "video", "url": info["url"], "title": p["title"][5:], "duration": dur,
+                        "desc": re.sub(r"<[^>]+>", "", stock._meta(info, "ImageDescription")).strip(),
+                        "credit": stock._credit(info), "source": "Wikimedia Commons"})
+    return out
+
+
 def catalog(title):
     """Captioned real pictures about the story: the article's own images, its Commons category, and tightly filtered searches."""
     from . import pool as P
@@ -89,6 +129,10 @@ def catalog(title):
     add(P._commons_search(title), False)
     add(P._loc(title), False)
     add(P._openverse(title), False)
+    vids = _videos(title)
+    if vids:
+        print(f"[story] '{title}': {len(vids)} real video clips of the event", flush=True)
+    add(vids, True)
     for k, it in enumerate(items):
         it["n"] = k + 1
         it.setdefault("desc", "")
@@ -105,7 +149,7 @@ def pick(used_topics, min_pictures=18):
                 text = (p.get("extract") or "").strip()[:3800]
                 cat = catalog(forced)
                 print(f"[story] forced '{forced}': extract {len(text)} chars, {len(cat)} pictures", flush=True)
-                if len(text) > 800 and len(cat) >= 8:
+                if len(text) > 800 and sum(1 for c in cat if c.get('kind') != 'video') >= 8:
                     return forced, text, cat
             return None
         used = " ".join(t.lower() for t in used_topics)
@@ -122,7 +166,7 @@ def pick(used_topics, min_pictures=18):
                 if len(text) > 1500 and "disambiguation" not in str(p.get("pageprops", {})):
                     cat = catalog(title)
                     print(f"[story] '{title}': {len(cat)} captioned pictures available", flush=True)
-                    if len(cat) >= min_pictures:
+                    if sum(1 for c in cat if c.get('kind') != 'video') >= min_pictures:
                         return title, text, cat
     except Exception as e:
         print(f"[story] source unavailable: {str(e)[:120]}", flush=True)
