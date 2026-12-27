@@ -12,7 +12,7 @@ on:
         description: "What to do"
         type: choice
         default: dry-run
-        options: [post, dry-run, repost, delete-last, delete-old, branding]
+        options: [post, dry-run, repost, delete-last, delete-old, branding, upload-preview]
       publish_at:
         description: "Schedule the upload for this UTC time, e.g. 2026-12-23T15:00:00Z (video stays private until then)"
         required: false

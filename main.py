@@ -373,6 +373,26 @@ def post(dry):
     save_history(hist)
 
 
+def upload_preview():
+    """Publishes the video of the last dry-run (previews/last.mp4 + previews/script.json) exactly as the user approved it."""
+    import json, shutil
+    from src import upload
+
+    hist = load_history()
+    script = json.load(open(ROOT / "previews" / "script.json"))
+    OUT.parent.mkdir(exist_ok=True)
+    shutil.copy(ROOT / "previews" / "last.mp4", OUT)
+    desc = script["description"]
+    if script.get("credits"):
+        desc += "\n\nImage credits:\n" + "\n".join(script["credits"])
+    vid = upload.upload(OUT, script["title"], desc, script["tags"])
+    print(f"Uploaded: https://youtube.com/shorts/{vid}")
+    hist["videos"].append({"id": vid, "topic": script["topic"], "title": script["title"],
+                           "date": (os.environ.get("PUBLISH_AT") or datetime.datetime.utcnow().strftime("%Y-%m-%d"))[:10],
+                           "seconds": 59.8, "status": "live"})
+    save_history(hist)
+
+
 def delete_last():
     from src import upload
 
@@ -407,7 +427,7 @@ def delete_old(before="2026-12-11"):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("action", nargs="?", default="post",
-                    choices=["post", "dry-run", "delete-last", "repost", "prepare", "finish", "finish-dry", "stats", "delete-old", "branding"])
+                    choices=["post", "dry-run", "delete-last", "repost", "prepare", "finish", "finish-dry", "stats", "delete-old", "branding", "upload-preview"])
     a = ap.parse_args()
     if a.action == "post":
         post(dry=False)
@@ -440,6 +460,8 @@ if __name__ == "__main__":
         finish(dry=False)
     elif a.action == "finish-dry":
         finish(dry=True)
+    elif a.action == "upload-preview":
+        upload_preview()
     elif a.action == "repost":
         delete_last()
         post(dry=False)
