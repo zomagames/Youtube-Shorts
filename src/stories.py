@@ -1,6 +1,7 @@
 """Real, specific stories instead of generic AI trivia: articles from Wikipedia's curated 'Unusual articles' list,
 with the encyclopedia text handed to the writer as the only source (more specific AND more accurate)."""
 import os
+import re
 import random
 
 import requests
