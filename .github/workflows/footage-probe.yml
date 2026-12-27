@@ -1,0 +1,31 @@
+name: Footage probe
+on:
+  workflow_dispatch:
+    inputs:
+      event:
+        description: "Wikipedia title of the event"
+        default: "Hindenburg disaster"
+      query:
+        description: "Search words for archive/NASA/Pixabay"
+        default: "Hindenburg"
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q requests pillow
+      - name: Probe
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: python tools/probe_footage.py "${{ inputs.event }}" "${{ inputs.query }}" | tee footage-probe.txt
+      - name: Save
+        if: always()
+        run: |
+          git config user.name shorts-bot; git config user.email bot@users.noreply.github.com
+          rm -f footage-probe/*.src; git add -f footage-probe footage-probe.txt; git commit -m "footage probe" || true
+          git pull --rebase origin main; git push || true
