@@ -207,6 +207,14 @@
       "date": "2026-12-27",
       "seconds": 59.8,
       "status": "live"
+    },
+    {
+      "id": "mBpWIo2DHjY",
+      "topic": "Mars Polar Lander",
+      "title": "Mars Lander Vanished Seconds Before Touchdown",
+      "date": "2026-12-28",
+      "seconds": 27.6,
+      "status": "live"
     }
   ]
 }
