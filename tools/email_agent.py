@@ -63,7 +63,7 @@ Actions:
 - "delete": owner wants a video deleted. arg = its 11-character id from recent_videos (match by title). reply = ask them to reply exactly "CONFIRM DELETE <id>".
 - "prune": delete low-view videos. reply = ask them to reply exactly "CONFIRM PRUNE".
 - "chat": anything else: answer helpfully and honestly in 1-4 short sentences. If it needs code changes, say it must be asked in the Claude chat.
-Never claim to have done something the action list cannot do. Keep reply short, plain English."""
+Never claim to have done something the action list cannot do. Do not say anything is queued, scheduled or in progress unless the context shows it. Keep reply short, plain English."""
 
 from src import script_gen
 try:
