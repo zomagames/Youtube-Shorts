@@ -1,8 +1,9 @@
 name: Comment replies
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "30 7,13,19 * * *"
+  # schedule disabled until the YouTube login token has comment permission (scope youtube.force-ssl):
+  # schedule:
+  #   - cron: "30 7,13,19 * * *"
 permissions:
   contents: read
 jobs:
