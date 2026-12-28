@@ -82,3 +82,25 @@ def branding(banner_path, description, keywords):
     bs["channel"]["keywords"] = keywords
     bs.setdefault("image", {})["bannerExternalUrl"] = url
     yt.channels().update(part="brandingSettings", body={"id": ch["id"], "brandingSettings": bs}).execute()
+
+
+def comments_to_answer(max_items=40):
+    """Newest top-level comments on the channel's videos that nobody (including the owner) has answered yet."""
+    yt = _service()
+    ch = yt.channels().list(part="id", mine=True).execute()["items"][0]["id"]
+    r = yt.commentThreads().list(part="snippet", allThreadsRelatedToChannelId=ch, maxResults=max_items,
+                                 order="time", textFormat="plainText").execute()
+    out = []
+    for it in r.get("items", []):
+        sn = it["snippet"]; top = sn["topLevelComment"]["snippet"]
+        if sn.get("totalReplyCount", 0) > 0:
+            continue
+        if (top.get("authorChannelId") or {}).get("value") == ch:
+            continue
+        out.append({"parent": sn["topLevelComment"]["id"], "text": top.get("textDisplay", ""), "author": top.get("authorDisplayName", ""),
+                    "video": sn.get("videoId", "")})
+    return out
+
+
+def reply_comment(parent_id, text):
+    _service().comments().insert(part="snippet", body={"snippet": {"parentId": parent_id, "textOriginal": text}}).execute()

@@ -393,6 +393,88 @@ def upload_preview():
     save_history(hist)
 
 
+def report():
+    """Weekly report (data/report.md): what worked, what did not, and videos that are candidates for removal."""
+    stats = json.load(open(ROOT / "data" / "stats.json")) if (ROOT / "data" / "stats.json").exists() else {}
+    now = datetime.datetime.now(datetime.timezone.utc)
+    rows = []
+    for vid, v in stats.items():
+        try:
+            pub = datetime.datetime.fromisoformat(v["published"].replace("Z", "+00:00"))
+        except Exception:
+            continue
+        rows.append({"id": vid, "title": v.get("title", ""), "views": int(v.get("views", 0)), "likes": int(v.get("likes", 0)),
+                     "age": (now - pub).days, "privacy": v.get("privacy", "")})
+    live = [r for r in rows if r["privacy"] == "public"]
+    week = [r for r in live if r["age"] <= 7]
+    L = [f"# Untold Moments weekly report ({now:%Y-%m-%d})", "",
+         f"Public videos: {len(live)} | total views: {sum(r['views'] for r in live)} | posted in the last 7 days: {len(week)}", ""]
+    L.append("## Best videos (all time)")
+    for r in sorted(live, key=lambda r: -r["views"])[:5]:
+        L.append(f"- {r['views']} views, {r['likes']} likes: {r['title']} (https://youtube.com/shorts/{r['id']})")
+    L.append(""); L.append("## This week")
+    for r in sorted(week, key=lambda r: -r["views"]):
+        L.append(f"- {r['views']} views, {r['likes']} likes: {r['title']}")
+    cand = [r for r in live if r["age"] >= 7 and r["views"] < 20]
+    L.append(""); L.append("## Prune candidates (older than 7 days, under 20 views)")
+    L += [f"- {r['views']} views: {r['title']} ({r['id']})" for r in cand] or ["- none"]
+    L.append(""); L.append("To remove them, run the Daily Short workflow with action `prune`. Nothing is deleted automatically.")
+    (ROOT / "data" / "report.md").write_text("\n".join(L), encoding="utf-8")
+    print("\n".join(L))
+
+
+def prune(min_age=7, max_views=20):
+    from src import upload
+    stats = json.load(open(ROOT / "data" / "stats.json"))
+    hist = load_history()
+    now = datetime.datetime.now(datetime.timezone.utc)
+    for vid, v in stats.items():
+        pub = datetime.datetime.fromisoformat(v["published"].replace("Z", "+00:00"))
+        if v.get("privacy") == "public" and (now - pub).days >= min_age and int(v.get("views", 0)) < max_views:
+            upload.delete(vid)
+            for h in hist["videos"]:
+                if h["id"] == vid:
+                    h["status"] = "deleted"
+            print(f"Deleted {vid} ({v.get('title')})", flush=True)
+    save_history(hist)
+
+
+COMMENT_PROMPT = """You run the YouTube channel "Untold Moments" (short videos about real historical mysteries and disasters).
+Video: "{title}"
+A viewer wrote: "{text}"
+
+Decide and reply with JSON only: {{"skip": true|false, "reply": "..."}}.
+skip = true if the comment is spam, a link or self-promotion, abusive or hateful, asks for private information, political bait, or something you cannot answer honestly.
+Otherwise write a short reply (max 25 words) in a relaxed, friendly, lowercase-ish chat voice, as the channel owner would. Rules:
+- answer a question only with facts you are sure of; if unsure say you will look into it
+- if they criticise quality or the voice or narration, thank them and say you are working on improving it, never argue
+- never claim to be a human, never deny that visuals and voice are partly AI-made
+- no hashtags, no links, at most one emoji"""
+
+
+def comments(max_replies=6):
+    import random, time
+    from src import upload, script_gen
+    titles = {h["id"]: h["title"] for h in load_history()["videos"]}
+    done = 0
+    for c in upload.comments_to_answer():
+        if done >= max_replies:
+            break
+        try:
+            _, raw = script_gen._chat([{"role": "user", "content": COMMENT_PROMPT.format(title=titles.get(c["video"], "a video"), text=c["text"][:400])}], temperature=0.7)
+            j = script_gen._json_from(raw)
+            text = str(j.get("reply", "")).strip()
+            if j.get("skip") or not text or len(text.split()) > 40 or "http" in text.lower():
+                print(f"[comments] skipped: {c['text'][:60]!r}", flush=True)
+                continue
+            upload.reply_comment(c["parent"], text)
+            print(f"[comments] replied to {c['text'][:60]!r}: {text}", flush=True)
+            done += 1
+            time.sleep(random.uniform(20, 90))
+        except Exception as e:
+            print(f"[comments] error: {str(e)[:120]}", flush=True)
+
+
 def delete_last():
     from src import upload
 
@@ -427,7 +509,7 @@ def delete_old(before="2026-12-11"):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("action", nargs="?", default="post",
-                    choices=["post", "dry-run", "delete-last", "repost", "prepare", "finish", "finish-dry", "stats", "delete-old", "branding", "upload-preview"])
+                    choices=["post", "dry-run", "delete-last", "repost", "prepare", "finish", "finish-dry", "stats", "delete-old", "branding", "upload-preview", "report", "prune", "comments"])
     a = ap.parse_args()
     if a.action == "post":
         post(dry=False)
@@ -460,6 +542,12 @@ if __name__ == "__main__":
         finish(dry=False)
     elif a.action == "finish-dry":
         finish(dry=True)
+    elif a.action == "report":
+        report()
+    elif a.action == "prune":
+        prune()
+    elif a.action == "comments":
+        comments()
     elif a.action == "upload-preview":
         upload_preview()
     elif a.action == "repost":

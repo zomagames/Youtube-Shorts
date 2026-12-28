@@ -11,7 +11,7 @@ on:
         description: "What to do"
         type: choice
         default: dry-run
-        options: [post, dry-run, repost, delete-last, delete-old, branding, upload-preview]
+        options: [post, dry-run, repost, delete-last, delete-old, branding, upload-preview, report, prune, comments]
       publish_at:
         description: "Schedule the upload for this UTC time, e.g. 2026-12-23T15:00:00Z (video stays private until then)"
         required: false
@@ -36,6 +36,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: daily-short
@@ -122,3 +123,11 @@ jobs:
               git commit -m "history $(date -u +%F)" && git push
             fi
           fi
+
+      - name: Alert me if the daily run failed
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Daily Short failed $(date -u +%F)" \
+            --body "The scheduled run failed: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID . A backup run later today may still post. Reply here and Claude will look at it."

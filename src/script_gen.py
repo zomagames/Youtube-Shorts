@@ -352,6 +352,7 @@ def generate_script(recent_topics, hint=""):
                 raise ValueError("no clear question and answer (payoff)")
             if src:
                 d = _polish(d)
+                d = _best_title(d)
             print(f"[script] '{d['title']}' written by {model}")
             return d
         except Exception as e:
@@ -413,6 +414,27 @@ def _polish(d):
         print("[script] narration polished", flush=True)
     except Exception as e:
         print(f"[script] polish skipped ({str(e)[:80]})", flush=True)
+    return d
+
+
+TITLES = """Write 6 alternative YouTube Shorts titles for this video, then pick the single strongest.
+Strong = specific, under 60 characters, creates a curiosity gap that the video answers, no clickbait lies, no ALL CAPS, no hashtags.
+Video script:
+{text}
+
+Reply with JSON only: {{"options": ["...", "..."], "best": "..."}}"""
+
+
+def _best_title(d):
+    text = d["title"] + "\n" + "\n".join(s["narration"] for s in d["scenes"])
+    try:
+        _, reply = _chat([{"role": "user", "content": TITLES.format(text=text)}], temperature=0.8)
+        t = str(_json_from(reply).get("best", "")).strip().strip('"')
+        if 12 <= len(t) <= 70 and t.upper() != t:
+            print(f"[script] title: {d['title']!r} -> {t!r}", flush=True)
+            d["title"] = t
+    except Exception as e:
+        print(f"[script] title pass skipped ({str(e)[:60]})", flush=True)
     return d
 
 
