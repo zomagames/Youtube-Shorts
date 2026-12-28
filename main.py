@@ -346,6 +346,9 @@ def finish(dry):
 
 def post(dry):
     hist = load_history()
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and (ROOT / "data" / "paused").exists():
+        print("Posting is paused (data/paused exists): skipping this scheduled run", flush=True)
+        return
     if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not dry:
         today = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
         if any(v.get("date") == today and v.get("status") == "live" for v in hist["videos"]):
@@ -490,6 +493,17 @@ def delete_last():
     print(f"Deleted {v['id']} ({v['title']})")
 
 
+def delete_id(vid):
+    from src import upload
+    hist = load_history()
+    upload.delete(vid)
+    for h in hist["videos"]:
+        if h["id"] == vid:
+            h["status"] = "deleted"
+    save_history(hist)
+    print(f"Deleted {vid}", flush=True)
+
+
 def delete_old(before="2026-12-11"):
     """Removes the weak early still-image videos (user approved)."""
     from src import upload
@@ -509,7 +523,7 @@ def delete_old(before="2026-12-11"):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("action", nargs="?", default="post",
-                    choices=["post", "dry-run", "delete-last", "repost", "prepare", "finish", "finish-dry", "stats", "delete-old", "branding", "upload-preview", "report", "prune", "comments"])
+                    choices=["post", "dry-run", "delete-last", "repost", "prepare", "finish", "finish-dry", "stats", "delete-old", "branding", "upload-preview", "report", "prune", "comments", "delete-id"])
     a = ap.parse_args()
     if a.action == "post":
         post(dry=False)
@@ -542,6 +556,8 @@ if __name__ == "__main__":
         finish(dry=False)
     elif a.action == "finish-dry":
         finish(dry=True)
+    elif a.action == "delete-id":
+        delete_id(os.environ["VIDEO_ID"])
     elif a.action == "report":
         report()
     elif a.action == "prune":

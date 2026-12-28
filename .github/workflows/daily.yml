@@ -11,13 +11,17 @@ on:
         description: "What to do"
         type: choice
         default: dry-run
-        options: [post, dry-run, repost, delete-last, delete-old, branding, upload-preview, report, prune, comments]
+        options: [post, dry-run, repost, delete-last, delete-old, branding, upload-preview, report, prune, comments, delete-id]
       publish_at:
         description: "Schedule the upload for this UTC time, e.g. 2026-12-23T15:00:00Z (video stays private until then)"
         required: false
         default: ""
       topic:
         description: "Optional: force this topic (test runs)"
+        type: string
+        default: ""
+      video_id:
+        description: "For action delete-id: the YouTube video id to delete"
         type: string
         default: ""
       story:
@@ -81,6 +85,7 @@ jobs:
           FORCE_3D: ${{ inputs.force_3d && '1' || '' }}
           FORCE_TOPIC: ${{ inputs.topic }}
           STORY_TITLE: ${{ inputs.story }}
+          VIDEO_ID: ${{ inputs.video_id }}
           PUBLISH_AT: ${{ inputs.publish_at }}
         run: python main.py ${{ inputs.action || 'post' }}
 
@@ -123,6 +128,18 @@ jobs:
               git commit -m "history $(date -u +%F)" && git push
             fi
           fi
+
+      - name: Tell me about the new video (GitHub emails the repo owner)
+        if: success() && (github.event_name == 'schedule' || inputs.action == 'post')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull -q --rebase origin main || true
+          T=$(python3 -c "import json;v=json.load(open('data/history.json'))['videos'][-1];print(v['title'] + '|' + v['id'] + '|' + v['date'])")
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "New video: ${T%%|*}" \
+            --body "$(echo "$T" | awk -F'|' '{print "https://youtube.com/shorts/"$2"  (goes live "$3")"}')
+
+Reply to this email to talk to the channel assistant, for example: *delete it*, *pause posting*, *how are we doing*."
 
       - name: Alert me if the daily run failed
         if: failure() && github.event_name == 'schedule'
